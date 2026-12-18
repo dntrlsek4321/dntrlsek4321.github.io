@@ -781,7 +781,7 @@ def build_index(posts):
         '<p>매트리스보다 먼저 봐야 할 프레임, 아이 방의 습도와 공기질, 침실 전자파 배치까지 — 측정 기준과 함께 정리했습니다.</p></div></div>'
         '%s'
         '<div class="filter-bar" id="tagFilter" role="group" aria-label="주제·태그로 글 거르기">%s</div>'
-        '<div class="card-grid" id="postGrid">%s</div>'
+        '<div class="card-grid%s" id="postGrid">%s</div>'
         '<p class="empty-note" id="emptyNote">선택한 주제의 글이 아직 없습니다. 다른 주제를 눌러 보세요.</p>'
         '</div></section>'
         '<section class="section section--alt" id="topics"><div class="container">'
@@ -797,7 +797,7 @@ def build_index(posts):
         '<section class="section section--alt"><div class="container container--narrow">%s</div></section>'
         % (
             featured_card_html(featured) if featured else "",
-            "".join(chips), cards, "".join(topic_cards),
+            "".join(chips), " card-grid--two" if len(rest) <= 2 else "", cards, "".join(topic_cards),
             esc(ABOUT.get("title", "")), esc(ABOUT.get("lead", "")), esc((ABOUT.get("paragraphs") or [""])[0]),
             ICON_ARROW, principles, cta_banner_html(),
         )
