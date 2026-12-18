@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="{{theme_color}}">
+<meta name="author" content="{{author}}">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="{{site_title}}">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{og_title}}">
+<meta name="twitter:description" content="{{og_description}}">
+<meta name="twitter:image" content="{{og_image}}">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{site_title}} RSS" href="{{root}}rss.xml">
+<link rel="alternate" type="application/feed+json" title="{{site_title}} JSON Feed" href="{{root}}feed.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('ssb-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+{{head_extra}}
+{{adsense_head}}
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+{{header}}
+<main id="main">
+{{body}}
+</main>
+{{footer}}
+{{cta_dialog}}
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="{{root}}assets/app.js" defer></script>
+{{scripts}}
+</body>
+</html>
