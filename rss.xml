@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>박상면의 수면·공간환경 연구소</title>
+<link>https://dntrlsek4321.github.io/</link>
+<description>의정부·양주·포천 경기 북부에서 수면 환경과 공간을 진단해 온 박상면이 정리하는 수면·공간환경 인사이트. 침대 프레임 수평과 통기성, 침실 습도와 공기질, 전자파와 침실 배치까지 숫자와 기준으로 풀어냅니다.</description>
+<language>ko</language>
+<atom:link href="https://dntrlsek4321.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>아침마다 허리·목이 뻐근한 진짜 이유 — 매트리스보다 먼저 봐야 할 &#x27;프레임 수평과 통기성&#x27;</title>
+<link>https://dntrlsek4321.github.io/posts/bed-frame-level-breathability.html</link>
+<guid isPermaLink="true">https://dntrlsek4321.github.io/posts/bed-frame-level-breathability.html</guid>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<category>침대 구조</category>
+<description><![CDATA[매트리스를 바꿔도 아침이 개운하지 않다면, 원인은 그 아래 프레임에 있을 수 있습니다. 갈빗대·저상형·통MDF 세 가지 구조를 수평과 통기성 관점에서 비교하고, 집에서 10분이면 확인할 수 있는 자가 점검법을 정리했습니다.]]></description>
+<category>침대 프레임</category>
+<category>프레임 수평</category>
+<category>통기성</category>
+<category>허리 통증</category>
+<category>갈빗대</category>
+<category>통MDF</category>
+</item>
+<item>
+<title>아이 방 비염·아토피가 안 잡힌다면? 침실 습도 45~55% · 온도 20~22℃와 TVOC·미세먼지 관리법</title>
+<link>https://dntrlsek4321.github.io/posts/bedroom-humidity-air-quality.html</link>
+<guid isPermaLink="true">https://dntrlsek4321.github.io/posts/bedroom-humidity-air-quality.html</guid>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<category>침실 공기</category>
+<description><![CDATA[약을 바꿔도 아이의 아침 재채기와 밤 코막힘이 반복된다면, 아이 방의 공기를 숫자로 점검해 볼 차례입니다. 온도 20~22℃, 습도 45~55%, 이산화탄소 1,000ppm 이하, 초미세먼지 15µg/m³ 이하, TVOC 500µg/m³ 이하 — 다섯 가지 기준과 하루 5분 관리 루틴을 정리했습니다.]]></description>
+<category>침실 습도</category>
+<category>실내 공기질</category>
+<category>집먼지진드기</category>
+<category>TVOC</category>
+<category>초미세먼지</category>
+<category>아이 방</category>
+</item>
+<item>
+<title>돌침대·전자기기 옆에서 자는 게 위험할까? — 수면 공간 전자파 측정과 안전한 침실 배치 기준</title>
+<link>https://dntrlsek4321.github.io/posts/bedroom-emf-layout.html</link>
+<guid isPermaLink="true">https://dntrlsek4321.github.io/posts/bedroom-emf-layout.html</guid>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<category>전자파·배치</category>
+<description><![CDATA[돌침대에서 전자파가 나온다? 전기장판 옆에서 자면 위험하다? 걱정의 두 종류(전자파와 방사능)를 구분하고, 국내 전자파 인체보호기준 대비 실제 측정값과 침실 배치 거리 기준을 정리했습니다. 스마트폰·Wi-Fi 공유기·전기장판·충전기를 어디에 두면 되는지 그림으로 확인하세요.]]></description>
+<category>전자파</category>
+<category>침실 배치</category>
+<category>전기장판</category>
+<category>라돈</category>
+<category>돌침대</category>
+<category>스마트폰 거리</category>
+</item>
+</channel>
+</rss>
