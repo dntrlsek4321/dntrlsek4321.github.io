@@ -532,3 +532,35 @@ button { font: inherit; cursor: pointer; }
   .post-layout { display: block; }
   .post-main { max-width: none; }
 }
+
+/* ==========================================================================
+   리드 마그넷(30초 자가진단) 연결 — 홈 상단 · 네비 · 글 CTA 직전
+   ========================================================================== */
+.btn-gold { background: var(--gold); color: #241b0b; box-shadow: 0 8px 22px rgba(180, 136, 58, .24); }
+.btn-gold:hover { background: #c79a46; color: #1c1508; }
+[data-theme="dark"] .btn-gold { background: var(--gold); color: #1c1508; }
+[data-theme="dark"] .btn-gold:hover { background: #e3bd78; }
+
+.diag-promo { padding: 26px 0; background: linear-gradient(120deg, var(--accent-soft), var(--gold-soft)); border-bottom: 1px solid var(--line); }
+.diag-promo-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.diag-promo-copy { flex: 1 1 420px; min-width: 0; }
+.diag-promo-copy h2 { font-family: var(--font-serif); font-size: clamp(1.18rem, 2.3vw, 1.55rem); line-height: 1.4; letter-spacing: -.02em; margin: 8px 0 6px; }
+.diag-promo-copy p { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.7; max-width: 46rem; }
+.diag-promo-action { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.diag-promo-sub { font-size: .74rem; color: var(--ink-3); }
+
+.lead-magnet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 30px 0 0; padding: 24px 26px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(120deg, var(--surface), var(--gold-soft)); box-shadow: var(--shadow-sm); }
+.lead-magnet-copy { flex: 1 1 340px; min-width: 0; }
+.lead-magnet-eyebrow { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--accent); margin-bottom: 6px; }
+.lead-magnet h3 { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.45; letter-spacing: -.015em; margin: 0 0 6px; }
+.lead-magnet p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.7; }
+.lead-magnet-btn { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .diag-promo { padding: 22px 0; }
+  .diag-promo-action { width: 100%; align-items: stretch; }
+  .diag-promo-action .btn { width: 100%; }
+  .diag-promo-sub { text-align: center; }
+  .lead-magnet { padding: 20px 18px; border-radius: 18px; }
+  .lead-magnet-btn { width: 100%; }
+}

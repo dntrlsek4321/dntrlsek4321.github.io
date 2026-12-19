@@ -42,6 +42,10 @@ AUTHOR = SITE["author"]
 KST = timezone(timedelta(hours=9))
 BUILD_YEAR = 2026
 
+# 리드 마그넷(자가진단) 페이지 — build.py가 templates/diagnosis.html로 생성
+DIAGNOSIS_URL = SITE_URL + "/diagnosis/"
+DIAGNOSIS_UPDATED = "2026-12-19"
+
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
 CATEGORY_STYLE = {
     "침대 구조": {"slug": "frame", "a": "#1f5b4f", "b": "#10332c", "glow": "rgba(120, 200, 170, .30)", "label": "FRAME & AIR"},
@@ -141,8 +145,12 @@ def inline_md(text: str) -> str:
     text = html.escape(text, quote=False)
 
     def image_repl(m):
-        alt, url = m.group(1), m.group(2)
-        return '<img src="%s" alt="%s" loading="lazy">' % (url, alt)
+        alt, url = m.group(1).strip(), m.group(2)
+        if not alt:
+            stem = re.sub(r"\.[a-zA-Z0-9]+$", "", url.rsplit("/", 1)[-1])
+            alt = re.sub(r"[-_]+", " ", stem).strip() or "본문 이미지"
+        alt_attr = alt.replace('"', "&quot;")
+        return '<img src="%s" alt="%s" loading="lazy" decoding="async">' % (url, alt_attr)
 
     def link_repl(m):
         label, url = m.group(1), m.group(2)
@@ -509,6 +517,7 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html">홈</a></li>'
         '<li><a href="%sindex.html#posts">인사이트</a></li>'
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
+        '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
         '<li><a href="%sabout.html">연구소 소개</a></li>'
         '</ul></div>'
         '<div class="footer-col"><h3>구독 · 문의</h3><ul>'
@@ -526,7 +535,7 @@ def footer_html(root: str = "") -> str:
         % (
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
-            root, root, root, root,
+            root, root, root, root, root,
             root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
@@ -626,6 +635,315 @@ def jsonld_script(data: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# SEO helpers — FAQ/구조화 데이터, 인포그래픽 접근성, 내부 링크
+# ---------------------------------------------------------------------------
+def strip_tags(value: str) -> str:
+    text = re.sub(r"<[^>]+>", "", value)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def extract_faqs(html_body: str):
+    """본문의 <div class="faq"><details><summary>Q</summary><p>A</p></details></div>를 추출한다."""
+    faqs = []
+    for block in re.findall(r'<div class="faq">(.*?)</div>', html_body, flags=re.S):
+        for q_raw, a_raw in re.findall(
+            r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", block, flags=re.S
+        ):
+            q, a = strip_tags(q_raw), strip_tags(a_raw)
+            if q and a:
+                faqs.append({"q": q, "a": a})
+    return faqs
+
+
+def faq_jsonld(faqs, page_url: str):
+    return {
+        "@type": "FAQPage",
+        "@id": page_url + "#faq",
+        "isPartOf": {"@id": page_url},
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": f["a"]},
+            }
+            for f in faqs
+        ],
+    }
+
+
+def enhance_infographics(content: str) -> str:
+    """인라인 SVG 인포그래픽에 role=img·aria-label·<title>을 보강한다."""
+    def _fix(m):
+        tag = m.group(0)
+        label = re.search(r'aria-label="([^"]+)"', tag)
+        attrs = tag
+        if label and 'role="img"' not in attrs:
+            attrs = attrs[:-1] + ' role="img">'
+        if "<title>" in attrs or not label:
+            return attrs
+        return attrs + "<title>%s</title>" % label.group(1)
+
+    def _figure(m):
+        whole = m.group(0)
+        if "<svg" not in whole:
+            return whole
+        return re.sub(r"<svg\b[^>]*>", _fix, whole)
+
+    return re.sub(r'<figure class="infographic">.*?</figure>', _figure, content, flags=re.S)
+
+
+def related_posts_for(post, posts, limit=3):
+    """같은 카테고리·겹치는 태그를 우선해 관련 글을 고른다(최대 limit, 최소 2)."""
+    def score(p):
+        s = 0
+        if p["category"] == post["category"]:
+            s += 4
+        s += len(set(p["tags"]) & set(post["tags"])) * 2
+        return s
+
+    others = [p for p in posts if p["slug"] != post["slug"]]
+    others.sort(key=score, reverse=True)
+    return others[:limit]
+
+
+def related_posts_html(post, posts, root: str = "") -> str:
+    related_posts = related_posts_for(post, posts, 3)
+    if not related_posts:
+        return ""
+    return (
+        '<section class="related" aria-labelledby="relatedHeading"><h2 id="relatedHeading">이어서 읽을 인사이트</h2>'
+        '<div class="card-grid">%s</div></section>'
+        % "".join(post_card_html(p, root) for p in related_posts)
+    )
+
+
+def lead_magnet_html(post, root: str = "../") -> str:
+    """글의 CTA 배너 바로 위에서 30초 자가진단 페이지로 자연스럽게 잇는다."""
+    src = post["slug"]
+    return (
+        '<aside class="lead-magnet" aria-label="30초 침실 결로·곰팡이 자가진단">'
+        '<div class="lead-magnet-copy">'
+        '<span class="lead-magnet-eyebrow">무료 자가진단 · 30초</span>'
+        '<h3>우리 집 침실 결로·곰팡이 위험도는 어느 정도일까요?</h3>'
+        '<p>6개 질문에 답하면 위험 등급(안심·주의·위험)과 맞춤 실천 팁 3가지를 바로 보여드려요. 회원가입 없이 휴대폰에서 30초면 충분합니다.</p>'
+        '</div>'
+        '<a class="btn btn-primary lead-magnet-btn" href="%sdiagnosis/index.html?src=%s">30초 자가진단 시작하기 %s</a>'
+        '</aside>'
+        % (root, esc(src), ICON_ARROW)
+    )
+
+
+# ---------------------------------------------------------------------------
+# 30초 침실 결로·곰팡이 위험도 자가진단
+# ---------------------------------------------------------------------------
+DIAGNOSIS_QUESTIONS = [
+    {
+        "short": "결로·성에",
+        "title": "겨울철 아침, 창문이나 벽에 결로(물방울)나 성에가 생기나요?",
+        "help": "겨울 난방을 켜기 시작한 뒤부터를 떠올려 보세요.",
+        "options": [
+            {"label": "거의 없다", "desc": "창문이 맑고 벽지에 물기가 없다", "score": 0},
+            {"label": "가끔 생긴다", "desc": "추운 날이나 환기한 다음 날에만 가끔", "score": 1},
+            {"label": "거의 매일 생긴다", "desc": "창틀에 물이 고이거나 벽지가 젖어 있다", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "아침에 창틀 물기를 30초 안에 닦아내세요",
+                "body": "물방울이 고인 채 두면 창틀 실리콘과 벽지 가장자리부터 곰팡이가 시작됩니다. 마른 행주로 즉시 닦고, 취침 30~60분 전과 기상 직후 창문을 5분씩 맞통풍하세요. 창틀 배수구가 막혀 있지 않은지도 확인해 주세요."},
+            2: {"title": "결로 원인부터 끊기 — 습도와 온도 차 줄이기",
+                "body": "매일 물이 고인다면 실내 습도가 높거나 환기가 부족한 상태입니다. 온습도계로 습도를 45~55%로 낮추고, 창문을 덮는 커튼·가구는 창에서 10cm 이상 띄우세요. 난방 온도를 20~22℃로 낮추면 외부와의 온도 차가 줄어 결로가 눈에 띄게 줄어듭니다."},
+        },
+    },
+    {
+        "short": "겨울 습도",
+        "title": "겨울 침실의 상대습도는 어느 정도인가요?",
+        "help": "머리맡 온습도계가 없다면 피부·목 상태나 빨래·이불의 눅눅함으로 대략 떠올려 보세요.",
+        "options": [
+            {"label": "45~55% 정도", "desc": "온습도계 기준, 코와 목이 편안하다", "score": 0},
+            {"label": "40~45% 또는 55~60% / 잘 모르겠다", "desc": "조금 건조하거나 약간 눅눅한 편", "score": 1},
+            {"label": "40% 미만 또는 60% 이상", "desc": "아침마다 목이 마르거나, 이불·벽지가 눅눅하다", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "머리맡 온습도계로 45~55% 목표 맞추기",
+                "body": "온습도계를 침대 머리맡(바닥에서 1m 안팎)에 두고 매일 같은 시간에 읽어 보세요. 가습기는 물을 매일 갈고 주 1~2회 세척하며, 제습기는 습도 55%에서 멈추도록 설정하면 45~55% 구간을 유지하기 쉽습니다."},
+            2: {"title": "60% 이상은 낮추고, 40% 미만은 촉촉하게",
+                "body": "습도가 60%를 넘으면 곰팡이·집먼지진드기가 살기 좋아집니다. 제습기·에어컨을 켜서 먼저 55% 아래로 낮추고, 실내 빨래·젖은 타월은 치우세요. 반대로 40% 아래면 미스트가 벽이나 베개에 직접 닿지 않게 가습기를 두고, 물통을 매일 비워 세균 번식을 막으세요."},
+        },
+    },
+    {
+        "short": "환기 빈도",
+        "title": "침실 창문을 하루에 얼마나 자주 여나요?",
+        "help": "겨울철에도 짧게 자주 여는 것이 핵심입니다.",
+        "options": [
+            {"label": "하루 2회 이상", "desc": "아침·저녁 5분 이상 맞통풍한다", "score": 0},
+            {"label": "하루 1회", "desc": "주로 아침에만 잠깐 연다", "score": 1},
+            {"label": "거의 환기하지 않는다", "desc": "추워서·미세먼지 때문에 창문을 닫고 지낸다", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "환기를 하루 2번, 5분씩으로 늘려 보세요",
+                "body": "취침 30~60분 전과 기상 직후에 창문을 5분씩 맞통풍하면 밤새 갇힌 수분과 이산화탄소가 빠집니다. 하루 종일 조금씩 열어 두는 것보다 짧고 자주 여는 편이 냉기 손실도 적고 결로 예방에 효과적입니다."},
+            2: {"title": "하루 2~3회, 5분 맞통풍을 루틴으로",
+                "body": "일어나자마자 이불을 걷고 창문을 5분 여는 습관부터 시작하세요. 미세먼지가 나쁜 날에는 2~3분만 짧게 환기한 뒤 공기청정기를 함께 돌리면 됩니다. 환기를 전혀 하지 않으면 밤새 땀과 호흡으로 침실 습도가 올라가 결로·곰팡이 조건이 만들어집니다."},
+        },
+    },
+    {
+        "short": "하단 통풍",
+        "title": "매트리스·침대 프레임 아래의 통풍 상태는 어떤가요?",
+        "help": "매트리스를 들어 올렸을 때 밑면과 프레임에 공기가 지나갈 틈이 있는지 살펴보세요.",
+        "options": [
+            {"label": "공기가 잘 통한다", "desc": "갈빗대·타공·다리 공간이 있어 아래가 비어 있다", "score": 0},
+            {"label": "약간만 통한다", "desc": "통기구가 일부 있거나 저상형에 틈이 조금 있다", "score": 1},
+            {"label": "거의 막혀 있다", "desc": "판재가 바닥에 밀착되거나 매트리스 밑이 눅눅하다", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "매트리스 아래에 공기 길을 만들어 주세요",
+                "body": "1~2주에 한 번 매트리스를 세워 하단에 공기가 통하게 하고, 갈빗대 간격(폼·라텍스 매트리스는 5~7cm 이하 권장)과 중앙 지지대가 제자리에 있는지 확인하세요. 통기구는 막히지 않게 먼지를 닦아 주는 것만으로도 효과가 유지됩니다."},
+            2: {"title": "밀폐된 침대 하단, 습기 자국부터 확인하세요",
+                "body": "매트리스를 들어 밑면과 프레임에 눅눅한 자국·냄새가 있는지 보세요. 있다면 먼저 환기·제습으로 말리고, 통기구나 메쉬 구조의 프레임·받침대(또는 통MDF 타공판)로 공기가 지나갈 길을 만들어 주세요. 밀폐형 플랫폼은 스프링·폼 매트리스와 특히 궁합이 나쁩니다."},
+        },
+    },
+    {
+        "short": "벽면 곰팡이·냄새",
+        "title": "벽면·창틀·벽지 뒤에 곰팡이나 눅눅한 냄새가 있나요?",
+        "help": "창틀 한 줄, 벽지 가장자리, 옷장 안쪽, 베개 뒤까지 살펴보세요.",
+        "options": [
+            {"label": "없다", "desc": "창틀·벽지·옷장 안쪽 모두 깨끗하다", "score": 0},
+            {"label": "경미하게 있다", "desc": "창틀 한 줄이나 벽지 가장자리에 검은 점이 보인다", "score": 1},
+            {"label": "눈에 띄게 있거나 냄새가 난다", "desc": "벽지 뒤·베개 뒤 곰팡이, 멈추지 않는 쉰 냄새", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "보이는 곰팡이는 닦고, 습도를 60% 아래로",
+                "body": "중성세제나 전용 곰팡이 제거제를 소량 적신 천으로 닦은 뒤 완전히 말리세요. 창틀과 벽지 가장자리의 습도가 60%를 넘지 않게 하고, 가구를 벽에서 5~10cm 띄워 공기가 돌게 하면 재발을 줄일 수 있습니다."},
+            2: {"title": "곰팡이 원인 차단이 먼저입니다",
+                "body": "습도 55% 이하 유지, 가구를 벽에서 5~10cm 띄우기, 벽지 뒤·베개 뒤까지 맞통풍시키는 것이 우선입니다. 곰팡이를 문지르거나 마른걸레로 털지 말고, 넓게 퍼졌다면 원인 진단과 전문 제거·벽지 보수를 함께 검토하세요. 피부·호흡기 증상이 계속되면 의료진과 상담하세요."},
+        },
+    },
+    {
+        "short": "매트리스·침구 눅눅함",
+        "title": "아침에 이불·베개·매트리스가 눅눅하거나 밑면에 습기 자국이 있나요?",
+        "help": "자는 동안 몸은 하룻밤 수백 mL의 수분을 내보냅니다.",
+        "options": [
+            {"label": "없다", "desc": "이불과 베개가 늘 보송하다", "score": 0},
+            {"label": "가끔 그렇다", "desc": "장마철이나 비 오는 날에만 눅눅하다", "score": 1},
+            {"label": "자주 그렇다", "desc": "거의 매일 눅눅하고, 냄새가 나거나 자국이 있다", "score": 2},
+        ],
+        "tips": {
+            1: {"title": "침구는 55℃ 이상 세탁, 이불은 걷어서 통풍",
+                "body": "침구류를 주 1회 55℃ 이상의 뜨거운 물로 세탁하고 완전히 말리세요. 기상 후 이불을 개지 말고 30분 이상 공기 쐬기와 함께 창문을 열어 습기를 빼 주면 눅눈함과 집먼지진드기가 줄어듭니다."},
+            2: {"title": "매트리스 하단과 밑면부터 말려 주세요",
+                "body": "매트리스를 세우거나 들어 하단과 밑면을 환기하고 제습기로 습도를 55% 아래로 낮추세요. 침구는 55℃ 이상 세탁, 진드기 차단 커버 사용을 함께 하세요. 습기 자국이 넓거나 곰팡이 냄새가 배어 있으면 매트리스 점검·교체 시기를 검토할 때입니다."},
+        },
+    },
+]
+
+DIAGNOSIS_FILLER_TIPS = [
+    {"title": "아침 환기 5분, 이불 걷어 공기 쐬기",
+     "body": "기상 직후 이불을 걷고 창문을 5분 열면 밤새 갇힌 수분과 이산화탄소가 빠집니다. 짧고 자주 환기가 결로·곰팡이 예방의 기본입니다."},
+    {"title": "온습도계로 45~55% 유지하기",
+     "body": "머리맡 온습도계를 두고 45~55%를 목표로 관리하세요. 겨울 난방철과 장마철에 값이 흔들리므로 계절이 바뀔 때 특히 자주 확인해 주세요."},
+    {"title": "침구 55℃ 이상 세탁, 매트리스 하단도 통풍",
+     "body": "침구류는 주 1회 55℃ 이상으로 세탁·건조하고, 매트리스를 1~2주에 한 번 세워 아래쪽에 공기가 통하게 해 주세요."},
+    {"title": "가구와 벽 사이 5~10cm 띄우기",
+     "body": "침대 헤드보드와 옷장을 벽에서 5~10cm 띄우면 공기가 돌아 벽면 결로와 곰팡이를 줄이는 데 도움이 됩니다."},
+]
+
+DIAGNOSIS_GRADES = [
+    {"key": "safe", "min": 0, "max": 2, "label": "안심",
+     "title": "지금의 결로·곰팡이 관리가 잘 되고 있어요",
+     "desc": "위험 신호가 거의 없어요. 지금 습관을 유지하면서 겨울 난방을 시작할 때와 장마철에만 온습도계로 한 번 더 확인해 주세요."},
+    {"key": "caution", "min": 3, "max": 6, "label": "주의",
+     "title": "한두 가지 습관만 바꾸면 충분히 돌아설 수 있어요",
+     "desc": "결로·곰팡이가 생기기 쉬운 조건이 일부 보여요. 아래 맞춤 팁 3가지를 2주만 실천해 보세요."},
+    {"key": "danger", "min": 7, "max": 12, "label": "위험",
+     "title": "결로·곰팡이가 이미 진행 중일 수 있어요",
+     "desc": "습도·환기·하단 통풍이 동시에 무너진 상태예요. 원인을 하나씩 차단하고, 번진 범위가 넓다면 현장 점검이 필요합니다."},
+]
+
+DIAGNOSIS_FAQS = [
+    {"q": "이 자가진단 결과는 의학적 진단인가요?",
+     "a": "아닙니다. 이 자가진단은 결로·곰팡이·습도·환기·침대 하단 통풍 같은 침실 환경 요인을 6개 문항으로 점검하는 일반 정보 도구이며, 의학적 진단이나 치료를 대신하지 않습니다. 피부·호흡기 증상이 계속되면 의료진과 상담하세요."},
+    {"q": "점수가 높게 나오면 가장 먼저 무엇을 해야 하나요?",
+     "a": "습도 측정과 환기입니다. 온습도계로 침실 습도를 확인해 60% 이상이면 55% 아래로 낮추고, 하루 2회 5분 맞통풍을 시작하세요. 매트리스를 들어 하단에 습기 자국이나 냄새가 있는지도 함께 확인해 주세요."},
+    {"q": "진단하면서 입력한 응답은 어디에 저장되나요?",
+     "a": "응답과 결과는 어느 서버로도 전송되거나 저장되지 않습니다. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 브라우저를 닫으면 사라집니다."},
+    {"q": "경기 북부가 아니어도 무료 수면·공간 정밀진단을 신청할 수 있나요?",
+     "a": "무료 정밀진단은 의정부·양주·포천을 포함한 경기 북부 및 인근 지역 방문을 기준으로 합니다. 신청서에 지역을 적어 주시면 방문 가능 여부를 확인해 안내드립니다."},
+    {"q": "침대 프레임 아래 통풍이 결로·곰팡이와 어떤 관련이 있나요?",
+     "a": "자는 동안 몸은 하룻밤 수백 mL의 수분을 내보내고 상당량이 매트리스로 스며듭니다. 프레임 아래가 막혀 있으면 수분이 빠져나가지 못해 매트리스 내부 습도가 올라가고, 곰팡이·집먼지진드기가 좋아하는 조건이 됩니다."},
+]
+
+
+def diag_quiz_html() -> str:
+    parts = []
+    for qi, q in enumerate(DIAGNOSIS_QUESTIONS):
+        options = []
+        for oi, opt in enumerate(q["options"]):
+            oid = "dq-%d-%d" % (qi, oi)
+            options.append(
+                '<label class="dq-option" for="%s" data-score="%d">'
+                '<input type="radio" id="%s" name="q%d" value="%d" data-q="%d">'
+                '<span class="dq-option-mark" aria-hidden="true"></span>'
+                '<span class="dq-option-text"><strong>%s</strong><small>%s</small></span>'
+                '</label>'
+                % (oid, opt["score"], oid, qi, opt["score"], qi, esc(opt["label"]), esc(opt["desc"]))
+            )
+        parts.append(
+            '<fieldset class="dq%s" data-q="%d"%s>'
+            '<legend><span class="dq-no">Q%d</span>%s</legend>'
+            '<p class="dq-help">%s</p>'
+            '<div class="dq-options" role="radiogroup" aria-label="Q%d 선택지">%s</div>'
+            '</fieldset>'
+            % (
+                " is-active" if qi == 0 else "", qi,
+                "" if qi == 0 else " hidden",
+                qi + 1, esc(q["title"]), esc(q["help"]), qi + 1, "".join(options),
+            )
+        )
+    return "\n".join(parts)
+
+
+def diag_data_json() -> str:
+    data = {
+        "questions": [
+            {
+                "short": q["short"],
+                "options": [o["label"] for o in q["options"]],
+                "tips": {str(k): v for k, v in q["tips"].items()},
+            }
+            for q in DIAGNOSIS_QUESTIONS
+        ],
+        "grades": DIAGNOSIS_GRADES,
+        "fillerTips": DIAGNOSIS_FILLER_TIPS,
+        "ctaUrl": CTA.get("url", ""),
+    }
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def diag_faq_html() -> str:
+    return '<div class="faq">%s</div>' % "".join(
+        '<details><summary>%s</summary><p>%s</p></details>' % (esc(f["q"]), esc(f["a"]))
+        for f in DIAGNOSIS_FAQS
+    )
+
+
+def diag_promo_html(root: str = "") -> str:
+    """홈 상단에서 자가진단 페이지로 잇는 배너."""
+    return (
+        '<section class="diag-promo" aria-labelledby="diagPromoTitle"><div class="container diag-promo-inner">'
+        '<div class="diag-promo-copy">'
+        '<span class="eyebrow">FREE SELF CHECK · 30초</span>'
+        '<h2 id="diagPromoTitle">겨울 침실 결로·곰팡이, 30초면 위험도를 알 수 있어요</h2>'
+        '<p>결로·습도·환기·하단 통풍 등 6개 질문에 답하면 <strong>안심·주의·위험</strong> 등급과 맞춤 실천 팁 3가지를 바로 보여드립니다. 설치·회원가입 없이 휴대폰에서 무료로 확인하세요.</p>'
+        '</div>'
+        '<div class="diag-promo-action">'
+        '<a class="btn btn-gold" href="%sdiagnosis/index.html">30초 자가진단 시작하기 %s</a>'
+        '<span class="diag-promo-sub">6문항 · 약 30초 · 응답 저장 없음</span>'
+        '</div>'
+        '</div></section>' % (root, ICON_ARROW)
+    )
+
+
+# ---------------------------------------------------------------------------
 # Cards & snippets
 # ---------------------------------------------------------------------------
 def cover_style(post):
@@ -716,6 +1034,7 @@ def build_index(posts):
         '<h1>잠은 침대가 아니라<br><em>공간</em>에서 결정됩니다</h1>'
         '<p class="lead">%s</p>'
         '<div class="hero-actions">'
+        '<a class="btn btn-gold" href="diagnosis/index.html">30초 결로·곰팡이 자가진단</a>'
         '<a class="btn btn-primary" href="#posts">최신 인사이트 읽기 %s</a>'
         '<button type="button" class="btn btn-ghost" data-cta-open="cta">무료 정밀진단 문의</button>'
         '</div>'
@@ -734,7 +1053,7 @@ def build_index(posts):
         '</div></section>'
         % (
             esc(SITE["description"]), ICON_ARROW,
-            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 3편 · 무료 정밀진단",
+            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 자가진단 · 무료 정밀진단" % len(posts),
         )
     )
 
@@ -776,6 +1095,7 @@ def build_index(posts):
 
     body = (
         hero +
+        diag_promo_html("") +
         '<section class="section" id="posts"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">INSIGHTS</span><h2>최신 수면·공간 인사이트</h2>'
         '<p>매트리스보다 먼저 봐야 할 프레임, 아이 방의 습도와 공기질, 침실 전자파 배치까지 — 측정 기준과 함께 정리했습니다.</p></div></div>'
@@ -803,18 +1123,51 @@ def build_index(posts):
         )
     )
 
+    person_ld = {
+        "@type": "Person",
+        "@id": SITE_URL + "/#person",
+        "name": AUTHOR,
+        "url": SITE_URL + "/about.html",
+        "jobTitle": "홈케어·수면환경 전문가",
+        "description": SITE.get("author_role", ""),
+        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "침대 프레임 수평", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
+        "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
+    }
     jsonld = {
         "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": SITE_TITLE,
-        "description": SITE["description"],
-        "url": SITE_URL + "/",
-        "inLanguage": "ko",
-        "author": {"@type": "Person", "name": AUTHOR},
-        "publisher": {"@type": "Organization", "name": SITE_TITLE, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon.svg"}},
-        "blogPost": [
-            {"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": p["date_iso"], "author": {"@type": "Person", "name": AUTHOR}}
-            for p in posts
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": SITE_URL + "/#website",
+                "name": SITE_TITLE,
+                "alternateName": SITE.get("short_title", ""),
+                "description": SITE["description"],
+                "url": SITE_URL + "/",
+                "inLanguage": "ko",
+                "publisher": {"@id": SITE_URL + "/#person"},
+            },
+            person_ld,
+            {
+                "@type": "Blog",
+                "@id": SITE_URL + "/#blog",
+                "name": SITE_TITLE,
+                "description": SITE["description"],
+                "url": SITE_URL + "/",
+                "inLanguage": "ko",
+                "author": {"@id": SITE_URL + "/#person"},
+                "publisher": {"@id": SITE_URL + "/#person"},
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "@id": p["url"] + "#article",
+                        "headline": p["title"],
+                        "url": p["url"],
+                        "datePublished": p["date_iso"] + "T09:00:00+09:00",
+                        "author": {"@id": SITE_URL + "/#person"},
+                    }
+                    for p in posts
+                ],
+            },
         ],
     }
 
@@ -826,7 +1179,12 @@ def build_index(posts):
         active="index.html",
         body=body,
         og_type="website",
-        head_extra=jsonld_script(jsonld),
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">\n' % esc(SITE_TITLE + " — " + SITE["tagline"])
+            + jsonld_script(jsonld)
+        ),
         body_class="page-home",
     )
     (ROOT / "index.html").write_text(html_doc, encoding="utf-8")
@@ -846,8 +1204,10 @@ def build_post(post, posts):
     if 0 <= idx < len(posts) - 1:
         next_post = posts[idx + 1]  # older
 
-    content = post["html"].replace("<!--AD_SLOT:in_article-->", ad_slot("in_article")).replace("<!--AD_SLOT:below_post-->", "")
+    content = enhance_infographics(post["html"])
+    content = content.replace("<!--AD_SLOT:in_article-->", ad_slot("in_article")).replace("<!--AD_SLOT:below_post-->", "")
     content = content.replace("<!--AD_SLOT:below_post-->", "")
+    faqs = extract_faqs(post["html"])
 
     toc_items = []
     for item in post["toc"]:
@@ -903,13 +1263,8 @@ def build_post(post, posts):
         pn_items.append('<a class="next" href="%s.html"><span>이전 글 →</span><strong>%s</strong></a>' % (esc(next_post["slug"]), esc(next_post["title"])))
     prev_next = '<nav class="prev-next" aria-label="이전·다음 글">%s</nav>' % "".join(pn_items) if pn_items else ""
 
-    related_posts = [p for p in posts if p["slug"] != post["slug"]][:2]
-    related = ""
-    if related_posts:
-        related = (
-            '<section class="related"><h2>이어서 읽을 인사이트</h2><div class="card-grid">%s</div></section>'
-            % "".join(post_card_html(p, root) for p in related_posts)
-        )
+    related = related_posts_html(post, posts, root)
+    lead_magnet = lead_magnet_html(post, root)
 
     breadcrumb = (
         '<nav aria-label="breadcrumb"><ol class="breadcrumb">'
@@ -931,7 +1286,7 @@ def build_post(post, posts):
         '<div class="prose" data-article-body>%s</div>'
         '<div class="post-end"><div class="tag-list">%s</div>%s</div>'
         '</article>'
-        '%s%s%s%s%s'
+        '%s%s%s%s%s%s'
         '</div>'
         '<aside class="toc-aside">%s</aside>'
         '</div></div></div>'
@@ -939,6 +1294,7 @@ def build_post(post, posts):
             breadcrumb, header, toc_mobile, content,
             post_tags_html(post, root, as_links=True),
             share_row,
+            lead_magnet,
             cta_banner_html(),
             ad_slot("below_post"),
             author_box,
@@ -948,22 +1304,38 @@ def build_post(post, posts):
         )
     )
 
-    jsonld = {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "mainEntityOfPage": {"@type": "WebPage", "@id": post["url"]},
-        "headline": post["title"],
-        "description": post["summary"],
-        "datePublished": post["date_iso"] + "T09:00:00+09:00",
-        "dateModified": post["date_iso"] + "T09:00:00+09:00",
-        "inLanguage": "ko",
-        "articleSection": post["category"],
-        "keywords": ", ".join(post["tags"]),
-        "wordCount": post["chars"],
-        "author": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
-        "publisher": {"@type": "Organization", "name": SITE_TITLE, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon.svg"}},
-        "image": SITE_URL + "/assets/og-cover.png",
-    }
+    graph = [
+        {
+            "@type": ["BlogPosting", "Article"],
+            "@id": post["url"] + "#article",
+            "mainEntityOfPage": {"@type": "WebPage", "@id": post["url"]},
+            "headline": post["title"],
+            "description": post["summary"],
+            "datePublished": post["date_iso"] + "T09:00:00+09:00",
+            "dateModified": post["date_iso"] + "T09:00:00+09:00",
+            "inLanguage": "ko",
+            "articleSection": post["category"],
+            "keywords": ", ".join(post["tags"]),
+            "wordCount": post["chars"],
+            "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+            "publisher": {"@type": "Organization", "name": SITE_TITLE, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon.svg"}},
+            "image": [{"@type": "ImageObject", "url": SITE_URL + "/assets/og-cover.png", "width": 1200, "height": 630}],
+            "isPartOf": {"@id": SITE_URL + "/#website"},
+            "about": [{"@type": "Thing", "name": t} for t in [post["category"]] + post["tags"]],
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": post["url"] + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": post["category"], "item": SITE_URL + "/#posts"},
+                {"@type": "ListItem", "position": 3, "name": post["title"], "item": post["url"]},
+            ],
+        },
+    ]
+    if faqs:
+        graph.append(faq_jsonld(faqs, post["url"]))
+    jsonld = {"@context": "https://schema.org", "@graph": graph}
 
     html_doc = page_shell(
         title="%s | %s" % (post["title"], SITE_TITLE),
@@ -976,8 +1348,12 @@ def build_post(post, posts):
         head_extra=(
             '<meta property="article:published_time" content="%sT09:00:00+09:00">\n'
             '<meta property="article:section" content="%s">\n%s'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">\n'
             % (post["date_iso"], esc(post["category"]),
-               "".join('<meta property="article:tag" content="%s">\n' % esc(t) for t in post["tags"]))
+               "".join('<meta property="article:tag" content="%s">\n' % esc(t) for t in post["tags"]),
+               esc(post["title"]))
             + jsonld_script(jsonld)
         ),
         body_class="page-post",
@@ -1008,10 +1384,40 @@ def build_about(posts):
             cta_banner_html(),
         )
     )
+    person_ld = {
+        "@type": "Person",
+        "@id": SITE_URL + "/#person",
+        "name": AUTHOR,
+        "url": SITE_URL + "/about.html",
+        "jobTitle": "홈케어·수면환경 전문가",
+        "description": SITE.get("author_role", ""),
+        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "침대 프레임 수평", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
+        "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
+    }
     jsonld = {
-        "@context": "https://schema.org", "@type": "AboutPage",
-        "name": "연구소 소개 — " + SITE_TITLE, "url": SITE_URL + "/about.html",
-        "inLanguage": "ko", "mainEntity": {"@type": "Person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "@id": SITE_URL + "/about.html#page",
+                "name": "연구소 소개 — " + SITE_TITLE,
+                "url": SITE_URL + "/about.html",
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "mainEntity": {"@id": SITE_URL + "/#person"},
+                "about": {"@id": SITE_URL + "/#person"},
+            },
+            person_ld,
+            {
+                "@type": "WebSite",
+                "@id": SITE_URL + "/#website",
+                "name": SITE_TITLE,
+                "url": SITE_URL + "/",
+                "description": SITE["description"],
+                "inLanguage": "ko",
+                "publisher": {"@id": SITE_URL + "/#person"},
+            },
+        ],
     }
     html_doc = page_shell(
         title="연구소 소개 | %s" % SITE_TITLE,
@@ -1020,10 +1426,99 @@ def build_about(posts):
         root="",
         active="about.html",
         body=body,
-        head_extra=jsonld_script(jsonld),
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">\n' % esc("연구소 소개 — " + SITE_TITLE)
+            + jsonld_script(jsonld)
+        ),
         body_class="page-about",
     )
     (ROOT / "about.html").write_text(html_doc, encoding="utf-8")
+
+
+def build_diagnosis(posts):
+    """30초 침실 결로·곰팡이 위험도 자가진단 페이지 (/diagnosis/index.html)."""
+    template = render_template("diagnosis.html")
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)"
+    related = "".join(post_card_html(p, "../") for p in posts[:3])
+    body = (
+        template
+        .replace("{{ROOT}}", "../")
+        .replace("{{QUIZ_HTML}}", diag_quiz_html())
+        .replace("{{QUIZ_JSON}}", diag_data_json())
+        .replace("{{FAQ_HTML}}", diag_faq_html())
+        .replace("{{RELATED_POSTS}}", related)
+        .replace("{{CTA_URL}}", esc(cta_url))
+        .replace("{{CTA_LABEL}}", esc(cta_label))
+        .replace("{{CTA_BANNER}}", cta_banner_html())
+    )
+    description = (
+        "30초면 끝나는 침실 결로·곰팡이 위험도 자가진단. 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·"
+        "벽면 곰팡이·침구 눅눅함 6개 문항으로 위험 등급(안심·주의·위험)과 맞춤 실천 팁 3가지를 바로 알려드립니다."
+    )
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": DIAGNOSIS_URL,
+                "name": "30초 침실 결로·곰팡이 위험도 자가진단 — " + SITE_TITLE,
+                "description": description,
+                "url": DIAGNOSIS_URL,
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE_URL + "/assets/og-cover.png", "width": 1200, "height": 630},
+            },
+            {
+                "@type": "WebApplication",
+                "@id": DIAGNOSIS_URL + "#tool",
+                "name": "30초 침실 결로·곰팡이 위험도 자가진단",
+                "url": DIAGNOSIS_URL,
+                "description": description,
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Any",
+                "browserRequirements": "HTML5, JavaScript",
+                "isAccessibleForFree": True,
+                "inLanguage": "ko",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "isPartOf": {"@id": DIAGNOSIS_URL},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": DIAGNOSIS_URL + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "30초 침실 결로·곰팡이 위험도 자가진단", "item": DIAGNOSIS_URL},
+                ],
+            },
+            faq_jsonld(DIAGNOSIS_FAQS, DIAGNOSIS_URL),
+        ],
+    }
+    html_doc = page_shell(
+        title="30초 침실 결로·곰팡이 위험도 자가진단 | %s" % SITE_TITLE,
+        description=description,
+        canonical=DIAGNOSIS_URL,
+        root="../",
+        active="diagnosis/index.html",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="30초 침실 결로·곰팡이 위험도 자가진단">\n'
+            '<link rel="stylesheet" href="../assets/diagnosis.css">\n'
+            % ()
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-diagnosis",
+    )
+    out_dir = ROOT / "diagnosis"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
 
 def build_404():
@@ -1049,14 +1544,17 @@ def build_404():
 
 
 def build_feeds(posts):
-    # robots.txt
+    # robots.txt — 신규 글·/diagnosis/ 페이지는 sitemap.xml에 자동 포함된다
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
+        "User-agent: *\nAllow: /\nAllow: /diagnosis/\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
     )
     # sitemap.xml
+    latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED)
     urls = [
-        '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, max(p["date_iso"] for p in posts) if posts else "2026-12-18"),
-        '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, max(p["date_iso"] for p in posts) if posts else "2026-12-18"),
+        '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
+        '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
+        '<url><loc>%s/diagnosis/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, DIAGNOSIS_UPDATED),
     ]
     for p in posts:
         urls.append(
@@ -1145,12 +1643,13 @@ def main():
     for p in posts:
         build_post(p, posts)
     build_about(posts)
+    build_diagnosis(posts)
     build_404()
     build_feeds(posts)
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, 404.html, sitemap.xml, robots.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, diagnosis/index.html, 404.html, sitemap.xml, robots.txt, rss.xml, feed.json")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@
       { "label": "홈", "href": "index.html" },
       { "label": "인사이트", "href": "index.html#posts" },
       { "label": "주제", "href": "index.html#topics" },
+      { "label": "자가진단", "href": "diagnosis/index.html" },
       { "label": "연구소 소개", "href": "about.html" }
     ]
   },
