@@ -135,6 +135,11 @@ def ft(v: float) -> str:
     return f"{fm(v)}℃"
 
 
+def fth(v: float) -> str:
+    """소제목·목차용 온도 표기: build.py의 plain_text가 ASCII 하이픈을 지우므로 유니코드 마이너스(U+2212)를 쓴다."""
+    return ft(v).replace("-", "\u2212")
+
+
 def fp(v: float) -> str:
     return f"{fm(v)}%"
 
@@ -677,7 +682,7 @@ def build_markdown(ctx: dict) -> str:
     L.append("")
     for rank, s in enumerate(ranked, start=1):
         L.append(
-            f"### {rank}. {s['name']} — 최한일 {ft(s['tmin_abs'])}({md_date(s['tmin_abs_date'])}), "
+            f"### {rank}. {s['name']} — 최한일 {fth(s['tmin_abs'])}({md_date(s['tmin_abs_date'])}), "
             f"노후 창호 위험일 {s['old_risk_days']}일"
         )
         L.append("")

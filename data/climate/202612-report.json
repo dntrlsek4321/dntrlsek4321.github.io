@@ -6,7 +6,7 @@
     "end": "2026-12-18",
     "days": 30
   },
-  "fetched_at_kst": "2026-12-19 15:53",
+  "fetched_at_kst": "2026-12-19 15:55",
   "source": {
     "api": "https://archive-api.open-meteo.com/v1/archive",
     "dataset": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
