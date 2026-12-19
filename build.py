@@ -2431,9 +2431,62 @@ def build_404():
 
 def build_feeds(posts):
     # robots.txt — 신규 글·/diagnosis/·무료 도구 페이지는 sitemap.xml에 자동 포함된다
-    (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nAllow: /diagnosis/\nAllow: /humidity-calc/\nAllow: /replace-check/\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
-    )
+    # AI 검색·AI 크롤러(ChatGPT·Copilot·Perplexity·Claude·Gemini)는 명시적으로 허용한다
+    ai_agents = ("OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended")
+    robots_lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Allow: /diagnosis/",
+        "Allow: /humidity-calc/",
+        "Allow: /replace-check/",
+        "",
+    ]
+    for agent in ai_agents:
+        robots_lines += ["User-agent: %s" % agent, "Allow: /", ""]
+    robots_lines.append("Sitemap: %s/sitemap.xml" % SITE_URL)
+    (ROOT / "robots.txt").write_text("\n".join(robots_lines) + "\n", encoding="utf-8")
+
+    # llms.txt — AI 검색(ChatGPT·Copilot·Perplexity·Claude 등)에 사이트·도구·글 요약을 한 번에 제공
+    def one_line(value) -> str:
+        return re.sub(r"\s+", " ", str(value)).strip()
+
+    def md_link_text(value) -> str:
+        return one_line(value).replace("[", "(").replace("]", ")")
+
+    llms = [
+        "# %s" % SITE_TITLE,
+        "",
+        "> %s" % one_line(SITE["description"]),
+        "",
+        "- 사이트: %s/" % SITE_URL,
+        "- 운영: %s — %s" % (AUTHOR, one_line(SITE.get("author_role", ""))),
+        "- 지역: %s" % one_line(SITE.get("region", "")),
+        "- 언어: 한국어 (ko)",
+        "- 연구소 소개: %s/about.html" % SITE_URL,
+        "- 사이트맵: %s/sitemap.xml" % SITE_URL,
+        "",
+        "## 무료 도구",
+        "",
+        "- [30초 침실 결로·곰팡이 위험도 자가진단](%s/diagnosis/): 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·벽면 곰팡이·침구 눅눅함 6개 문항으로 위험 등급(안심·주의·위험)과 맞춤 실천 팁 3가지를 알려줍니다." % SITE_URL,
+        "- [겨울 침실 적정 습도·환기 계산기](%s/humidity-calc/): 실내 온도·현재 상대습도·바깥 기온·창 결로 여부를 넣으면 목표 습도 범위, 이슬점, 하루 권장 환기 횟수·시간을 계산합니다." % SITE_URL,
+        "- [매트리스·프레임 교체 시기 1분 체크](%s/replace-check/): 사용 기간·꺼짐·프레임 삐걱·곰팡이·세탁 주기·습도·환기 6문항으로 교체 신호 점수(0~100점)와 먼저 바꿔야 할 쪽(프레임·매트리스·습도 환경)을 알려줍니다." % SITE_URL,
+        "",
+        "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
+        "",
+    ]
+    for p in posts:
+        llms.append(
+            "- [%s](%s): %s (발행 %s)"
+            % (md_link_text(p["title"]), p["url"], one_line(p["summary"]), p["date_iso"])
+        )
+    llms += [
+        "",
+        "## 안내",
+        "",
+        "- 모든 내용은 일반적인 정보 제공과 교육 목적이며, 의학적 진단·치료를 대신하지 않습니다.",
+        "- 인용 시 출처로 해당 글의 URL을 함께 표기해 주세요.",
+    ]
+    (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
     site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED)
@@ -2545,7 +2598,7 @@ def main():
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, 404.html, sitemap.xml, robots.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
 
 
 if __name__ == "__main__":

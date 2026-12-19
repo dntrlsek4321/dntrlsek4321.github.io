@@ -26,7 +26,7 @@ Jekyll이나 별도 프레임워크 없이 **Python 표준 라이브러리만으
 ├── index.html           # 홈 (생성물)
 ├── about.html           # 연구소 소개 (생성물)
 ├── 404.html             # 404 페이지 (생성물)
-├── sitemap.xml, robots.txt, rss.xml, feed.json   # 생성물
+├── sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json   # 생성물 (llms.txt = AI 검색용 사이트·도구·글 요약, 새 글마다 자동 갱신)
 └── .nojekyll            # GitHub Pages Jekyll 비활성화
 ```
 
