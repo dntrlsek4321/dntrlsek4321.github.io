@@ -1639,6 +1639,9 @@ def build_feeds(posts):
     # .nojekyll
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
+    # GitHub Pages 커스텀 도메인 (2026-12-19 sleepspacelab.kr 연결)
+    (ROOT / "CNAME").write_text("sleepspacelab.kr\n", encoding="utf-8")
+
 
 def main():
     posts = load_posts()
