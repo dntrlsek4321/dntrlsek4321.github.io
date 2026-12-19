@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Generate 1080x1080 summary card-news PNGs for every post.
+
+출력: assets/cards/{slug}.png
+사용법: python3 scripts/make_summary_cards.py
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / "assets" / "cards"
+SANS = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
+SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
+
+W = H = 1080
+BG = "#f5f0e6"
+GRID = "#e7dfd0"
+PANEL = "#fffdf8"
+LINE = "#e1d8c8"
+INK = "#1e1b16"
+INK2 = "#4a443a"
+INK3 = "#7b7264"
+CREDIT = "박상면의 수면·공간환경 연구소"
+DOMAIN = "sleepspacelab.kr"
+
+# 글별 요약 카드 데이터 — 새 글을 발행하면 여기에 한 항목을 추가하고 다시 실행하세요.
+CARDS = {
+    "bed-frame-level-breathability": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 01 · 침대 구조",
+        "category": "침대 구조",
+        "title": "아침마다 허리·목이\n뻐근한 진짜 이유",
+        "subtitle": "매트리스보다 먼저 봐야 할 프레임 수평과 통기성",
+        "metrics": [("±0.5°", "프레임 수평 허용 기준"), ("3.5cm", "2m 침대 1° 기울기"), ("5~7cm", "폼·라텍스 갈빗대 간격")],
+    },
+    "bedroom-humidity-air-quality": {
+        "accent": "#35688a", "accent2": "#4b82a8", "soft": "#d9e6f2",
+        "kicker": "INSIGHT 02 · 침실 공기",
+        "category": "침실 공기",
+        "title": "아이 방 비염·아토피가\n안 잡힌다면?",
+        "subtitle": "침실 습도·온도·TVOC·미세먼지 관리법",
+        "metrics": [("45~55%", "침실 습도 목표"), ("20~22℃", "아이 방 목표 온도"), ("1,000ppm↓", "이산화탄소 기준")],
+    },
+    "bedroom-emf-layout": {
+        "accent": "#8a5a2b", "accent2": "#a9763f", "soft": "#f3e3c2",
+        "kicker": "INSIGHT 03 · 전자파·배치",
+        "category": "전자파·배치",
+        "title": "돌침대·전자기기 옆에서\n자는 게 위험할까?",
+        "subtitle": "수면 공간 전자파 측정과 안전한 침실 배치 기준",
+        "metrics": [("83.3µT", "국내 전자파 인체보호기준"), ("0.37%", "생활가전 30cm 거리"), ("30cm", "충전기·멀티탭 최소 거리")],
+    },
+    "uijeongbu-apartment-winter-condensation": {
+        "accent": "#35688a", "accent2": "#4b82a8", "soft": "#d9e6f2",
+        "kicker": "INSIGHT 04 · 침실 공기",
+        "category": "침실 공기",
+        "title": "의정부 아파트\n겨울 결로·곰팡이",
+        "subtitle": "침실 습도 45~55% 맞추는 법과 30초 자가진단",
+        "metrics": [("-3.5℃", "의정부 1월 평년기온"), ("45~55%", "침실 목표 습도"), ("9.3℃", "20℃·50% 이슬점")],
+    },
+    "yangju-house-first-floor-bed-moisture": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 05 · 침대 구조",
+        "category": "침대 구조",
+        "title": "양주 전원주택·빌라 1층\n침대 습기 점검법",
+        "subtitle": "마루 기울기와 프레임 수평·하단 통풍",
+        "metrics": [("-4.8℃", "양주 1월 평년기온"), ("0.17°", "1m 수평자 틈 3mm"), ("5~7cm", "폼·라텍스 갈빗대 간격")],
+    },
+    "pocheon-dongducheon-kids-room-condensation": {
+        "accent": "#35688a", "accent2": "#4b82a8", "soft": "#d9e6f2",
+        "kicker": "INSIGHT 06 · 침실 공기",
+        "category": "침실 공기",
+        "title": "포천·동두천 아이 방\n결로·곰팡이",
+        "subtitle": "겨울 가습기·제습기 위치와 습도 관리 기준",
+        "metrics": [("-4.5℃", "포천 1월 평년기온"), ("45~55%", "아이 방 목표 습도"), ("30cm·2m", "가습기 벽·코 거리")],
+    },
+}
+
+
+def font(path, size):
+    return ImageFont.truetype(path, size)
+
+
+def text_w(draw, s, f):
+    box = draw.textbbox((0, 0), s, font=f)
+    return box[2] - box[0]
+
+
+def fit_font(draw, lines, path, start, minimum, max_w):
+    size = start
+    while size > minimum and max(text_w(draw, ln, font(path, size)) for ln in lines) > max_w:
+        size -= 2
+    return size
+
+
+def draw_tracked(draw, xy, s, f, fill, tracking=2, stroke=0):
+    x, y = xy
+    for ch in s:
+        draw.text((x, y), ch, font=f, fill=fill, stroke_width=stroke, stroke_fill=fill)
+        x += text_w(draw, ch, f) + tracking
+    return x
+
+
+def make_card(slug, data):
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    accent = data["accent"]
+    accent2 = data["accent2"]
+    soft = data["soft"]
+
+    # subtle grid background
+    for y in range(0, H, 60):
+        d.line([(0, y), (W, y)], fill=GRID, width=1)
+    for x in range(0, W, 60):
+        d.line([(x, 0), (x, H)], fill=GRID, width=1)
+
+    # decorative soft circle (top-right)
+    d.ellipse([(W - 300, -170), (W + 130, 260)], fill=soft)
+    d.ellipse([(W - 246, -116), (W + 76, 206)], outline=accent, width=2)
+
+    M = 72
+    # top brand line
+    d.rounded_rectangle([(M, 64), (M + 44, 108)], radius=12, fill=accent)
+    d.ellipse([(M + 11, 75), (M + 33, 97)], fill=PANEL)
+    d.ellipse([(M + 19, 73), (M + 37, 91)], fill=accent)
+    d.line([(M + 8, 100), (M + 36, 100)], fill=PANEL, width=3)
+    draw_tracked(d, (M + 60, 66), "SLEEP & SPACE LAB", font(SANS, 22), accent, tracking=2)
+    d.text((M + 60, 94), CREDIT, font=font(SANS, 20), fill=INK3)
+
+    # category chip (top-right, below circle)
+    chip_f = font(SANS, 22)
+    cw = text_w(d, data["category"], chip_f) + 46
+    cx = W - M - cw
+    d.rounded_rectangle([(cx, 66), (cx + cw, 112)], radius=23, fill=accent)
+    d.text((cx + 23, 73), data["category"], font=chip_f, fill=PANEL, stroke_width=1, stroke_fill=PANEL)
+
+    # kicker
+    draw_tracked(d, (M, 188), data["kicker"], font(SANS, 22), accent2, tracking=2)
+
+    # title
+    lines = data["title"].split("\n")
+    tsize = fit_font(d, lines, SERIF, 88, 60, W - 2 * M)
+    tf = font(SERIF, tsize)
+    y = 234
+    for ln in lines:
+        d.text((M - 4, y), ln, font=tf, fill=INK, stroke_width=2, stroke_fill=INK)
+        y += int(tsize * 1.22)
+
+    # subtitle
+    sub_lines = [data["subtitle"]]
+    if text_w(d, data["subtitle"], font(SANS, 30)) > W - 2 * M:
+        # simple split at middle space
+        words = data["subtitle"].split(" ")
+        best, acc = None, ""
+        for i in range(1, len(words)):
+            left = " ".join(words[:i])
+            right = " ".join(words[i:])
+            score = max(text_w(d, left, font(SANS, 30)), text_w(d, right, font(SANS, 30)))
+            if best is None or score < best:
+                best, best_pair = score, (left, right)
+        sub_lines = list(best_pair)
+    sf = font(SANS, 30)
+    y = min(y + 22, 514)
+    for ln in sub_lines:
+        d.text((M, y), ln, font=sf, fill=INK2)
+        y += 42
+
+    # divider
+    d.line([(M, 594), (W - M, 594)], fill=LINE, width=2)
+    d.line([(M, 594), (M + 84, 594)], fill=accent, width=5)
+
+    # metrics
+    row_y = 626
+    row_h = 104
+    gap = 14
+    val_f_size = 58
+    for val, label in data["metrics"]:
+        d.rounded_rectangle([(M, row_y), (W - M, row_y + row_h)], radius=22, fill=PANEL, outline=LINE, width=2)
+        d.rounded_rectangle([(M + 18, row_y + 20), (M + 28, row_y + row_h - 20)], radius=5, fill=accent)
+        vf = font(SERIF, val_f_size)
+        while text_w(d, val, vf) > 372 and val_f_size > 34:
+            val_f_size -= 2
+            vf = font(SERIF, val_f_size)
+        d.text((M + 46, row_y + (row_h - val_f_size * 1.28) // 2 + 2), val, font=vf, fill=accent, stroke_width=2, stroke_fill=accent)
+        lf = font(SANS, 27)
+        lw = text_w(d, label, lf)
+        d.text((W - M - 30 - lw, row_y + (row_h - 36) // 2), label, font=lf, fill=INK2)
+        row_y += row_h + gap
+
+    # footer
+    fy = 1006
+    d.line([(M, fy - 16), (W - M, fy - 16)], fill=LINE, width=2)
+    d.text((M, fy), DOMAIN, font=font(SERIF, 34), fill=INK, stroke_width=1, stroke_fill=INK)
+    right = "핵심 수치 3줄 요약 · 저장·공유용"
+    rf = font(SANS, 21)
+    d.text((W - M - text_w(d, right, rf), fy + 10), right, font=rf, fill=INK3)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out = OUT_DIR / ("%s.png" % slug)
+    img.save(out, "PNG", optimize=True)
+    return out
+
+
+def main():
+    for slug, data in CARDS.items():
+        out = make_card(slug, data)
+        print("saved", out.relative_to(ROOT), out.stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    main()

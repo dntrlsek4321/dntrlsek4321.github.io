@@ -45,6 +45,9 @@ BUILD_YEAR = 2026
 # 리드 마그넷(자가진단) 페이지 — build.py가 templates/diagnosis.html로 생성
 DIAGNOSIS_URL = SITE_URL + "/diagnosis/"
 DIAGNOSIS_UPDATED = "2026-12-19"
+HUMIDITY_URL = SITE_URL + "/humidity-calc/"
+REPLACE_URL = SITE_URL + "/replace-check/"
+TOOLS_UPDATED = "2026-12-19"
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
 CATEGORY_STYLE = {
@@ -518,6 +521,8 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html#posts">인사이트</a></li>'
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
+        '<li><a href="%shumidity-calc/index.html">겨울 침실 습도·환기 계산기</a></li>'
+        '<li><a href="%sreplace-check/index.html">매트리스·프레임 교체 시기 체크</a></li>'
         '<li><a href="%sabout.html">연구소 소개</a></li>'
         '</ul></div>'
         '<div class="footer-col"><h3>구독 · 문의</h3><ul>'
@@ -535,7 +540,7 @@ def footer_html(root: str = "") -> str:
         % (
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
-            root, root, root, root, root,
+            root, root, root, root, root, root, root,
             root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
@@ -732,6 +737,53 @@ def lead_magnet_html(post, root: str = "../") -> str:
         '</aside>'
         % (root, esc(src), ICON_ARROW)
     )
+
+
+def summary_card_html(post, root: str = "../") -> str:
+    """글 하단에 1080×1080 요약 카드뉴스 PNG와 저장 안내를 넣는다."""
+    slug = post["slug"]
+    title = post["title"]
+    src = "%sassets/cards/%s.png" % (root, slug)
+    alt = "%s — 핵심 수치 요약 카드뉴스 (1080×1080)" % title
+    return (
+        '<aside class="summary-card" aria-label="요약 카드뉴스 PNG 저장">'
+        '<div class="summary-card-copy">'
+        '<span class="summary-card-eyebrow">SUMMARY CARD · 저장·공유용</span>'
+        '<h3>이 글을 한 장으로 — 요약 카드뉴스</h3>'
+        '<p>제목과 핵심 수치 3줄, 연구소 주소를 담은 1080×1080 정사각형 카드뉴스입니다. 휴대폰에서는 이미지를 길게 눌러 저장하거나, 아래 버튼으로 PNG 파일을 내려받아 가족·지인에게 공유해 보세요.</p>'
+        '<a class="btn btn-ghost btn-sm" href="%s" download="%s-summary.png">카드뉴스 PNG 저장하기 %s</a>'
+        '</div>'
+        '<a class="summary-card-img" href="%s" target="_blank" rel="noopener" aria-label="%s 새 창에서 크게 보기">'
+        '<img src="%s" alt="%s" width="1080" height="1080" loading="lazy" decoding="async">'
+        '</a>'
+        '</aside>'
+        % (src, esc(slug), ICON_ARROW, src, esc(alt), src, esc(alt))
+    )
+
+
+def tools_section_html(root: str = "") -> str:
+    """홈(#tools)에서 무료 계산기 2종과 자가진단으로 잇는 섹션."""
+    html = (
+        '<section class="section" id="tools"><div class="container">'
+        '<div class="section-head"><div><span class="eyebrow">FREE TOOLS</span><h2>숫자로 바로 확인하는 무료 도구</h2>'
+        '<p>온습도계 숫자만 넣거나 몇 가지 질문에 답하면, 결로 기준에 맞는 목표 습도와 교체 시기를 바로 알려드립니다. 설치·회원가입 없이 휴대폰에서 무료로 사용하세요.</p></div></div>'
+        '<div class="tool-promo-grid">'
+        '<a class="tool-promo-card" href="{{ROOT}}humidity-calc/index.html">'
+        '<span class="tool-promo-eyebrow">CALCULATOR · 계산기 2탄</span>'
+        '<h3>겨울 침실 적정 습도·환기 계산기</h3>'
+        '<p>실내 온도·현재 습도·바깥 기온·창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 하루 권장 환기 횟수·시간, 맞춤 팁 3가지를 보여드립니다.</p>'
+        '<div class="tool-promo-tags"><span>이슬점 근사 공식</span><span>45~55% 목표</span><span>환기 횟수</span></div>'
+        '<span class="read-more">계산기 열기 {{ARROW}}</span></a>'
+        '<a class="tool-promo-card" href="{{ROOT}}replace-check/index.html">'
+        '<span class="tool-promo-eyebrow">CHECKLIST · 계산기 3탄</span>'
+        '<h3>매트리스·프레임 교체 시기 1분 체크</h3>'
+        '<p>사용 기간, 꺼짐·허리 불편, 프레임 삐걱·수평, 곰팡이·냄새, 세탁 주기 등 6문항으로 0~100점 교체 신호를 확인하고 먼저 손봐야 할 쪽을 알려드립니다.</p>'
+        '<div class="tool-promo-tags"><span>0~100점</span><span>프레임 vs 매트리스</span><span>3단계 등급</span></div>'
+        '<span class="read-more">1분 체크하기 {{ARROW}}</span></a>'
+        '</div>'
+        '</div></section>'
+    )
+    return html.replace("{{ROOT}}", root).replace("{{ARROW}}", ICON_ARROW)
 
 
 # ---------------------------------------------------------------------------
@@ -1053,7 +1105,7 @@ def build_index(posts):
         '</div></section>'
         % (
             esc(SITE["description"]), ICON_ARROW,
-            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 자가진단 · 무료 정밀진단" % len(posts),
+            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 도구 2종 · 무료 자가진단 · 무료 정밀진단" % len(posts),
         )
     )
 
@@ -1096,6 +1148,7 @@ def build_index(posts):
     body = (
         hero +
         diag_promo_html("") +
+        tools_section_html("") +
         '<section class="section" id="posts"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">INSIGHTS</span><h2>최신 수면·공간 인사이트</h2>'
         '<p>매트리스보다 먼저 봐야 할 프레임, 아이 방의 습도와 공기질, 침실 전자파 배치까지 — 측정 기준과 함께 정리했습니다.</p></div></div>'
@@ -1265,6 +1318,7 @@ def build_post(post, posts):
 
     related = related_posts_html(post, posts, root)
     lead_magnet = lead_magnet_html(post, root)
+    summary_card = summary_card_html(post, root)
 
     breadcrumb = (
         '<nav aria-label="breadcrumb"><ol class="breadcrumb">'
@@ -1286,7 +1340,7 @@ def build_post(post, posts):
         '<div class="prose" data-article-body>%s</div>'
         '<div class="post-end"><div class="tag-list">%s</div>%s</div>'
         '</article>'
-        '%s%s%s%s%s%s'
+        '%s%s%s%s%s%s%s'
         '</div>'
         '<aside class="toc-aside">%s</aside>'
         '</div></div></div>'
@@ -1294,6 +1348,7 @@ def build_post(post, posts):
             breadcrumb, header, toc_mobile, content,
             post_tags_html(post, root, as_links=True),
             share_row,
+            summary_card,
             lead_magnet,
             cta_banner_html(),
             ad_slot("below_post"),
@@ -1319,7 +1374,10 @@ def build_post(post, posts):
             "wordCount": post["chars"],
             "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
             "publisher": {"@type": "Organization", "name": SITE_TITLE, "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/favicon.svg"}},
-            "image": [{"@type": "ImageObject", "url": SITE_URL + "/assets/og-cover.png", "width": 1200, "height": 630}],
+            "image": [
+                {"@type": "ImageObject", "url": SITE_URL + "/assets/cards/%s.png" % post["slug"], "width": 1080, "height": 1080},
+                {"@type": "ImageObject", "url": SITE_URL + "/assets/og-cover.png", "width": 1200, "height": 630},
+            ],
             "isPartOf": {"@id": SITE_URL + "/#website"},
             "about": [{"@type": "Thing", "name": t} for t in [post["category"]] + post["tags"]],
         },
@@ -1521,6 +1579,834 @@ def build_diagnosis(posts):
     (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 2탄 — 겨울 침실 적정 습도·환기 계산기 (/humidity-calc/)
+# ---------------------------------------------------------------------------
+HUMIDITY_FAQS = [
+    {"q": "이 계산기는 어떤 기준으로 목표 습도를 계산하나요?",
+     "a": "국토교통부 공동주택 결로 방지를 위한 설계기준의 창틀·창짝 온도차이비율(TDR) 상한 0.28을 보수적으로 가정해 창 표면 온도를 어림하고, 표면 온도보다 1℃ 낮은 이슬점이 되는 습도를 마그누스 근사식으로 역산합니다. 여기에 일반 쾌적 하한 40%와 집먼지진드기 억제 상한 55%를 적용하고, 창에 결로가 보이면 상한을 3~5%p 더 낮춥니다."}, 
+    {"q": "결로가 없는데도 55%로 제한하는 이유는 무엇인가요?",
+     "a": "습도가 55%를 넘으면 집먼지진드기가 번식하기 쉬워지고 60% 이상에서는 곰팡이가 활발해집니다. 결로가 없더라도 침실 습도는 45~55% 구간을 목표로 관리하는 것이 알레르기·곰팡이 예방에 유리합니다. 바깥이 덜 추운 날은 계산상 상한이 55%로 유지됩니다."},
+    {"q": "바깥 기온이 영상이면 결과가 달라지나요?",
+     "a": "네. 바깥 기온이 올라가면 창 표면 온도가 높아져 결로 방지 상한이 올라가고, 목표 범위는 일반 권장 상한인 55%에 가까워집니다. 다만 실제 창·벽 표면 온도는 단열과 바람에 따라 달라지므로 온습도계로 매일 확인하는 것이 좋습니다."},
+    {"q": "단순 이슬점 근사 공식은 어떻게 쓰나요?",
+     "a": "Td ≈ T − (100 − RH) ÷ 5 입니다. 실내 20℃·습도 50%면 20 − 50 ÷ 5 = 10℃(정확한 값 약 9.3℃), 60%면 20 − 40 ÷ 5 = 12℃(약 12.0℃)로 어림할 수 있습니다. 계산기는 더 정확한 마그누스 근사식을 쓰고, 화면에는 단순 근사식 값도 함께 보여줍니다."},
+    {"q": "입력한 온도와 습도는 저장되거나 전송되나요?",
+     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다."},
+]
+
+
+def tool_faq_html(faqs) -> str:
+    return '<div class="faq">%s</div>' % "".join(
+        '<details><summary>%s</summary><p>%s</p></details>' % (esc(f["q"]), esc(f["a"])) for f in faqs
+    )
+
+
+def tool_page_jsonld(*, page_url, name, description, faqs, breadcrumb_name):
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": page_url,
+                "name": name + " — " + SITE_TITLE,
+                "description": description,
+                "url": page_url,
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "primaryImageOfPage": {"@type": "ImageObject", "url": SITE_URL + "/assets/og-cover.png", "width": 1200, "height": 630},
+            },
+            {
+                "@type": "WebApplication",
+                "@id": page_url + "#tool",
+                "name": name,
+                "url": page_url,
+                "description": description,
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Any",
+                "browserRequirements": "HTML5, JavaScript",
+                "isAccessibleForFree": True,
+                "inLanguage": "ko",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "isPartOf": {"@id": page_url},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": page_url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "무료 도구", "item": SITE_URL + "/#tools"},
+                    {"@type": "ListItem", "position": 3, "name": breadcrumb_name, "item": page_url},
+                ],
+            },
+            faq_jsonld(faqs, page_url),
+        ],
+    }
+
+
+def build_humidity_calc(posts):
+    """겨울 침실 적정 습도·환기 계산기 페이지 (/humidity-calc/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)")
+    faqs = HUMIDITY_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in ("uijeongbu-apartment-winter-condensation", "bedroom-humidity-air-quality", "bed-frame-level-breathability") if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">겨울 침실 적정 습도·환기 계산기</li></ol>
+</nav>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 2탄</span>
+<h1>겨울 침실<br>적정 습도·환기 계산기</h1>
+<p class="lead">실내 온도, 현재 습도, 바깥 기온, 창 결로 여부만 넣으면 <strong>결로 방지 기준에 맞는 목표 습도</strong>와 <strong>하루 환기 횟수·시간</strong>을 바로 알려드려요.</p>
+<ul class="tool-facts"><li>4개 입력 · 약 20초</li><li>회원가입·설치 없음</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#calcCard">바로 계산하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="창문에 맺힌 결로 방울과 습도 45~55% 게이지를 표현한 일러스트">
+<title>결로와 적정 습도 게이지 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="26" y="30" width="178" height="160" rx="14" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2"/>
+<line x1="115" y1="30" x2="115" y2="190" stroke="var(--ig-blue)" stroke-width="3"/>
+<line x1="26" y1="110" x2="204" y2="110" stroke="var(--ig-blue)" stroke-width="3"/>
+<rect x="26" y="190" width="178" height="12" rx="4" fill="var(--ig-blue)" opacity=".55"/>
+<g fill="var(--ig-blue)" opacity=".9">
+<path d="M56 150c0-8 6-15 6-15s6 7 6 15a6 6 0 0 1-12 0z"/>
+<path d="M88 164c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+<path d="M150 152c0-8 6-15 6-15s6 7 6 15a6 6 0 0 1-12 0z"/>
+<path d="M172 74c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+<path d="M50 74c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+</g>
+<rect x="232" y="30" width="102" height="160" rx="18" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="283" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-3)">목표 습도</text>
+<text x="283" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="900" fill="var(--accent)">45~55%</text>
+<rect x="246" y="108" width="74" height="12" rx="6" fill="var(--bg-2)"/>
+<rect x="246" y="108" width="41" height="12" rx="6" fill="var(--accent)"/>
+<rect x="284" y="104" width="3" height="20" rx="1.5" fill="var(--ink)"/>
+<text x="283" y="140" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">이슬점 9.3℃</text>
+<text x="283" y="156" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">창 표면 10.2℃</text>
+<rect x="246" y="166" width="74" height="16" rx="7" fill="var(--gold-soft)"/>
+<text x="283" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-2)">환기 하루 3회</text>
+<rect x="26" y="220" width="308" height="36" rx="12" fill="var(--ig-accent-soft)"/>
+<text x="180" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ig-accent)">온도 · 습도 · 바깥 기온 → 목표 습도와 환기 횟수</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<div class="tool-card" id="calcCard">
+<div class="tool-card-top"><h2>우리 집 침실 조건 입력</h2><span>HYGROMETER · 20초</span></div>
+<form id="hcForm" class="hc-form" novalidate>
+<div class="hc-field">
+<label for="hcTemp">실내 온도</label>
+<div class="hc-input-wrap"><input id="hcTemp" name="hcTemp" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="21"><span>℃</span></div>
+</div>
+<div class="hc-field">
+<label for="hcHum">현재 상대습도</label>
+<div class="hc-input-wrap"><input id="hcHum" name="hcHum" type="number" inputmode="numeric" min="10" max="100" step="1" value="45"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="hcOut">바깥 기온 대략</label>
+<select id="hcOut" name="hcOut"><option value="-10">영하 10℃ 안팎 (한파)</option><option value="-3" selected>영하 3℃ 안팎 (겨울 아침)</option><option value="3">영상 3℃ 안팎 (낮)</option><option value="8">영상 8℃ 안팎 (포근한 날)</option></select>
+</div>
+<div class="hc-field">
+<label for="hcCond">침실 창 결로 여부</label>
+<select id="hcCond" name="hcCond"><option value="none" selected>없음 — 창문이 맑다</option><option value="sometimes">가끔 — 추운 날 아침에만</option><option value="daily">거의 매일 — 물방울·성에</option></select>
+</div>
+<div class="hc-actions"><button type="submit" class="btn btn-primary" id="hcCalcBtn">목표 습도 계산하기</button><button type="button" class="btn btn-ghost btn-sm" id="hcReset">초기화</button></div>
+</form>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 결과는 일반적인 환경 관리 참고 자료입니다.</p>
+</div>
+
+<div class="tool-result" id="hcResult" hidden aria-live="polite" data-level="good">
+<span class="eyebrow">계산 결과</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="hcBadge">적정</span><span class="tool-score">목표 <strong id="hcTarget">40~55%</strong></span></div>
+<h2 id="hcTitle" tabindex="-1">결과</h2>
+<p id="hcDesc"></p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>적정 목표 습도</span><strong id="hcM1">40~55%</strong><small>결로 방지 상한 기준</small></div>
+<div class="hc-metric"><span>지금 이슬점</span><strong id="hcM2">9.3℃</strong><small id="hcM2Sub">단순 근사식 10.0℃</small></div>
+<div class="hc-metric"><span>추정 창 표면</span><strong id="hcM3">11.6℃</strong><small id="hcM3Sub">실외 영하 3℃ 기준</small></div>
+<div class="hc-metric"><span>하루 권장 환기</span><strong id="hcM4">하루 2~3회</strong><small id="hcM4Sub">1회 5~10분 맞통풍</small></div>
+</div>
+<div class="hc-scale" aria-hidden="true"><span class="hc-scale-target" id="hcTargetBar"></span><span class="hc-scale-marker" id="hcMarker"></span></div>
+<div class="hc-scale-labels"><span>0%</span><span>40%</span><span>55%</span><span>60%</span><span>100%</span></div>
+<p class="hc-detail" id="hcDetail"></p>
+<h3 class="tool-sub">지금 바로 실천할 팁</h3>
+<ol class="tool-tips" id="hcTips"></ol>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="hcCopy">결과 복사하기</button>
+<button type="button" class="btn btn-ghost btn-sm" id="hcAgain">조건 바꿔 다시 계산</button>
+<a class="btn btn-ghost btn-sm" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단 →</a>
+</div>
+</div>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>계산 결과가 위험 쪽이라면, 현장에서 직접 확인해 보세요</h3>
+<p>침대 프레임 수평·하단 통기성, 침실 온·습도와 결로 원인, 전자기기 배치까지 의정부·양주·포천 경기 북부 현장에서 직접 측정해 드립니다. 비용은 없고 구글폼으로 30초면 신청할 수 있어요.</p>
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 계산합니다 — 단순 이슬점 근사 공식</h2>
+<div class="tool-formula">
+<p><strong>1) 창 표면 온도 어림:</strong> <code>T표면 = T실내 − TDR × (T실내 − T바깥)</code> — 국토교통부 「공동주택 결로 방지를 위한 설계기준」의 창틀·창짝 온도차이비율(TDR) 상한 0.28을 보수적으로 가정했습니다.</p>
+<p><strong>2) 결로 방지 이슬점 상한:</strong> <code>Td,최대 = T표면 − 1℃</code> (안전 여유)</p>
+<p><strong>3) 그 이슬점이 되는 습도:</strong> 마그누스 근사식으로 역산합니다. 손으로 어림할 때는 <code>Td ≈ T − (100 − RH) ÷ 5</code> — 실내 20℃·습도 50%면 이슬점 약 9.3℃, 60%면 약 12.0℃입니다.</p>
+<p><strong>4) 목표 범위:</strong> 일반 쾌적 하한 40%와 집먼지진드기 억제 상한 55% 중 낮은 값을 쓰고, 창에 결로가 가끔 보이면 3%p, 매일 보이면 5%p 상한을 더 낮춥니다.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../posts/uijeongbu-apartment-winter-condensation.html"><strong>의정부 아파트 결로 대책</strong><span>1월 평균 -3.5℃ 의정부에서 침실 습도 45~55%를 맞추는 환기·제습·가습 루틴.</span></a>
+<a class="tool-guide-card" href="../posts/bedroom-humidity-air-quality.html"><strong>아이 방 공기 5가지 숫자</strong><span>온도 20~22℃, 습도 45~55%, CO₂·미세먼지·TVOC 기준과 하루 5분 루틴.</span></a>
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 자가진단</strong><span>6문항으로 안심·주의·위험 등급과 맞춤 실천 팁 3가지를 바로 확인하세요.</span></a>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("hcForm");
+  var result = document.getElementById("hcResult");
+  if (!form || !result) return;
+  var temp = document.getElementById("hcTemp");
+  var hum = document.getElementById("hcHum");
+  var outSel = document.getElementById("hcOut");
+  var condSel = document.getElementById("hcCond");
+  var last = null;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function dewPoint(t, rh) {
+    var e = Math.max(0.01, (rh / 100) * es(t));
+    var l = Math.log(e / 6.112);
+    return 243.12 * l / (17.62 - l);
+  }
+  function rhForDewPoint(t, td) { return clamp(100 * es(td) / es(t), 0, 100); }
+  function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function tname(t) { return t < 0 ? "영하 " + Math.abs(t) + "℃" : "영상 " + t + "℃"; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+
+  function buildTips(cause) {
+    var sets = {
+      good: [
+        { t: "온습도계는 머리맡 1m 높이에", b: "창가나 난방기 앞이 아닌 침대 머리맡에 두고 매일 같은 시간에 읽으면 우리 집 패턴이 보입니다." },
+        { t: "하루 2~3회, 5~10분 맞통풍", b: "오전 10시에서 오후 7시 사이에 맞바람이 통하는 두 창문을 함께 열어 주세요. 한파 날에는 5분으로 줄여 자주 엽니다." },
+        { t: "아침 이불 걷고 창문 5분", b: "기상 직후 이불을 걷어 공기를 쐬고 창문을 5분 열면 밤새 갇힌 수분과 이산화탄소가 빠집니다. 침구는 55℃ 이상으로 세탁하세요." }
+      ],
+      dry: [
+        { t: "가습기는 벽·가전에서 30cm, 코에서 2m", b: "평평한 곳에 두고 미스트를 아이 얼굴에 직접 쐬지 마세요. 바닥에서 1m 안팎 높이가 방 전체 습도를 고르게 합니다." },
+        { t: "물은 매일 갈고 물통은 자주 세척", b: "물통과 진동자는 2일에 한 번 닦고 주 1회 중성세제로 세척한 뒤 3회 이상 헹구세요. 살균제·방향제는 넣지 않습니다." },
+        { t: "환기는 하루 2회 5분, 환기 후 가습", b: "환기로 빠진 수분을 보충하되 목표 상한을 넘기지 않게 하세요. 실내 빨래·젖은 타월은 습도가 높을 때만 활용합니다." }
+      ],
+      caution: [
+        { t: "창틀 물기는 아침에 바로 닦기", b: "물방울이 고인 채 두면 창틀 실리콘과 벽지 가장자리부터 곰팡이가 시작됩니다. 마른 행주로 즉시 닦고 배수구를 확인하세요." },
+        { t: "제습기·에어컨은 50~55% 설정", b: "문을 닫은 방에서 돌리고, 물통은 매일 비우세요. 실내 빨래와 젖은 타월은 습도가 내려갈 때까지 치워 둡니다." },
+        { t: "커튼·가구를 벽에서 10cm 띄우기", b: "공기가 돌 자리를 만들고 난방은 20~22℃로 유지하세요. 온도가 너무 높으면 실내외 온도 차가 커져 결로가 늘어납니다." }
+      ],
+      danger: [
+        { t: "습도를 먼저 낮추고 창틀 물기 닦기", b: "제습기·에어컨을 50% 내외로 맞추고 아침마다 창틀 물기를 즉시 닦으세요. 물이 고인 자리는 선풍기로 말립니다." },
+        { t: "하루 3회 짧게 맞통풍", b: "두 창문을 함께 열고 5~10분 환기하세요. 환기 직후에는 제습기·난방으로 습도와 온도를 다시 안정시킵니다." },
+        { t: "커튼·가구 10cm, 온도 20~22℃", b: "창을 덮는 커튼은 창에서 10cm 이상 띄우고, 침대·옷장을 벽에서 떨어뜨려 곰팡이 시작 자리를 줄이세요." }
+      ],
+      "danger-cond": [
+        { t: "창호 단열 상태 점검", b: "매일 결로가 생긴다면 계산보다 창호 표면이 차갑다는 신호입니다. 단열 필름·두꺼운 커튼을 검토하고 커튼은 창에서 10cm 띄우세요." },
+        { t: "하루 3회, 5~10분 짧게 맞통풍", b: "환기로 밤새 갇힌 수분을 빼고, 환기 직후 제습기·난방으로 습도와 온도를 다시 잡아 주세요." },
+        { t: "창틀 배수구 확인·물기 즉시 제거", b: "배수구가 막혔는지 확인하고 물방울은 바로 닦으세요. 곰팡이가 생긴 곳은 제거제로 닦은 뒤 완전히 말립니다." }
+      ]
+    };
+    return sets[cause] || sets.good;
+  }
+
+  function compute(scroll) {
+    var tIn = clamp(num(temp.value, 21), 5, 35);
+    var rh = clamp(num(hum.value, 45), 10, 100);
+    var tOut = num(outSel.value, -3);
+    var cond = condSel.options[condSel.selectedIndex] ? condSel.value : "none";
+    if (cond !== "none" && cond !== "sometimes" && cond !== "daily") cond = "none";
+    temp.value = tIn; hum.value = rh;
+
+    var tdr = 0.28;
+    var safety = 1.0;
+    var surface = tIn - tdr * (tIn - tOut);
+    var tdMax = surface - safety;
+    var rawMax = rhForDewPoint(tIn, tdMax);
+    var adjust = cond === "daily" ? 5 : cond === "sometimes" ? 3 : 0;
+    var upper = Math.round(Math.min(55, rawMax) - adjust);
+    upper = clamp(upper, 20, 55);
+    var lower = upper <= 40 ? Math.max(25, upper - 10) : 40;
+    var tdNow = dewPoint(tIn, rh);
+    var tdFast = tIn - (100 - rh) / 5;
+    var margin = surface - tdNow;
+
+    var cause;
+    if (rh > upper + 5 || margin <= 0) cause = "danger";
+    else if (rh > upper) cause = "caution";
+    else if (cond === "daily") cause = "danger-cond";
+    else if (rh < lower) cause = "dry";
+    else cause = "good";
+
+    var levelKey = cause.indexOf("danger") === 0 ? "danger" : cause;
+    var badge, title, desc;
+    if (cause === "good") {
+      badge = "적정";
+      title = "지금 습도는 적정 구간 — 이대로 유지하면 좋아요";
+      desc = "현재 " + fmt(rh, 0) + "%는 목표 " + lower + "~" + upper + "% 안에 있습니다. 온습도계로 매일 같은 시간에 확인하며 유지하세요.";
+    } else if (cause === "dry") {
+      badge = "건조";
+      title = "지금은 건조한 편 — 가습으로 " + lower + "% 이상 올려 주세요";
+      desc = "현재 " + fmt(rh, 0) + "%는 목표 하한 " + lower + "%보다 " + Math.round(lower - rh) + "%p 낮습니다. 가습기나 젖은 수건으로 올리되 " + upper + "%를 넘기지 마세요.";
+    } else if (cause === "caution") {
+      badge = "과습 주의";
+      title = "적정 상한을 넘었어요 — 결로가 생기기 전에 낮추세요";
+      desc = "현재 " + fmt(rh, 0) + "%는 결로 방지 상한 " + upper + "%보다 " + Math.round(rh - upper) + "%p 높습니다. 제습기·에어컨을 50% 내외로 맞추고 실내 빨래와 젖은 타월을 치우세요.";
+    } else if (cause === "danger") {
+      badge = "과습·결로 위험";
+      title = "과습·결로 위험 — 습도를 먼저 낮추세요";
+      desc = "현재 " + fmt(rh, 0) + "%와 바깥 " + tname(tOut) + " 조건에서는 이슬점 " + fmt(tdNow, 1) + "℃가 추정 창 표면 " + fmt(surface, 1) + "℃와 같거나 높습니다. 습도를 " + upper + "% 아래로 낮추고 창틀 물기를 즉시 닦으세요.";
+    } else {
+      badge = "결로 위험";
+      title = "창 표면이 이슬점보다 낮아요 — 결로가 이미 생기고 있어요";
+      desc = "현재 습도 " + fmt(rh, 0) + "%는 목표 범위지만 매일 결로가 생긴다는 것은 창호 표면이 계산보다 차갑다는 뜻입니다. 상한을 " + adjust + "%p 낮춘 " + lower + "~" + upper + "%를 제안하며, 창호 단열·환기 점검이 필요합니다.";
+    }
+
+    var vCount, vTime;
+    if (cause === "danger" || cause === "danger-cond") { vCount = "하루 3회"; vTime = tOut <= -10 ? "5분" : "10분"; }
+    else if (cause === "caution") { vCount = "하루 3회"; vTime = tOut <= -10 ? "5분" : "5~10분"; }
+    else if (cause === "dry") { vCount = "하루 2회"; vTime = "5분"; }
+    else { vCount = "하루 2~3회"; vTime = tOut <= -10 ? "5분" : "5~10분"; }
+    var vSub = "1회 " + vTime + " 맞통풍";
+    var condNote = cond === "sometimes" ? "가끔 생기는 결로를 반영해 상한을 3%p 낮췄습니다. " : cond === "daily" ? "매일 생기는 결로를 반영해 상한을 5%p 낮췄습니다. " : "";
+    var detail = "이슬점 " + fmt(tdNow, 1) + "℃ (단순 근사식 " + fmt(tdFast, 1) + "℃) · 추정 창 표면 " + fmt(surface, 1) + "℃ · 여유 " + (margin >= 0 ? "+" : "") + fmt(margin, 1) + "℃. " + condNote + "가정: 창틀 TDR 0.28 · 안전 여유 1℃.";
+
+    result.setAttribute("data-level", levelKey);
+    document.getElementById("hcBadge").textContent = badge;
+    document.getElementById("hcTarget").textContent = lower + "~" + upper + "%";
+    document.getElementById("hcTitle").textContent = title;
+    document.getElementById("hcDesc").textContent = desc;
+    document.getElementById("hcM1").textContent = lower + "~" + upper + "%";
+    document.getElementById("hcM2").textContent = fmt(tdNow, 1) + "℃";
+    document.getElementById("hcM2Sub").textContent = "단순 근사식 " + fmt(tdFast, 1) + "℃";
+    document.getElementById("hcM3").textContent = fmt(surface, 1) + "℃";
+    document.getElementById("hcM3Sub").textContent = "실외 " + tname(tOut) + " 기준";
+    document.getElementById("hcM4").textContent = vCount;
+    document.getElementById("hcM4Sub").textContent = vSub + (tOut <= -10 ? " · 한파에는 짧게" : "");
+    document.getElementById("hcTargetBar").style.left = lower + "%";
+    document.getElementById("hcTargetBar").style.width = Math.max(2, upper - lower) + "%";
+    document.getElementById("hcMarker").style.left = rh + "%";
+    document.getElementById("hcDetail").textContent = detail;
+
+    var tips = buildTips(cause);
+    document.getElementById("hcTips").innerHTML = tips.map(function (t) {
+      return "<li><strong>" + esc(t.t) + "</strong><p>" + esc(t.b) + "</p></li>";
+    }).join("");
+
+    last = { tIn: tIn, rh: rh, tOut: tOut, cond: cond, lower: lower, upper: upper, badge: badge, title: title, vCount: vCount, vSub: vSub, tdNow: tdNow, surface: surface, margin: margin };
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("hcTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "humidity_calc", level: levelKey }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  form.addEventListener("change", function () { if (!result.hidden) compute(false); });
+  document.getElementById("hcReset").addEventListener("click", function () {
+    temp.value = 21; hum.value = 45; outSel.value = "-3"; condSel.value = "none";
+    result.hidden = true; last = null;
+    document.getElementById("calcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("hcAgain").addEventListener("click", function () {
+    document.getElementById("calcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("hcCopy").addEventListener("click", function () {
+    if (!last) return;
+    var text = "겨울 침실 적정 습도·환기 계산기 결과\\n· 목표 습도: " + last.lower + "~" + last.upper + "%\\n· 진단: " + last.badge + " — " + last.title + "\\n· 이슬점 " + fmt(last.tdNow, 1) + "℃ / 추정 창 표면 " + fmt(last.surface, 1) + "℃ / 여유 " + (last.margin >= 0 ? "+" : "") + fmt(last.margin, 1) + "℃\\n· 환기: " + last.vCount + " · " + last.vSub + "\\n직접 계산해 보기: " + window.location.href.split("?")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("계산 결과를 복사했습니다."); }, function () { showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  });
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html())
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label)))
+
+    description = (
+        "겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 "
+        "결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=HUMIDITY_URL,
+        name="겨울 침실 적정 습도·환기 계산기",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="겨울 침실 적정 습도·환기 계산기",
+    )
+    html_doc = page_shell(
+        title="겨울 침실 적정 습도·환기 계산기 | " + SITE_TITLE,
+        description=description,
+        canonical=HUMIDITY_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="겨울 침실 적정 습도·환기 계산기">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-humidity-calc",
+    )
+    out_dir = ROOT / "humidity-calc"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 3탄 — 매트리스·프레임 교체 시기 1분 체크 (/replace-check/)
+# ---------------------------------------------------------------------------
+REPLACE_FAQS = [
+    {"q": "점수가 높다고 바로 교체해야 하나요?",
+     "a": "아니요. 이 점수는 사용 기간·꺼짐·프레임 상태·위생·습도환경을 6문항으로 점검한 생활 환경 참고 지표입니다. 60점 이상이면 교체 신호가 겹쳐 있다는 뜻이므로, 먼저 프레임 보강과 습도·환기 관리로 개선되는지 확인하고 그래도 남는 불편과 상태를 보고 교체를 검토하세요."},
+    {"q": "매트리스는 몇 년마다 바꾸는 게 좋나요?",
+     "a": "정해진 법적 기준은 없고 제품·소재·사용 환경에 따라 다릅니다. 일반적으로 7~10년을 넘기면 지지력 저하와 꺼짐, 냄새·집먼지진드기 축적을 점검할 시기로 봅니다. 기간보다 아침 허리 불편, 가운데 꺼짐, 곰팡이·냄새 같은 신호를 함께 보세요."},
+    {"q": "프레임만 바꾸면 되나요, 매트리스만 바꾸면 되나요?",
+     "a": "결과 화면의 첫 줄인 먼저 바꿔야 할 쪽을 보세요. 프레임 수평·중앙 지지대·갈빗대가 문제라면 다리 높낮이 조절과 보강만으로 체감이 달라지는 경우가 많고, 사용 기간과 꺼짐이 뚜렷하면 매트리스 교체를 검토합니다. 곰팡이·냄새가 원인이면 습도·환기를 먼저 잡아야 바꿔도 재발하지 않습니다."},
+    {"q": "매트리스에 곰팡이가 생겼는데 닦으면 되나요?",
+     "a": "표면의 가벼운 얼룩은 제거제로 닦고 완전히 말릴 수 있지만, 속까지 배어 눅눅한 냄새가 나거나 넓게 번졌다면 닦아도 돌아오기 어렵습니다. 습도 45~55%와 하단 통풍으로 원인을 먼저 차단하고, 범위가 넓으면 매트리스 교체를 검토하세요."},
+    {"q": "입력한 응답은 어디에 저장되나요?",
+     "a": "아니요. 응답과 점수는 어느 서버로도 전송·저장되지 않고 지금 보고 있는 브라우저 안에서만 계산됩니다. 브라우저를 닫으면 사라집니다."},
+]
+
+
+def build_replace_check(posts):
+    """매트리스·프레임 교체 시기 1분 체크 페이지 (/replace-check/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)")
+    faqs = REPLACE_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in ("bed-frame-level-breathability", "yangju-house-first-floor-bed-moisture", "bedroom-humidity-air-quality") if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    questions = [
+        ("침대를 쓰신 지 얼마나 되었나요?", [
+            ("1년 미만", 0), ("1~3년", 1), ("3~5년", 3), ("5~7년", 5), ("7~10년", 8), ("10년 이상", 12),
+        ]),
+        ("매트리스가 꺼졌거나 자고 나면 허리·어깨가 불편한가요?", [
+            ("아니다", 0), ("가끔 아침에 뻐근하다", 4), ("자주 허리·어깨가 불편하다", 8), ("가운데가 꺼진 느낌·보임이 있다", 10),
+        ]),
+        ("프레임이 삐걱거리거나 수평이 기울어 있나요?", [
+            ("아니다, 수평 양호", 0), ("가끔 삐걱거린다", 3), ("1° 이상 기울거나 한쪽이 내려앉았다", 7), ("중앙 지지대가 없거나 가운데가 처진다", 9),
+        ]),
+        ("매트리스에 곰팡이·얼룩·눅눅한 냄새가 있나요?", [
+            ("없다", 0), ("약간의 얼룩이나 냄새가 있다", 4), ("곰팡이 얼룩·눅눅한 냄새가 뚜렷하다", 9),
+        ]),
+        ("침구 세탁과 매트리스 관리는 얼마나 자주 하나요?", [
+            ("주 1회 세탁 + 매트리스 관리", 0), ("한 달에 한두 번 한다", 2), ("거의 안 한다 / 커버 없음", 5), ("커버 없이 1년 이상 그대로 썼다", 7),
+        ]),
+        ("침실 습도와 환기 상태는 어떤가요?", [
+            ("온습도계로 45~55% 유지, 하루 2~3회 환기", 0), ("환기는 가끔, 습도는 잘 모른다", 3), ("결로·곰팡이·눅눅함이 있다", 7),
+        ]),
+    ]
+    qparts = []
+    for qi, (legend, opts) in enumerate(questions):
+        ohtml = []
+        for oi, (text, score) in enumerate(opts):
+            oid = "rc-%d-%d" % (qi, oi)
+            ohtml.append(
+                '<label class="rc-option" for="%s"><input type="radio" id="%s" name="rc%d" value="%d" data-q="%d">'
+                '<span class="rc-mark" aria-hidden="true"></span><span>%s</span></label>'
+                % (oid, oid, qi, score, qi, esc(text))
+            )
+        qparts.append(
+            '<fieldset class="rc-q" data-q="%d"><legend><span class="rc-no">Q%d</span>%s</legend>'
+            '<div class="rc-options">%s</div></fieldset>'
+            % (qi, qi + 1, esc(legend), "".join(ohtml))
+        )
+    quiz_html = "\n".join(qparts)
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">매트리스·프레임 교체 시기 1분 체크</li></ol>
+</nav>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 3탄</span>
+<h1>매트리스·프레임<br>교체 시기 1분 체크</h1>
+<p class="lead">사용 기간, 꺼짐·허리 불편, 프레임 삐걱·수평, 곰팡이·냄새, 세탁 주기 등 6문항에 답하면 <strong>0~100점 교체 신호 점수</strong>와 <strong>먼저 바꿔야 할 쪽</strong>을 알려드려요.</p>
+<ul class="tool-facts"><li>6문항 · 약 1분</li><li>회원가입·설치 없음</li><li>응답은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#rcCard">바로 체크하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="침대 옆 수평계와 0~100점 교체 신호 게이지를 표현한 일러스트">
+<title>침대 프레임 수평계와 교체 신호 게이지 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="24" y="118" width="246" height="26" rx="9" fill="var(--ig-accent-soft)" stroke="var(--ig-accent)" stroke-width="2"/>
+<text x="147" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ig-accent)">매트리스</text>
+<rect x="24" y="146" width="246" height="9" rx="4" fill="var(--ig-accent)"/>
+<g fill="var(--ig-accent)">
+<rect x="40" y="146" width="16" height="6" rx="2"/><rect x="78" y="146" width="16" height="6" rx="2"/>
+<rect x="116" y="146" width="16" height="6" rx="2"/><rect x="154" y="146" width="16" height="6" rx="2"/>
+<rect x="192" y="146" width="16" height="6" rx="2"/><rect x="230" y="146" width="16" height="6" rx="2"/>
+</g>
+<rect x="34" y="155" width="8" height="34" rx="2" fill="var(--ig-accent)"/>
+<rect x="252" y="155" width="8" height="34" rx="2" fill="var(--ig-accent)"/>
+<rect x="143" y="155" width="8" height="34" rx="2" fill="var(--ig-gold)"/>
+<line x1="24" y1="192" x2="270" y2="192" stroke="var(--ig-soft)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="66" y="80" width="162" height="32" rx="12" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<circle cx="86" cy="96" r="7" fill="var(--ig-gold)"/>
+<text x="104" y="101" font-size="11" font-weight="700" fill="var(--ink-2)">수평 ±0.5° 이내</text>
+<rect x="232" y="34" width="102" height="206" rx="18" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="283" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-3)">교체 신호 점수</text>
+<text x="283" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="900" fill="var(--accent)">0~100</text>
+<rect x="248" y="110" width="70" height="10" rx="5" fill="var(--accent-soft)"/>
+<rect x="271" y="110" width="24" height="10" fill="var(--gold-soft)"/>
+<rect x="295" y="110" width="23" height="10" rx="5" fill="var(--warm-soft)"/>
+<text x="266" y="136" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">계속 사용</text>
+<text x="283" y="149" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">보강·점검</text>
+<text x="312" y="136" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">교체 검토</text>
+<rect x="246" y="168" width="74" height="24" rx="8" fill="var(--ig-gold-soft)"/>
+<text x="283" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-2)">프레임·매트리스</text>
+<rect x="246" y="198" width="74" height="24" rx="8" fill="var(--ig-blue-soft)"/>
+<text x="283" y="214" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-2)">습도·환경</text>
+<rect x="24" y="222" width="198" height="30" rx="10" fill="var(--ig-gold-soft)"/>
+<text x="123" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)">먼저 바꿔야 할 쪽을 바로 알려드려요</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="check">
+<div class="container container--narrow">
+
+<div class="tool-card" id="rcCard">
+<div class="tool-card-top"><h2>6문항으로 교체 신호 확인</h2><span>1 MIN CHECK</span></div>
+<form id="rcForm" class="rc-form" novalidate>
+{{QUIZ_HTML}}
+<div class="rc-actions"><button type="submit" class="btn btn-primary" id="rcSubmit">교체 신호 점수 확인하기</button><button type="button" class="btn btn-ghost btn-sm" id="rcReset">초기화</button></div>
+<p class="rc-hint" id="rcHint" hidden></p>
+</form>
+<p class="tool-note">※ 모든 문항에 답하면 점수가 계산됩니다. 응답은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 사용됩니다. 결과는 참고용 점검이며 의학적 진단이 아닙니다.</p>
+</div>
+
+<div class="tool-result" id="rcResult" hidden aria-live="polite" data-level="good">
+<span class="eyebrow">체크 결과</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="rcGrade">보강·점검 권장</span><span class="tool-score"><strong id="rcScore">0</strong> / 100점</span></div>
+<h2 id="rcTitle" tabindex="-1">결과</h2>
+<p id="rcDesc"></p>
+<div class="rc-gauge" aria-hidden="true"><div class="rc-gauge-track"><span class="rc-gauge-marker" id="rcMarker"></span></div><div class="rc-gauge-labels"><span>0 계속 사용</span><span>30 보강·점검</span><span>60 교체 검토</span><span>100</span></div></div>
+<h3 class="tool-sub">먼저 바꿔야 할 쪽</h3>
+<div class="rc-priority"><span class="rc-priority-badge" id="rcPriorityBadge">매트리스</span><div><h3 id="rcPriorityTitle">점검 순서</h3><p id="rcPriorityDesc"></p></div></div>
+<div class="rc-bars" aria-label="영역별 신호 비율">
+<div class="rc-bar-row" id="rcRowFrame"><span>프레임</span><span class="rc-bar-track"><span class="rc-bar-fill" id="rcFillFrame"></span></span><span class="rc-bar-val" id="rcValFrame">0%</span></div>
+<div class="rc-bar-row" id="rcRowMattress"><span>매트리스</span><span class="rc-bar-track"><span class="rc-bar-fill" id="rcFillMattress"></span></span><span class="rc-bar-val" id="rcValMattress">0%</span></div>
+<div class="rc-bar-row" id="rcRowEnv"><span>습도·환경</span><span class="rc-bar-track"><span class="rc-bar-fill" id="rcFillEnv"></span></span><span class="rc-bar-val" id="rcValEnv">0%</span></div>
+</div>
+<h3 class="tool-sub">지금 해볼 팁 3가지</h3>
+<ol class="tool-tips" id="rcTips"></ol>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="rcCopy">결과 복사하기</button>
+<a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">습도·환기 계산기 →</a>
+<a class="btn btn-ghost btn-sm" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단 →</a>
+</div>
+</div>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>매트리스·프레임, 현장에서 직접 확인해 보세요</h3>
+<p>프레임 수평·중앙 지지대·갈빗대와 하단 통기성, 침실 온·습도까지 의정부·양주·포천 경기 북부 현장에서 직접 측정해 드립니다. 비용은 없고 구글폼으로 30초면 신청할 수 있어요.</p>
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>점수는 이렇게 읽습니다</h2>
+<div class="tool-guide-grid">
+<div class="tool-guide-card"><strong>0~29점 · 계속 사용</strong><span>뚜렷한 교체 신호가 적습니다. 6개월에 한 번 수평·꺼짐·냄새를 점검하고 현재 습관을 유지하세요.</span></div>
+<div class="tool-guide-card"><strong>30~59점 · 보강·점검 권장</strong><span>작은 신호가 쌓이고 있습니다. 프레임 보강·위생 관리·습도 조절로 개선되는 경우가 많으니 2~4주 실천 후 다시 체크하세요.</span></div>
+<div class="tool-guide-card"><strong>60~100점 · 교체 검토</strong><span>여러 신호가 겹쳐 있습니다. 프레임과 습도 환경을 먼저 정비해도 남는 불편과 상태를 보고 교체 시기를 잡으세요.</span></div>
+</div>
+<div class="tool-formula">
+<p><strong>계산 방법:</strong> 6문항의 배점 합계(최대 54점)를 100점 만점으로 환산합니다. 사용 기간·꺼짐·허리 불편·위생·세탁 주기는 <strong>매트리스</strong>, 프레임 삐걱·수평·중앙 지지대는 <strong>프레임</strong>, 곰팡이·냄새와 침실 습도·환기는 <strong>습도·환경</strong> 영역으로 나눠 가장 비중이 큰 쪽을 먼저 손볼 자리로 추천합니다.</p>
+<p>※ 정해진 법적 기준이 아닌 일반적인 환경 점검 참고 지표입니다. 아침 허리 통증이 계속되거나 피부·호흡기 증상이 있으면 의료진과 상담하세요.</p>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("rcForm");
+  var result = document.getElementById("rcResult");
+  if (!form || !result) return;
+  var fieldsets = Array.prototype.slice.call(form.querySelectorAll(".rc-q"));
+  var hint = document.getElementById("rcHint");
+  var last = null;
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+  function scoreOf(name) {
+    var els = form.elements[name];
+    if (!els) return -1;
+    if (els.length === undefined) return els.checked ? parseInt(els.value, 10) : -1;
+    for (var k = 0; k < els.length; k++) { if (els[k].checked) return parseInt(els[k].value, 10); }
+    return -1;
+  }
+
+  form.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || !input.matches || !input.matches("input[type=radio]")) return;
+    var fs = input.closest ? input.closest(".rc-q") : null;
+    if (fs) {
+      fs.classList.remove("is-missing");
+      Array.prototype.forEach.call(fs.querySelectorAll(".rc-option"), function (label) {
+        var radio = label.querySelector("input");
+        label.classList.toggle("is-selected", !!(radio && radio.checked));
+      });
+    }
+  });
+
+  var PRIORITY = {
+    frame: { badge: "프레임", title: "프레임 수평·지지대부터 점검하세요", desc: "프레임의 삐걱임·기울기·처짐 신호가 가장 큽니다. 매트리스를 내리고 수평계로 0.5° 이내인지 확인한 뒤 다리 높낮이, 중앙 지지대, 갈빗대(슬랫) 간격 5~7cm를 먼저 보강하세요. 프레임만 잡아도 체감이 달라지는 경우가 많습니다." },
+    mattress: { badge: "매트리스", title: "매트리스 상태와 위생을 먼저 점검하세요", desc: "사용 기간·꺼짐·허리 불편·세탁 주기가 가장 큰 비중입니다. 가능하면 상하·앞뒤 방향을 바꿔 꺼짐을 분산하고 진드기 차단 커버를 씌우세요. 꺼짐과 냄새가 넓다면 7~10년 사용 여부와 함께 교체를 검토합니다." },
+    env: { badge: "습도·환경", title: "습도와 환기 환경부터 잡으세요", desc: "곰팡이·눅눅한 냄새 신호가 가장 큽니다. 매트리스를 바꿔도 원인이 남으면 재발하므로, 온습도계로 45~55%를 맞추고 하루 2~3회 환기와 매트리스 세워 통풍을 먼저 하세요." },
+    none: { badge: "양호", title: "세 영역 모두 양호 — 지금 관리를 유지하세요", desc: "뚜렷한 신호가 없습니다. 6개월에 한 번 매트리스 수평·꺼짐·냄새를 점검하고, 침구 55℃ 이상 세탁과 환기 습관을 이어가세요." }
+  };
+  var TIPS = {
+    frame: [
+      { t: "수평계로 네 모서리·중앙 재기", b: "매트리스를 내린 단단한 프레임 위에서 머리 좌우·발치 좌우·중앙을 재어 0.5° 이내인지 확인하세요. 1°를 넘으면 다리 높낮이 조절 나사나 단단한 받침으로 먼저 맞춥니다." },
+      { t: "중앙 지지대·갈빗대 점검", b: "1.8m 이상 침대는 가운데 다리·빔을 확인하고, 폼·라텍스 매트리스는 갈빗대 간격을 5~7cm 이하로 유지하세요. 갈라지거나 쏠린 슬랫은 교체합니다." },
+      { t: "삐걱임 원인 찾기", b: "나사 조임·슬랫 마찰·헤드보드 고정 중 어디서 나는 소리인지 하나씩 확인해 고치면 대부분 줄어듭니다. 침대를 벽에서 5~10cm 띄우면 통풍도 좋아집니다." }
+    ],
+    mattress: [
+      { t: "사용 기간과 꺼짐 확인", b: "일반적으로 7~10년을 넘기면 지지력 저하를 점검할 시기입니다. 가운데가 꺼졌다면 임시 토퍼로 버티기보다 교체 시기를 잡고, 지금은 방향을 돌려 꺼짐을 분산하세요." },
+      { t: "진드기 커버·55℃ 이상 세탁", b: "진드기 차단 커버를 씌우고 침구는 주 1회 55℃ 이상으로 세탁·건조하세요. 매트리스는 1~2주에 한 번 세워 밑면을 말립니다." },
+      { t: "새 매트리스를 고를 때", b: "같은 자세로 15분 이상 누워 보고, 뒤집기·회전이 가능한지와 통기성을 확인하세요. 폼·라텍스라면 갈빗대 간격이 좁은 프레임과 함께 쓰는 것이 좋습니다." }
+    ],
+    env: [
+      { t: "온습도계로 45~55% 유지", b: "머리맡 1m 높이에 온습도계를 두고 60% 이상이면 제습기·에어컨을 50% 내외로 맞추세요. 겨울에는 40% 아래로 내려가지 않게 가습합니다." },
+      { t: "하루 2~3회 5~10분 맞통풍", b: "오전 10시~오후 7시에 두 창문을 함께 열고, 아침에는 이불을 걷고 창문을 5분 엽니다. 창틀 물기는 바로 닦으세요." },
+      { t: "매트리스 세워 통풍", b: "1~2주에 한 번 매트리스를 세워 하루 정도 밑면에 공기를 쐬고, 프레임 통기구·서랍형은 서랍을 열어 두세요." }
+    ],
+    none: [
+      { t: "6개월마다 한 번 점검", b: "매트리스 밑면·프레임 수평·냄새를 간단히 확인해 기록해 두세요. 이사 후나 매트리스를 바꿀 때는 특히 꼼꼼히 봅니다." },
+      { t: "침구 55℃ 이상 세탁", b: "주 1회 뜨거운 물로 세탁·건조하고 진드기 차단 커버를 함께 쓰세요." },
+      { t: "환기·습도 루틴 유지", b: "하루 2~3회 5~10분 맞통풍과 침실 습도 45~55%를 계속 유지하세요." }
+    ]
+  };
+
+  function setBar(pct, key) {
+    document.getElementById("rcFill" + key).style.width = Math.max(0, Math.min(100, pct)) + "%";
+    document.getElementById("rcVal" + key).textContent = pct + "%";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = [];
+    var missing = -1;
+    for (var i = 0; i < 6; i++) {
+      var s = scoreOf("rc" + i);
+      if (s < 0 && missing === -1) missing = i;
+      q.push(s < 0 ? 0 : s);
+    }
+    fieldsets.forEach(function (fs, idx) { fs.classList.toggle("is-missing", scoreOf("rc" + idx) < 0); });
+    if (missing !== -1) {
+      hint.hidden = false;
+      hint.textContent = "아직 답하지 않은 질문이 있습니다. 빨간 점선으로 표시된 문항부터 골라 주세요.";
+      fieldsets[missing].scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    hint.hidden = true;
+
+    var raw = q[0] + q[1] + q[2] + q[3] + q[4] + q[5];
+    var MAX = 54;
+    var pct = Math.round(raw / MAX * 100);
+    var levelKey, grade, title, desc;
+    if (pct < 30) {
+      levelKey = "good"; grade = "계속 사용";
+      title = "지금은 계속 사용해도 괜찮아요";
+      desc = "뚜렷한 교체 신호가 적습니다. 6개월에 한 번 수평·꺼짐·냄새만 점검하고, 침구 세탁과 환기 습관을 유지하세요.";
+    } else if (pct < 60) {
+      levelKey = "caution"; grade = "보강·점검 권장";
+      title = "교체보다 보강·점검을 먼저 해 보세요";
+      desc = "작은 신호가 쌓이고 있습니다. 프레임 보강·위생 관리·습도 조절로 상당 부분 개선될 수 있으니 2~4주 실천 후 다시 체크해 보세요.";
+    } else {
+      levelKey = "danger"; grade = "교체 검토";
+      title = "교체 시기를 검토할 신호가 뚜렷합니다";
+      desc = "여러 신호가 겹쳐 있습니다. 먼저 프레임과 습도 환경을 정비해도 개선이 없다면 매트리스·프레임 교체를 검토하세요.";
+    }
+
+    var framePct = Math.round(q[2] / 9 * 100);
+    var mattressPct = Math.round((q[0] + q[1] + q[3] * 0.5 + q[4]) / 33.5 * 100);
+    var envPct = Math.round((q[3] * 0.5 + q[5] * 1.5) / 15 * 100);
+    var priority = "none";
+    if (raw > 0) {
+      if (envPct >= framePct && envPct >= mattressPct) priority = "env";
+      else if (framePct >= mattressPct) priority = "frame";
+      else priority = "mattress";
+    }
+    var pinfo = PRIORITY[priority];
+
+    result.setAttribute("data-level", levelKey);
+    document.getElementById("rcGrade").textContent = grade;
+    document.getElementById("rcScore").textContent = String(pct);
+    document.getElementById("rcTitle").textContent = title;
+    document.getElementById("rcDesc").textContent = desc;
+    document.getElementById("rcMarker").style.left = Math.max(2, Math.min(98, pct)) + "%";
+    document.getElementById("rcPriorityBadge").textContent = pinfo.badge;
+    document.getElementById("rcPriorityTitle").textContent = pinfo.title;
+    document.getElementById("rcPriorityDesc").textContent = pinfo.desc;
+    setBar(framePct, "Frame"); setBar(mattressPct, "Mattress"); setBar(envPct, "Env");
+    document.getElementById("rcRowFrame").classList.toggle("is-top", priority === "frame");
+    document.getElementById("rcRowMattress").classList.toggle("is-top", priority === "mattress");
+    document.getElementById("rcRowEnv").classList.toggle("is-top", priority === "env");
+    document.getElementById("rcTips").innerHTML = (TIPS[priority] || TIPS.none).map(function (t) {
+      return "<li><strong>" + esc(t.t) + "</strong><p>" + esc(t.b) + "</p></li>";
+    }).join("");
+
+    last = { pct: pct, grade: grade, title: title, priority: pinfo.badge, framePct: framePct, mattressPct: mattressPct, envPct: envPct };
+    result.hidden = false;
+    try { document.getElementById("rcTitle").focus({ preventScroll: true }); } catch (e2) {}
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "replace_check", level: levelKey }); } catch (e3) {}
+  });
+
+  document.getElementById("rcReset").addEventListener("click", function () {
+    form.reset();
+    fieldsets.forEach(function (fs) {
+      fs.classList.remove("is-missing");
+      Array.prototype.forEach.call(fs.querySelectorAll(".rc-option"), function (l) { l.classList.remove("is-selected"); });
+    });
+    hint.hidden = true; result.hidden = true; last = null;
+    document.getElementById("rcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("rcCopy").addEventListener("click", function () {
+    if (!last) return;
+    var text = "매트리스·프레임 교체 시기 1분 체크 결과\\n· 점수: " + last.pct + "점 / 100 — " + last.grade + "\\n· " + last.title + "\\n· 먼저 손볼 곳: " + last.priority + " (프레임 " + last.framePct + "% · 매트리스 " + last.mattressPct + "% · 습도·환경 " + last.envPct + "%)\\n직접 체크해 보기: " + window.location.href.split("?")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("체크 결과를 복사했습니다."); }, function () { showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  });
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{QUIZ_HTML}}", quiz_html)
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html())
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label)))
+
+    description = (
+        "매트리스·프레임 교체 시기 1분 체크. 사용 기간, 꺼짐·허리 불편, 프레임 삐걱·수평, 곰팡이·냄새, "
+        "세탁·케어 주기, 침실 습도·환기 6문항으로 0~100점 교체 신호 점수와 등급(계속 사용·보강·점검 권장·교체 검토), "
+        "먼저 바꿔야 할 쪽과 팁 3가지를 알려드립니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=REPLACE_URL,
+        name="매트리스·프레임 교체 시기 1분 체크",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="매트리스·프레임 교체 시기 1분 체크",
+    )
+    html_doc = page_shell(
+        title="매트리스·프레임 교체 시기 1분 체크 | " + SITE_TITLE,
+        description=description,
+        canonical=REPLACE_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="매트리스·프레임 교체 시기 1분 체크">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-replace-check",
+    )
+    out_dir = ROOT / "replace-check"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
 def build_404():
     body = (
         '<section class="error-page"><div class="container">'
@@ -1544,17 +2430,19 @@ def build_404():
 
 
 def build_feeds(posts):
-    # robots.txt — 신규 글·/diagnosis/ 페이지는 sitemap.xml에 자동 포함된다
+    # robots.txt — 신규 글·/diagnosis/·무료 도구 페이지는 sitemap.xml에 자동 포함된다
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nAllow: /diagnosis/\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
+        "User-agent: *\nAllow: /\nAllow: /diagnosis/\nAllow: /humidity-calc/\nAllow: /replace-check/\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
     )
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/diagnosis/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, DIAGNOSIS_UPDATED),
+        '<url><loc>%s/humidity-calc/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
+        '<url><loc>%s/replace-check/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
     ]
     for p in posts:
         urls.append(
@@ -1650,12 +2538,14 @@ def main():
         build_post(p, posts)
     build_about(posts)
     build_diagnosis(posts)
+    build_humidity_calc(posts)
+    build_replace_check(posts)
     build_404()
     build_feeds(posts)
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, diagnosis/index.html, 404.html, sitemap.xml, robots.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, 404.html, sitemap.xml, robots.txt, rss.xml, feed.json")
 
 
 if __name__ == "__main__":

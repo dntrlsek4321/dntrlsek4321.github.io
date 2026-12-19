@@ -564,3 +564,32 @@ button { font: inherit; cursor: pointer; }
   .lead-magnet { padding: 20px 18px; border-radius: 18px; }
   .lead-magnet-btn { width: 100%; }
 }
+
+/* ==========================================================================
+   무료 도구 허브(홈 #tools) · 요약 카드뉴스(글 하단) — 2026-12-19
+   ========================================================================== */
+.tool-promo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tool-promo-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+.tool-promo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); color: inherit; }
+.tool-promo-card::after { content: ""; position: absolute; right: -34px; top: -34px; width: 130px; height: 130px; border-radius: 50%; background: var(--accent-soft); opacity: .75; pointer-events: none; }
+.tool-promo-eyebrow { position: relative; z-index: 1; font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--accent); }
+.tool-promo-card h3 { position: relative; z-index: 1; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.42; letter-spacing: -.015em; margin: 0; }
+.tool-promo-card p { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.7; }
+.tool-promo-card .read-more { margin-top: auto; padding-top: 4px; }
+.tool-promo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-promo-tags span { display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .72rem; font-weight: 700; color: var(--ink-2); }
+
+.summary-card { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; margin: 30px 0 0; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); }
+.summary-card-copy { flex: 1 1 320px; min-width: 0; }
+.summary-card-eyebrow { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; color: var(--gold); margin-bottom: 6px; }
+.summary-card h3 { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.45; letter-spacing: -.01em; margin: 0 0 6px; }
+.summary-card p { margin: 0 0 12px; color: var(--ink-2); font-size: .86rem; line-height: 1.7; }
+.summary-card-img { flex: 0 0 220px; display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); box-shadow: var(--shadow-sm); }
+.summary-card-img img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .tool-promo-grid { grid-template-columns: 1fr; }
+  .tool-promo-card { padding: 20px 18px 18px; border-radius: 18px; }
+  .summary-card { padding: 18px; border-radius: 18px; }
+  .summary-card-img { flex-basis: 100%; max-width: 360px; margin-inline: auto; }
+}

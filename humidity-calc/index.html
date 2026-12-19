@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 침실 적정 습도·환기 계산기 | 박상면의 수면·공간환경 연구소</title>
+<meta name="description" content="겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다.">
+<link rel="canonical" href="https://sleepspacelab.kr/humidity-calc/">
+<meta name="theme-color" content="#1f5b4f">
+<meta name="author" content="박상면">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="H-ccDwt-ARVQuURz8gbZCZ6B2eKMQMHWCUiHkNm3QPg">
+<meta name="naver-site-verification" content="7a123b9da609e03bbf6ec4763b16dbde8c9486e6" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MF357HFYR7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MF357HFYR7');
+</script>
+<meta property="og:site_name" content="박상면의 수면·공간환경 연구소">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="겨울 침실 적정 습도·환기 계산기 | 박상면의 수면·공간환경 연구소">
+<meta property="og:description" content="겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다.">
+<meta property="og:url" content="https://sleepspacelab.kr/humidity-calc/">
+<meta property="og:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="겨울 침실 적정 습도·환기 계산기 | 박상면의 수면·공간환경 연구소">
+<meta name="twitter:description" content="겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다.">
+<meta name="twitter:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="박상면의 수면·공간환경 연구소 RSS" href="../rss.xml">
+<link rel="alternate" type="application/feed+json" title="박상면의 수면·공간환경 연구소 JSON Feed" href="../feed.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('ssb-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="겨울 침실 적정 습도·환기 계산기">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sleepspacelab.kr/humidity-calc/",
+      "name": "겨울 침실 적정 습도·환기 계산기 — 박상면의 수면·공간환경 연구소",
+      "description": "겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다.",
+      "url": "https://sleepspacelab.kr/humidity-calc/",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://sleepspacelab.kr/#person",
+        "name": "박상면",
+        "url": "https://sleepspacelab.kr/about.html"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sleepspacelab.kr/assets/og-cover.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://sleepspacelab.kr/humidity-calc/#tool",
+      "name": "겨울 침실 적정 습도·환기 계산기",
+      "url": "https://sleepspacelab.kr/humidity-calc/",
+      "description": "겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 결로 방지 기준에 맞는 목표 습도 범위와 지금 상태 진단, 하루 권장 맞통풍 횟수·시간, 맞춤 팁 3가지를 바로 알려드립니다.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "HTML5, JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://sleepspacelab.kr/#person",
+        "name": "박상면",
+        "url": "https://sleepspacelab.kr/about.html"
+      },
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/humidity-calc/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sleepspacelab.kr/humidity-calc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://sleepspacelab.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 도구",
+          "item": "https://sleepspacelab.kr/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "겨울 침실 적정 습도·환기 계산기",
+          "item": "https://sleepspacelab.kr/humidity-calc/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sleepspacelab.kr/humidity-calc/#faq",
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/humidity-calc/"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 계산기는 어떤 기준으로 목표 습도를 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국토교통부 공동주택 결로 방지를 위한 설계기준의 창틀·창짝 온도차이비율(TDR) 상한 0.28을 보수적으로 가정해 창 표면 온도를 어림하고, 표면 온도보다 1℃ 낮은 이슬점이 되는 습도를 마그누스 근사식으로 역산합니다. 여기에 일반 쾌적 하한 40%와 집먼지진드기 억제 상한 55%를 적용하고, 창에 결로가 보이면 상한을 3~5%p 더 낮춥니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결로가 없는데도 55%로 제한하는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "습도가 55%를 넘으면 집먼지진드기가 번식하기 쉬워지고 60% 이상에서는 곰팡이가 활발해집니다. 결로가 없더라도 침실 습도는 45~55% 구간을 목표로 관리하는 것이 알레르기·곰팡이 예방에 유리합니다. 바깥이 덜 추운 날은 계산상 상한이 55%로 유지됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "바깥 기온이 영상이면 결과가 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 바깥 기온이 올라가면 창 표면 온도가 높아져 결로 방지 상한이 올라가고, 목표 범위는 일반 권장 상한인 55%에 가까워집니다. 다만 실제 창·벽 표면 온도는 단열과 바람에 따라 달라지므로 온습도계로 매일 확인하는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "단순 이슬점 근사 공식은 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Td ≈ T − (100 − RH) ÷ 5 입니다. 실내 20℃·습도 50%면 20 − 50 ÷ 5 = 10℃(정확한 값 약 9.3℃), 60%면 20 − 40 ÷ 5 = 12℃(약 12.0℃)로 어림할 수 있습니다. 계산기는 더 정확한 마그누스 근사식을 쓰고, 화면에는 단순 근사식 값도 함께 보여줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 온도와 습도는 저장되거나 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- AdSense: config.json의 ads.enabled=true, ads.adsense_client_id 설정 시 자동 삽입됩니다 -->
+</head>
+<body class="page-tool page-humidity-calc">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header" id="siteHeader"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="박상면의 수면·공간환경 연구소 홈"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.4 3.6A8.7 8.7 0 1 0 20.3 14.6 6.8 6.8 0 0 1 15.4 3.6z" fill="currentColor"/><path d="M3.6 20.4h16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>박상면의 수면·공간환경 연구소</strong><small>습도·전자파·수평·프레임·슬립테크 인사이트</small></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../index.html#posts">인사이트</a><a href="../index.html#topics">주제</a><a href="../index.html#tools" aria-current="page">도구</a><a href="../diagnosis/index.html">자가진단</a><a href="../about.html">연구소 소개</a></nav><div class="header-actions"><button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="다크/라이트 모드 전환"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main id="main">
+<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">겨울 침실 적정 습도·환기 계산기</li></ol>
+</nav>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 2탄</span>
+<h1>겨울 침실<br>적정 습도·환기 계산기</h1>
+<p class="lead">실내 온도, 현재 습도, 바깥 기온, 창 결로 여부만 넣으면 <strong>결로 방지 기준에 맞는 목표 습도</strong>와 <strong>하루 환기 횟수·시간</strong>을 바로 알려드려요.</p>
+<ul class="tool-facts"><li>4개 입력 · 약 20초</li><li>회원가입·설치 없음</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#calcCard">바로 계산하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="창문에 맺힌 결로 방울과 습도 45~55% 게이지를 표현한 일러스트">
+<title>결로와 적정 습도 게이지 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="26" y="30" width="178" height="160" rx="14" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2"/>
+<line x1="115" y1="30" x2="115" y2="190" stroke="var(--ig-blue)" stroke-width="3"/>
+<line x1="26" y1="110" x2="204" y2="110" stroke="var(--ig-blue)" stroke-width="3"/>
+<rect x="26" y="190" width="178" height="12" rx="4" fill="var(--ig-blue)" opacity=".55"/>
+<g fill="var(--ig-blue)" opacity=".9">
+<path d="M56 150c0-8 6-15 6-15s6 7 6 15a6 6 0 0 1-12 0z"/>
+<path d="M88 164c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+<path d="M150 152c0-8 6-15 6-15s6 7 6 15a6 6 0 0 1-12 0z"/>
+<path d="M172 74c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+<path d="M50 74c0-6 4.5-11 4.5-11s4.5 5 4.5 11a4.5 4.5 0 0 1-9 0z"/>
+</g>
+<rect x="232" y="30" width="102" height="160" rx="18" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="283" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-3)">목표 습도</text>
+<text x="283" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="900" fill="var(--accent)">45~55%</text>
+<rect x="246" y="108" width="74" height="12" rx="6" fill="var(--bg-2)"/>
+<rect x="246" y="108" width="41" height="12" rx="6" fill="var(--accent)"/>
+<rect x="284" y="104" width="3" height="20" rx="1.5" fill="var(--ink)"/>
+<text x="283" y="140" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">이슬점 9.3℃</text>
+<text x="283" y="156" text-anchor="middle" font-size="10.5" fill="var(--ink-3)">창 표면 10.2℃</text>
+<rect x="246" y="166" width="74" height="16" rx="7" fill="var(--gold-soft)"/>
+<text x="283" y="178" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-2)">환기 하루 3회</text>
+<rect x="26" y="220" width="308" height="36" rx="12" fill="var(--ig-accent-soft)"/>
+<text x="180" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ig-accent)">온도 · 습도 · 바깥 기온 → 목표 습도와 환기 횟수</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<div class="tool-card" id="calcCard">
+<div class="tool-card-top"><h2>우리 집 침실 조건 입력</h2><span>HYGROMETER · 20초</span></div>
+<form id="hcForm" class="hc-form" novalidate>
+<div class="hc-field">
+<label for="hcTemp">실내 온도</label>
+<div class="hc-input-wrap"><input id="hcTemp" name="hcTemp" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="21"><span>℃</span></div>
+</div>
+<div class="hc-field">
+<label for="hcHum">현재 상대습도</label>
+<div class="hc-input-wrap"><input id="hcHum" name="hcHum" type="number" inputmode="numeric" min="10" max="100" step="1" value="45"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="hcOut">바깥 기온 대략</label>
+<select id="hcOut" name="hcOut"><option value="-10">영하 10℃ 안팎 (한파)</option><option value="-3" selected>영하 3℃ 안팎 (겨울 아침)</option><option value="3">영상 3℃ 안팎 (낮)</option><option value="8">영상 8℃ 안팎 (포근한 날)</option></select>
+</div>
+<div class="hc-field">
+<label for="hcCond">침실 창 결로 여부</label>
+<select id="hcCond" name="hcCond"><option value="none" selected>없음 — 창문이 맑다</option><option value="sometimes">가끔 — 추운 날 아침에만</option><option value="daily">거의 매일 — 물방울·성에</option></select>
+</div>
+<div class="hc-actions"><button type="submit" class="btn btn-primary" id="hcCalcBtn">목표 습도 계산하기</button><button type="button" class="btn btn-ghost btn-sm" id="hcReset">초기화</button></div>
+</form>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 결과는 일반적인 환경 관리 참고 자료입니다.</p>
+</div>
+
+<div class="tool-result" id="hcResult" hidden aria-live="polite" data-level="good">
+<span class="eyebrow">계산 결과</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="hcBadge">적정</span><span class="tool-score">목표 <strong id="hcTarget">40~55%</strong></span></div>
+<h2 id="hcTitle" tabindex="-1">결과</h2>
+<p id="hcDesc"></p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>적정 목표 습도</span><strong id="hcM1">40~55%</strong><small>결로 방지 상한 기준</small></div>
+<div class="hc-metric"><span>지금 이슬점</span><strong id="hcM2">9.3℃</strong><small id="hcM2Sub">단순 근사식 10.0℃</small></div>
+<div class="hc-metric"><span>추정 창 표면</span><strong id="hcM3">11.6℃</strong><small id="hcM3Sub">실외 영하 3℃ 기준</small></div>
+<div class="hc-metric"><span>하루 권장 환기</span><strong id="hcM4">하루 2~3회</strong><small id="hcM4Sub">1회 5~10분 맞통풍</small></div>
+</div>
+<div class="hc-scale" aria-hidden="true"><span class="hc-scale-target" id="hcTargetBar"></span><span class="hc-scale-marker" id="hcMarker"></span></div>
+<div class="hc-scale-labels"><span>0%</span><span>40%</span><span>55%</span><span>60%</span><span>100%</span></div>
+<p class="hc-detail" id="hcDetail"></p>
+<h3 class="tool-sub">지금 바로 실천할 팁</h3>
+<ol class="tool-tips" id="hcTips"></ol>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="hcCopy">결과 복사하기</button>
+<button type="button" class="btn btn-ghost btn-sm" id="hcAgain">조건 바꿔 다시 계산</button>
+<a class="btn btn-ghost btn-sm" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단 →</a>
+</div>
+</div>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>계산 결과가 위험 쪽이라면, 현장에서 직접 확인해 보세요</h3>
+<p>침대 프레임 수평·하단 통기성, 침실 온·습도와 결로 원인, 전자기기 배치까지 의정부·양주·포천 경기 북부 현장에서 직접 측정해 드립니다. 비용은 없고 구글폼으로 30초면 신청할 수 있어요.</p>
+</div>
+<a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 계산합니다 — 단순 이슬점 근사 공식</h2>
+<div class="tool-formula">
+<p><strong>1) 창 표면 온도 어림:</strong> <code>T표면 = T실내 − TDR × (T실내 − T바깥)</code> — 국토교통부 「공동주택 결로 방지를 위한 설계기준」의 창틀·창짝 온도차이비율(TDR) 상한 0.28을 보수적으로 가정했습니다.</p>
+<p><strong>2) 결로 방지 이슬점 상한:</strong> <code>Td,최대 = T표면 − 1℃</code> (안전 여유)</p>
+<p><strong>3) 그 이슬점이 되는 습도:</strong> 마그누스 근사식으로 역산합니다. 손으로 어림할 때는 <code>Td ≈ T − (100 − RH) ÷ 5</code> — 실내 20℃·습도 50%면 이슬점 약 9.3℃, 60%면 약 12.0℃입니다.</p>
+<p><strong>4) 목표 범위:</strong> 일반 쾌적 하한 40%와 집먼지진드기 억제 상한 55% 중 낮은 값을 쓰고, 창에 결로가 가끔 보이면 3%p, 매일 보이면 5%p 상한을 더 낮춥니다.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../posts/uijeongbu-apartment-winter-condensation.html"><strong>의정부 아파트 결로 대책</strong><span>1월 평균 -3.5℃ 의정부에서 침실 습도 45~55%를 맞추는 환기·제습·가습 루틴.</span></a>
+<a class="tool-guide-card" href="../posts/bedroom-humidity-air-quality.html"><strong>아이 방 공기 5가지 숫자</strong><span>온도 20~22℃, 습도 45~55%, CO₂·미세먼지·TVOC 기준과 하루 5분 루틴.</span></a>
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 자가진단</strong><span>6문항으로 안심·주의·위험 등급과 맞춤 실천 팁 3가지를 바로 확인하세요.</span></a>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>이 계산기는 어떤 기준으로 목표 습도를 계산하나요?</summary><p>국토교통부 공동주택 결로 방지를 위한 설계기준의 창틀·창짝 온도차이비율(TDR) 상한 0.28을 보수적으로 가정해 창 표면 온도를 어림하고, 표면 온도보다 1℃ 낮은 이슬점이 되는 습도를 마그누스 근사식으로 역산합니다. 여기에 일반 쾌적 하한 40%와 집먼지진드기 억제 상한 55%를 적용하고, 창에 결로가 보이면 상한을 3~5%p 더 낮춥니다.</p></details><details><summary>결로가 없는데도 55%로 제한하는 이유는 무엇인가요?</summary><p>습도가 55%를 넘으면 집먼지진드기가 번식하기 쉬워지고 60% 이상에서는 곰팡이가 활발해집니다. 결로가 없더라도 침실 습도는 45~55% 구간을 목표로 관리하는 것이 알레르기·곰팡이 예방에 유리합니다. 바깥이 덜 추운 날은 계산상 상한이 55%로 유지됩니다.</p></details><details><summary>바깥 기온이 영상이면 결과가 달라지나요?</summary><p>네. 바깥 기온이 올라가면 창 표면 온도가 높아져 결로 방지 상한이 올라가고, 목표 범위는 일반 권장 상한인 55%에 가까워집니다. 다만 실제 창·벽 표면 온도는 단열과 바람에 따라 달라지므로 온습도계로 매일 확인하는 것이 좋습니다.</p></details><details><summary>단순 이슬점 근사 공식은 어떻게 쓰나요?</summary><p>Td ≈ T − (100 − RH) ÷ 5 입니다. 실내 20℃·습도 50%면 20 − 50 ÷ 5 = 10℃(정확한 값 약 9.3℃), 60%면 20 − 40 ÷ 5 = 12℃(약 12.0℃)로 어림할 수 있습니다. 계산기는 더 정확한 마그누스 근사식을 쓰고, 화면에는 단순 근사식 값도 함께 보여줍니다.</p></details><details><summary>입력한 온도와 습도는 저장되거나 전송되나요?</summary><p>아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다.</p></details></div>
+</div>
+
+<div class="tool-cta-wrap"><section class="cta-banner" aria-label="무료 수면·공간 정밀진단"><div class="cta-inner"><div class="cta-copy"><span class="cta-eyebrow">무료 수면·공간 정밀진단</span><h2>의정부·양주·포천 경기 북부 무료 수면·공간 정밀진단 신청</h2><p>침대 프레임 수평·통기성, 침실 온·습도와 공기질, 전자기기 배치까지 현장에서 직접 확인해 드립니다. 아래 버튼에서 구글폼으로 30초 만에 무료 진단을 신청하실 수 있습니다.</p><p class="cta-note">경기 북부(의정부·양주·포천) 및 인근 지역 방문 진단 · 비용 없음 · 구글폼으로 30초 만에 신청</p></div><div class="cta-action"><a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 수면·공간 정밀진단 신청하기 (30초) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="cta-sub">새 창에서 신청서가 열립니다</span></div></div></section></div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid"><a class="post-card" href="../posts/uijeongbu-apartment-winter-condensation.html" data-tags="침실 공기|의정부|결로|곰팡이|침실 습도|아파트|환기"><div class="post-card-visual" style="--pc-a:#35688a; --pc-b:#17364d; --fc-a:#35688a; --fc-b:#17364d; --fc-glow:rgba(140, 190, 230, .28);"><span class="cover-no">INSIGHT 04</span><span class="cover-word"><small>AIR QUALITY</small>겨울 결로</span></div><div class="post-card-body"><div class="post-meta"><span>침실 공기</span><span class="dot"></span><span>2026-12-19</span><span class="dot"></span><span>7분 읽기</span></div><h3>의정부 아파트 겨울 결로·곰팡이 — 침실 습도 45~55% 맞추는 법과 30초 자가진단</h3><p>겨울마다 의정부 아파트 창틀에 물방울이 맺히고 벽지 가장자리가 검게 변한다면, 원인은 온도와 습도 사이의 이슬점입니다. 의정부 1월 평균 기온 -3.5℃와 국토교통부 결로 방지 설계기준을 바탕으로 침실 습도 45~55%를 맞추는 환기·제습·가습 루틴과 30초 자가진단을 정리했습니다.</p><div class="post-meta"><span># 의정부 · # 결로</span></div></div></a><a class="post-card" href="../posts/bedroom-humidity-air-quality.html" data-tags="침실 공기|침실 습도|실내 공기질|집먼지진드기|TVOC|초미세먼지|아이 방"><div class="post-card-visual" style="--pc-a:#35688a; --pc-b:#17364d; --fc-a:#35688a; --fc-b:#17364d; --fc-glow:rgba(140, 190, 230, .28);"><span class="cover-no">INSIGHT 02</span><span class="cover-word"><small>AIR QUALITY</small>습도와 공기</span></div><div class="post-card-body"><div class="post-meta"><span>침실 공기</span><span class="dot"></span><span>2026-12-18</span><span class="dot"></span><span>11분 읽기</span></div><h3>아이 방 비염·아토피가 안 잡힌다면? 침실 습도 45~55% · 온도 20~22℃와 TVOC·미세먼지 관리법</h3><p>약을 바꿔도 아이의 아침 재채기와 밤 코막힘이 반복된다면, 아이 방의 공기를 숫자로 점검해 볼 차례입니다. 온도 20~22℃, 습도 45~55%, 이산화탄소 1,000ppm 이하, 초미세먼지 15µg/m³ 이하, TVOC 500µg/m³ 이하 — 다섯 가지 기준과 하루 5분 관리 루틴을 정리했습니다.</p><div class="post-meta"><span># 침실 습도 · # 실내 공기질</span></div></div></a><a class="post-card" href="../posts/bed-frame-level-breathability.html" data-tags="침대 구조|침대 프레임|프레임 수평|통기성|허리 통증|갈빗대|통MDF"><div class="post-card-visual" style="--pc-a:#1f5b4f; --pc-b:#10332c; --fc-a:#1f5b4f; --fc-b:#10332c; --fc-glow:rgba(120, 200, 170, .30);"><span class="cover-no">INSIGHT 01</span><span class="cover-word"><small>FRAME &amp; AIR</small>수평과 통기성</span></div><div class="post-card-body"><div class="post-meta"><span>침대 구조</span><span class="dot"></span><span>2026-12-18</span><span class="dot"></span><span>10분 읽기</span></div><h3>아침마다 허리·목이 뻐근한 진짜 이유 — 매트리스보다 먼저 봐야 할 &#x27;프레임 수평과 통기성&#x27;</h3><p>매트리스를 바꿔도 아침이 개운하지 않다면, 원인은 그 아래 프레임에 있을 수 있습니다. 갈빗대·저상형·통MDF 세 가지 구조를 수평과 통기성 관점에서 비교하고, 집에서 10분이면 확인할 수 있는 자가 점검법을 정리했습니다.</p><div class="post-meta"><span># 침대 프레임 · # 프레임 수평</span></div></div></a></div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("hcForm");
+  var result = document.getElementById("hcResult");
+  if (!form || !result) return;
+  var temp = document.getElementById("hcTemp");
+  var hum = document.getElementById("hcHum");
+  var outSel = document.getElementById("hcOut");
+  var condSel = document.getElementById("hcCond");
+  var last = null;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function dewPoint(t, rh) {
+    var e = Math.max(0.01, (rh / 100) * es(t));
+    var l = Math.log(e / 6.112);
+    return 243.12 * l / (17.62 - l);
+  }
+  function rhForDewPoint(t, td) { return clamp(100 * es(td) / es(t), 0, 100); }
+  function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function tname(t) { return t < 0 ? "영하 " + Math.abs(t) + "℃" : "영상 " + t + "℃"; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+
+  function buildTips(cause) {
+    var sets = {
+      good: [
+        { t: "온습도계는 머리맡 1m 높이에", b: "창가나 난방기 앞이 아닌 침대 머리맡에 두고 매일 같은 시간에 읽으면 우리 집 패턴이 보입니다." },
+        { t: "하루 2~3회, 5~10분 맞통풍", b: "오전 10시에서 오후 7시 사이에 맞바람이 통하는 두 창문을 함께 열어 주세요. 한파 날에는 5분으로 줄여 자주 엽니다." },
+        { t: "아침 이불 걷고 창문 5분", b: "기상 직후 이불을 걷어 공기를 쐬고 창문을 5분 열면 밤새 갇힌 수분과 이산화탄소가 빠집니다. 침구는 55℃ 이상으로 세탁하세요." }
+      ],
+      dry: [
+        { t: "가습기는 벽·가전에서 30cm, 코에서 2m", b: "평평한 곳에 두고 미스트를 아이 얼굴에 직접 쐬지 마세요. 바닥에서 1m 안팎 높이가 방 전체 습도를 고르게 합니다." },
+        { t: "물은 매일 갈고 물통은 자주 세척", b: "물통과 진동자는 2일에 한 번 닦고 주 1회 중성세제로 세척한 뒤 3회 이상 헹구세요. 살균제·방향제는 넣지 않습니다." },
+        { t: "환기는 하루 2회 5분, 환기 후 가습", b: "환기로 빠진 수분을 보충하되 목표 상한을 넘기지 않게 하세요. 실내 빨래·젖은 타월은 습도가 높을 때만 활용합니다." }
+      ],
+      caution: [
+        { t: "창틀 물기는 아침에 바로 닦기", b: "물방울이 고인 채 두면 창틀 실리콘과 벽지 가장자리부터 곰팡이가 시작됩니다. 마른 행주로 즉시 닦고 배수구를 확인하세요." },
+        { t: "제습기·에어컨은 50~55% 설정", b: "문을 닫은 방에서 돌리고, 물통은 매일 비우세요. 실내 빨래와 젖은 타월은 습도가 내려갈 때까지 치워 둡니다." },
+        { t: "커튼·가구를 벽에서 10cm 띄우기", b: "공기가 돌 자리를 만들고 난방은 20~22℃로 유지하세요. 온도가 너무 높으면 실내외 온도 차가 커져 결로가 늘어납니다." }
+      ],
+      danger: [
+        { t: "습도를 먼저 낮추고 창틀 물기 닦기", b: "제습기·에어컨을 50% 내외로 맞추고 아침마다 창틀 물기를 즉시 닦으세요. 물이 고인 자리는 선풍기로 말립니다." },
+        { t: "하루 3회 짧게 맞통풍", b: "두 창문을 함께 열고 5~10분 환기하세요. 환기 직후에는 제습기·난방으로 습도와 온도를 다시 안정시킵니다." },
+        { t: "커튼·가구 10cm, 온도 20~22℃", b: "창을 덮는 커튼은 창에서 10cm 이상 띄우고, 침대·옷장을 벽에서 떨어뜨려 곰팡이 시작 자리를 줄이세요." }
+      ],
+      "danger-cond": [
+        { t: "창호 단열 상태 점검", b: "매일 결로가 생긴다면 계산보다 창호 표면이 차갑다는 신호입니다. 단열 필름·두꺼운 커튼을 검토하고 커튼은 창에서 10cm 띄우세요." },
+        { t: "하루 3회, 5~10분 짧게 맞통풍", b: "환기로 밤새 갇힌 수분을 빼고, 환기 직후 제습기·난방으로 습도와 온도를 다시 잡아 주세요." },
+        { t: "창틀 배수구 확인·물기 즉시 제거", b: "배수구가 막혔는지 확인하고 물방울은 바로 닦으세요. 곰팡이가 생긴 곳은 제거제로 닦은 뒤 완전히 말립니다." }
+      ]
+    };
+    return sets[cause] || sets.good;
+  }
+
+  function compute(scroll) {
+    var tIn = clamp(num(temp.value, 21), 5, 35);
+    var rh = clamp(num(hum.value, 45), 10, 100);
+    var tOut = num(outSel.value, -3);
+    var cond = condSel.options[condSel.selectedIndex] ? condSel.value : "none";
+    if (cond !== "none" && cond !== "sometimes" && cond !== "daily") cond = "none";
+    temp.value = tIn; hum.value = rh;
+
+    var tdr = 0.28;
+    var safety = 1.0;
+    var surface = tIn - tdr * (tIn - tOut);
+    var tdMax = surface - safety;
+    var rawMax = rhForDewPoint(tIn, tdMax);
+    var adjust = cond === "daily" ? 5 : cond === "sometimes" ? 3 : 0;
+    var upper = Math.round(Math.min(55, rawMax) - adjust);
+    upper = clamp(upper, 20, 55);
+    var lower = upper <= 40 ? Math.max(25, upper - 10) : 40;
+    var tdNow = dewPoint(tIn, rh);
+    var tdFast = tIn - (100 - rh) / 5;
+    var margin = surface - tdNow;
+
+    var cause;
+    if (rh > upper + 5 || margin <= 0) cause = "danger";
+    else if (rh > upper) cause = "caution";
+    else if (cond === "daily") cause = "danger-cond";
+    else if (rh < lower) cause = "dry";
+    else cause = "good";
+
+    var levelKey = cause.indexOf("danger") === 0 ? "danger" : cause;
+    var badge, title, desc;
+    if (cause === "good") {
+      badge = "적정";
+      title = "지금 습도는 적정 구간 — 이대로 유지하면 좋아요";
+      desc = "현재 " + fmt(rh, 0) + "%는 목표 " + lower + "~" + upper + "% 안에 있습니다. 온습도계로 매일 같은 시간에 확인하며 유지하세요.";
+    } else if (cause === "dry") {
+      badge = "건조";
+      title = "지금은 건조한 편 — 가습으로 " + lower + "% 이상 올려 주세요";
+      desc = "현재 " + fmt(rh, 0) + "%는 목표 하한 " + lower + "%보다 " + Math.round(lower - rh) + "%p 낮습니다. 가습기나 젖은 수건으로 올리되 " + upper + "%를 넘기지 마세요.";
+    } else if (cause === "caution") {
+      badge = "과습 주의";
+      title = "적정 상한을 넘었어요 — 결로가 생기기 전에 낮추세요";
+      desc = "현재 " + fmt(rh, 0) + "%는 결로 방지 상한 " + upper + "%보다 " + Math.round(rh - upper) + "%p 높습니다. 제습기·에어컨을 50% 내외로 맞추고 실내 빨래와 젖은 타월을 치우세요.";
+    } else if (cause === "danger") {
+      badge = "과습·결로 위험";
+      title = "과습·결로 위험 — 습도를 먼저 낮추세요";
+      desc = "현재 " + fmt(rh, 0) + "%와 바깥 " + tname(tOut) + " 조건에서는 이슬점 " + fmt(tdNow, 1) + "℃가 추정 창 표면 " + fmt(surface, 1) + "℃와 같거나 높습니다. 습도를 " + upper + "% 아래로 낮추고 창틀 물기를 즉시 닦으세요.";
+    } else {
+      badge = "결로 위험";
+      title = "창 표면이 이슬점보다 낮아요 — 결로가 이미 생기고 있어요";
+      desc = "현재 습도 " + fmt(rh, 0) + "%는 목표 범위지만 매일 결로가 생긴다는 것은 창호 표면이 계산보다 차갑다는 뜻입니다. 상한을 " + adjust + "%p 낮춘 " + lower + "~" + upper + "%를 제안하며, 창호 단열·환기 점검이 필요합니다.";
+    }
+
+    var vCount, vTime;
+    if (cause === "danger" || cause === "danger-cond") { vCount = "하루 3회"; vTime = tOut <= -10 ? "5분" : "10분"; }
+    else if (cause === "caution") { vCount = "하루 3회"; vTime = tOut <= -10 ? "5분" : "5~10분"; }
+    else if (cause === "dry") { vCount = "하루 2회"; vTime = "5분"; }
+    else { vCount = "하루 2~3회"; vTime = tOut <= -10 ? "5분" : "5~10분"; }
+    var vSub = "1회 " + vTime + " 맞통풍";
+    var condNote = cond === "sometimes" ? "가끔 생기는 결로를 반영해 상한을 3%p 낮췄습니다. " : cond === "daily" ? "매일 생기는 결로를 반영해 상한을 5%p 낮췄습니다. " : "";
+    var detail = "이슬점 " + fmt(tdNow, 1) + "℃ (단순 근사식 " + fmt(tdFast, 1) + "℃) · 추정 창 표면 " + fmt(surface, 1) + "℃ · 여유 " + (margin >= 0 ? "+" : "") + fmt(margin, 1) + "℃. " + condNote + "가정: 창틀 TDR 0.28 · 안전 여유 1℃.";
+
+    result.setAttribute("data-level", levelKey);
+    document.getElementById("hcBadge").textContent = badge;
+    document.getElementById("hcTarget").textContent = lower + "~" + upper + "%";
+    document.getElementById("hcTitle").textContent = title;
+    document.getElementById("hcDesc").textContent = desc;
+    document.getElementById("hcM1").textContent = lower + "~" + upper + "%";
+    document.getElementById("hcM2").textContent = fmt(tdNow, 1) + "℃";
+    document.getElementById("hcM2Sub").textContent = "단순 근사식 " + fmt(tdFast, 1) + "℃";
+    document.getElementById("hcM3").textContent = fmt(surface, 1) + "℃";
+    document.getElementById("hcM3Sub").textContent = "실외 " + tname(tOut) + " 기준";
+    document.getElementById("hcM4").textContent = vCount;
+    document.getElementById("hcM4Sub").textContent = vSub + (tOut <= -10 ? " · 한파에는 짧게" : "");
+    document.getElementById("hcTargetBar").style.left = lower + "%";
+    document.getElementById("hcTargetBar").style.width = Math.max(2, upper - lower) + "%";
+    document.getElementById("hcMarker").style.left = rh + "%";
+    document.getElementById("hcDetail").textContent = detail;
+
+    var tips = buildTips(cause);
+    document.getElementById("hcTips").innerHTML = tips.map(function (t) {
+      return "<li><strong>" + esc(t.t) + "</strong><p>" + esc(t.b) + "</p></li>";
+    }).join("");
+
+    last = { tIn: tIn, rh: rh, tOut: tOut, cond: cond, lower: lower, upper: upper, badge: badge, title: title, vCount: vCount, vSub: vSub, tdNow: tdNow, surface: surface, margin: margin };
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("hcTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "humidity_calc", level: levelKey }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  form.addEventListener("change", function () { if (!result.hidden) compute(false); });
+  document.getElementById("hcReset").addEventListener("click", function () {
+    temp.value = 21; hum.value = 45; outSel.value = "-3"; condSel.value = "none";
+    result.hidden = true; last = null;
+    document.getElementById("calcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("hcAgain").addEventListener("click", function () {
+    document.getElementById("calcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("hcCopy").addEventListener("click", function () {
+    if (!last) return;
+    var text = "겨울 침실 적정 습도·환기 계산기 결과\n· 목표 습도: " + last.lower + "~" + last.upper + "%\n· 진단: " + last.badge + " — " + last.title + "\n· 이슬점 " + fmt(last.tdNow, 1) + "℃ / 추정 창 표면 " + fmt(last.surface, 1) + "℃ / 여유 " + (last.margin >= 0 ? "+" : "") + fmt(last.margin, 1) + "℃\n· 환기: " + last.vCount + " · " + last.vSub + "\n직접 계산해 보기: " + window.location.href.split("?")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("계산 결과를 복사했습니다."); }, function () { showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  });
+})();
+</script>
+
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.4 3.6A8.7 8.7 0 1 0 20.3 14.6 6.8 6.8 0 0 1 15.4 3.6z" fill="currentColor"/><path d="M3.6 20.4h16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>박상면의 수면·공간환경 연구소</strong><small>습도·전자파·수평·프레임·슬립테크 인사이트</small></span></a><p>현직 홈케어·수면환경 전문가 박상면이 의정부·양주·포천 경기 북부에서 수면 환경과 공간을 진단해 온 경험으로 정리하는 수면·공간환경 인사이트. 침대 프레임 수평과 통기성, 침실 습도와 공기질, 전자파와 침실 배치까지 숫자와 기준으로 풀어냅니다.</p><p>의정부·양주·포천 (경기 북부)</p></div><div class="footer-col"><h3>연구소</h3><ul><li><a href="../index.html">홈</a></li><li><a href="../index.html#posts">인사이트</a></li><li><a href="../index.html#topics">주제별 글</a></li><li><a href="../diagnosis/index.html">30초 결로·곰팡이 자가진단</a></li><li><a href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기</a></li><li><a href="../replace-check/index.html">매트리스·프레임 교체 시기 체크</a></li><li><a href="../about.html">연구소 소개</a></li></ul></div><div class="footer-col"><h3>구독 · 문의</h3><ul><li><a href="../rss.xml">RSS 구독</a></li><li><a href="../feed.json">JSON Feed</a></li><li><a href="../sitemap.xml">사이트맵</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)</a></li><li><button type="button" class="linklike" data-cta-open="partner">광고·제휴 문의</button></li></ul></div></div><div class="container footer-bottom"><p>본 블로그의 내용은 일반적인 정보 제공과 교육 목적의 글이며, 의학적 진단·치료를 대신하지 않습니다. 측정값과 권장 기준은 제품·주거 환경·계절에 따라 달라질 수 있으므로 참고 자료로 활용하시기 바랍니다.</p><p class="copyright">© 2026 박상면의 수면·공간환경 연구소. All rights reserved.</p></div></footer>
+<dialog id="ctaDialog" class="cta-dialog"><div class="cta-dialog-inner"><button type="button" class="dialog-close" data-dialog-close aria-label="닫기">×</button><div data-dialog-panel="cta"><span class="eyebrow">준비 중</span><h2>의정부·양주·포천 경기 북부 무료 수면·공간 정밀진단 신청</h2><p>무료 수면·공간 정밀진단 신청 페이지를 준비하고 있습니다. 곧 이 버튼이 구글폼(또는 카카오 채널) 신청서로 바로 연결됩니다.</p><p class="small">경기 북부(의정부·양주·포천) 및 인근 지역 방문 진단 · 비용 없음 · 구글폼으로 30초 만에 신청</p><p class="dialog-hint">관리 방법: config.json의 cta.url 값에 신청 링크를 넣고 python3 build.py 를 다시 실행하면 모든 글의 버튼이 한 번에 연결됩니다.</p></div><div data-dialog-panel="partner" hidden><span class="eyebrow">광고 · 제휴</span><h2>광고·제휴 문의</h2><p>광고·제휴 문의 채널을 준비하고 있습니다. 곧 이메일 또는 문의 폼이 연결됩니다.</p></div><div class="dialog-actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-close>확인</button></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

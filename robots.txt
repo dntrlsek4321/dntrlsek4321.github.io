@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /diagnosis/
+Allow: /humidity-calc/
+Allow: /replace-check/
 
 Sitemap: https://sleepspacelab.kr/sitemap.xml
