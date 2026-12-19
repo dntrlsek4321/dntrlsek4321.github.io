@@ -6,7 +6,7 @@
     "end": "2026-12-18",
     "days": 30
   },
-  "fetched_at_kst": "2026-12-19 15:55",
+  "fetched_at_kst": "2026-12-19 15:52",
   "source": {
     "api": "https://archive-api.open-meteo.com/v1/archive",
     "dataset": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
@@ -272,10 +272,22 @@
       "cold_hour_temp": 2.0,
       "out_ah": 5.112544806769143,
       "out_dew": 0.034838932269177586,
-      "split_nov_mean": 2.433333333333333,
-      "split_nov_days": 12,
-      "split_dec_mean": 5.477777777777778,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 2.433333333333333
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 5.477777777777778
+        }
+      ],
       "norm_dec": -1.5,
       "norm_jan": -3.5,
       "threshold_std": -12.533628437970428,
@@ -521,10 +533,22 @@
       "cold_hour_temp": 1.67,
       "out_ah": 5.043860979028943,
       "out_dew": -0.18363492945274223,
-      "split_nov_mean": 2.275,
-      "split_nov_days": 12,
-      "split_dec_mean": 5.05,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 2.275
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 5.05
+        }
+      ],
       "norm_dec": -2.5,
       "norm_jan": -4.8,
       "threshold_std": -12.533628437970428,
@@ -768,10 +792,22 @@
       "cold_hour_temp": 1.79,
       "out_ah": 4.976281791378646,
       "out_dew": -0.40116918837268795,
-      "split_nov_mean": 2.3833333333333333,
-      "split_nov_days": 12,
-      "split_dec_mean": 5.066666666666666,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 2.3833333333333333
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 5.066666666666666
+        }
+      ],
       "norm_dec": -1.9,
       "norm_jan": -3.8,
       "threshold_std": -12.533628437970428,
@@ -1016,10 +1052,22 @@
       "cold_hour_temp": 1.65,
       "out_ah": 4.907075107742111,
       "out_dew": -0.6566942905239501,
-      "split_nov_mean": 2.0833333333333335,
-      "split_nov_days": 12,
-      "split_dec_mean": 5.088888888888889,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 2.0833333333333335
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 5.088888888888889
+        }
+      ],
       "norm_dec": -2.4,
       "norm_jan": -4.5,
       "threshold_std": -12.533628437970428,
@@ -1266,10 +1314,22 @@
       "cold_hour_temp": 0.33,
       "out_ah": 4.456112500387999,
       "out_dew": -2.0157756862577587,
-      "split_nov_mean": 0.9666666666666668,
-      "split_nov_days": 12,
-      "split_dec_mean": 3.411111111111111,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 0.9666666666666668
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 3.411111111111111
+        }
+      ],
       "norm_dec": -3.2,
       "norm_jan": -5.7,
       "threshold_std": -12.533628437970428,
@@ -1515,10 +1575,22 @@
       "cold_hour_temp": 1.46,
       "out_ah": 4.802265179080657,
       "out_dew": -0.8712964612442102,
-      "split_nov_mean": 2.1083333333333334,
-      "split_nov_days": 12,
-      "split_dec_mean": 4.688888888888889,
-      "split_dec_days": 18,
+      "month_groups": [
+        {
+          "key": "2026-11",
+          "first_day": 19,
+          "last_day": 30,
+          "days": 12,
+          "mean": 2.1083333333333334
+        },
+        {
+          "key": "2026-12",
+          "first_day": 1,
+          "last_day": 18,
+          "days": 18,
+          "mean": 4.688888888888889
+        }
+      ],
       "norm_dec": -3.2,
       "norm_jan": -5.7,
       "threshold_std": -12.533628437970428,

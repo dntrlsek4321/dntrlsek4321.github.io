@@ -280,9 +280,20 @@ def compute_stats(region: dict, raw: dict, start: str, end: str) -> dict:
     vent_end_h = best_start + 3  # 표시용 끝(시)
     cold_hour = min(range(24), key=lambda h: profile[h])
 
-    # 전반부(11월 하순) / 후반부(12월 1~18일) 평균기온
-    nov = [(t, d) for t, d in zip(tmean, days) if d <= "2026-11-30"]
-    dec = [(t, d) for t, d in zip(tmean, days) if d >= "2026-12-01"]
+    # 월별 구간(집계 기간이 두 달에 걸치면 나눠서 보여 준다)
+    by_month: dict[str, list[float]] = {}
+    for t, d in zip(tmean, days):
+        by_month.setdefault(d[:7], []).append(t)
+    month_groups = []
+    for key in sorted(by_month):
+        ds = [d for d in days if d[:7] == key]
+        month_groups.append({
+            "key": key,
+            "first_day": int(ds[0][8:10]),
+            "last_day": int(ds[-1][8:10]),
+            "days": len(ds),
+            "mean": statistics.mean(by_month[key]),
+        })
 
     out_ah = [absolute_humidity(t, r) for t, r in zip(tmean, rh)]
     out_dew = [dew_point(t, r) for t, r in zip(tmean, rh)]
@@ -331,10 +342,7 @@ def compute_stats(region: dict, raw: dict, start: str, end: str) -> dict:
         "cold_hour_temp": profile[cold_hour],
         "out_ah": statistics.mean(out_ah),
         "out_dew": statistics.mean(out_dew),
-        "split_nov_mean": statistics.mean([t for t, _ in nov]) if nov else None,
-        "split_nov_days": len(nov),
-        "split_dec_mean": statistics.mean([t for t, _ in dec]) if dec else None,
-        "split_dec_days": len(dec),
+        "month_groups": month_groups,
         "norm_dec": region["norm_dec"], "norm_jan": region["norm_jan"],
         "threshold_std": T_IN - (T_IN - td55) / TDR_STD,
         "threshold_old": T_IN - (T_IN - td50) / TDR_OLD,
@@ -500,14 +508,29 @@ def build_markdown(ctx: dict) -> str:
     rhcap_min = ctx["rhcap_min"]
     rhcap_max = ctx["rhcap_max"]
 
-    title = (f"{ctx['year']}년 {ctx['month']}월 경기 북부 겨울 결로·습도 지수 — "
+    title = (f"{ctx['year']}년 {ctx['month']}월 경기 북부 {('겨울 ' if ctx['month'] in (12, 1, 2) else '')}결로·습도 지수 — "
              f"의정부·양주·동두천·포천·철원·연천 6개 시군 실측 리포트")
+    old_zero = old_max["old_risk_days"] == 0
+    rhcap_capped = abs(rhcap_min["rh_cap_std"] - RH_CAP_CEILING) < 1e-9
+    if old_zero:
+        old_summary = f"노후 창호(TDR {TDR_OLD:.2f} 가정)에서도 6개 시군 모두 0일이었습니다. "
+        old_callout = f"**노후 창호(TDR {TDR_OLD:.2f} 가정)에서도 6개 시군 모두 0일**이었습니다. "
+    else:
+        old_summary = f"노후 창호(TDR {TDR_OLD:.2f} 가정)에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일까지 늘었습니다. "
+        old_callout = f"**노후 창호(TDR {TDR_OLD:.2f} 가정)에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일**로 가장 많았고, "
+    if rhcap_capped:
+        rhcap_summary = f"실내 21℃ 기준 권장 습도 상한은 6개 시군 모두 일반 목표 상한 {fp(RH_CAP_CEILING)}로 계산됐습니다."
+        rhcap_callout = f"실내 21℃ 기준 권장 습도 상한은 **6개 시군 모두 일반 목표 상한 {fp(RH_CAP_CEILING)}**입니다."
+        rhcap_stat_note = f"6개 시군 모두 일반 목표 상한 {fp(RH_CAP_CEILING)} · 실내 21℃"
+    else:
+        rhcap_summary = f"실내 21℃ 기준 권장 습도 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}입니다."
+        rhcap_callout = f"실내 21℃ 기준 권장 습도 상한은 **{josa(rhcap_min['name'], '이', '가')} {fp(rhcap_min['rh_cap_std'])}**까지 낮아졌습니다."
+        rhcap_stat_note = f"{rhcap_min['name']} · 실내 21℃ · 안전 여유 2℃"
     summary = (
         f"{start_d}~{end_d} {days}일간 경기 북부 6개 시군(의정부·양주·동두천·포천·철원·연천)의 실제 기온·습도 자료로 "
         f"이슬점, 추정 창 표면온도, 결로 위험일수, 권장 습도 상한, 환기 적기를 계산한 월간 리포트입니다. "
-        f"표준 창호(TDR {TDR_STD:.2f}) 기준 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었지만, "
-        f"노후 창호(TDR {TDR_OLD:.2f} 가정)에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일까지 늘었습니다. "
-        f"실내 21℃ 기준 권장 습도 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}입니다."
+        f"표준 창호(TDR {TDR_STD:.2f}) 기준 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었고, " +
+        old_summary + rhcap_summary
     )
     tags = ["경기 북부", "결로", "습도", "이슬점", "월간 리포트", "의정부", "양주", "동두천", "포천", "철원", "연천"]
 
@@ -529,9 +552,10 @@ def build_markdown(ctx: dict) -> str:
     L.append("> [!NOTE] 이번 호 결론")
     L.append(
         f"> {start_d}~{end_d} {days}일 동안 경기 북부 6개 시군의 **표준 창호(TDR {TDR_STD:.2f}) 기준 결로 위험일은 모두 {ctx['std_total']}일**이었습니다. "
-        f"그러나 **노후 창호(TDR {TDR_OLD:.2f} 가정)에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일**로 가장 많았고, "
-        f"가장 추운 밤 {josa(coldest['name'], '의', '의')} 일 최저기온은 **{ft(coldest['tmin_abs'])}**였습니다. "
-        f"실내 21℃ 기준 권장 습도 상한은 **{josa(rhcap_min['name'], '이', '가')} {fp(rhcap_min['rh_cap_std'])}**까지 낮아졌습니다."
+        + ("" if old_zero else "그러나 ")
+        + old_callout
+        + f"가장 추운 밤 {josa(coldest['name'], '의', '의')} 일 최저기온은 **{ft(coldest['tmin_abs'])}**였습니다. "
+        + rhcap_callout
     )
     L.append("")
 
@@ -548,43 +572,71 @@ def build_markdown(ctx: dict) -> str:
     L.append('<div class="stat-grid">')
     L.append(f'<div class="stat"><span class="stat-label">가장 추운 밤</span><span class="stat-value">{ft(coldest["tmin_abs"])}</span><span class="stat-note">{coldest["name"]} 일 최저기온 · {md_date(coldest["tmin_abs_date"])}</span></div>')
     L.append(f'<div class="stat"><span class="stat-label">표준 창호 결로 위험일</span><span class="stat-value">{ctx["std_total"]}일</span><span class="stat-note">실내 21℃·55% · TDR {TDR_STD:.2f} · 6개 시군 모두</span></div>')
-    L.append(f'<div class="stat"><span class="stat-label">노후 창호 최다</span><span class="stat-value">{old_max["old_risk_days"]}일</span><span class="stat-note">{old_max["name"]} · 실내 21℃·50% · TDR {TDR_OLD:.2f} 가정</span></div>')
-    L.append(f'<div class="stat"><span class="stat-label">권장 습도 상한</span><span class="stat-value">{fp(rhcap_min["rh_cap_std"])}</span><span class="stat-note">{rhcap_min["name"]} · 실내 21℃ · 안전 여유 2℃</span></div>')
+    L.append(f'<div class="stat"><span class="stat-label">노후 창호 최다</span><span class="stat-value">{old_max["old_risk_days"]}일</span><span class="stat-note">{(f"6개 시군 모두 · 실내 21℃·50% · TDR {TDR_OLD:.2f} 가정" if old_zero else old_max["name"] + f" · 실내 21℃·50% · TDR {TDR_OLD:.2f} 가정")}</span></div>')
+    L.append(f'<div class="stat"><span class="stat-label">권장 습도 상한</span><span class="stat-value">{fp(rhcap_min["rh_cap_std"])}</span><span class="stat-note">{rhcap_stat_note}</span></div>')
     L.append('</div>')
     L.append("")
 
     # 1. 한눈에
     L.append("## 1. 이번 달 한눈에 — 6개 시군 핵심 수치")
     L.append("")
-    delta = ctx['split_dec_avg'] - ctx['split_nov_avg']
-    if delta >= 0:
+    splits = ctx["month_splits"]
+    if len(splits) >= 2:
+        a, b = splits[0], splits[-1]
+        delta = b["mean"] - a["mean"]
         split_sentence = (
-            f"6개 시군 평균기온은 11월 하순 {ft(ctx['split_nov_avg'])}에서 12월 1~18일 {ft(ctx['split_dec_avg'])}로 "
-            f"12월 들어 {fm(abs(delta))}℃ 높아졌습니다. 12월 평년({ft(ctx['norm_dec_min'])}~{ft(ctx['norm_dec_max'])})보다 "
-            f"크게 높은 따뜻한 초겨울이어서, 아직 본격적인 한파 전이라 설계 기준 창호(TDR {TDR_STD:.2f})의 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었습니다."
+            f"집계 기간은 {a['label']}({a['days']}일)과 {b['label']}({b['days']}일)로 나뉩니다. "
+            f"6개 시군 평균기온은 {a['label']} {ft(a['mean'])}에서 {b['label']} {ft(b['mean'])}로 "
+            f"{fm(abs(delta))}℃ {'높아졌습니다' if delta >= 0 else '낮아졌습니다'}."
         )
     else:
+        g = splits[0]
         split_sentence = (
-            f"6개 시군 평균기온은 11월 하순 {ft(ctx['split_nov_avg'])}에서 12월 1~18일 {ft(ctx['split_dec_avg'])}로 "
-            f"12월 들어 {fm(abs(delta))}℃ 낮아졌습니다. 12월 평년({ft(ctx['norm_dec_min'])}~{ft(ctx['norm_dec_max'])})과 비교하면 "
-            f"{('높은' if ctx['split_dec_avg'] > ctx['norm_dec_max'] else '비슷한')} 편이며, 설계 기준 창호(TDR {TDR_STD:.2f})의 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었습니다."
+            f"집계 기간은 {g['label']}({g['days']}일)이며, 6개 시군 평균기온은 {ft(g['mean'])}입니다."
         )
+    if ctx.get("norm_avg") is not None:
+        nd = ctx["norm_avg"]
+        norm_m = int(ctx["norm_month"].rstrip("월"))
+        same = next((g for g in splits if int(g["key"][5:7]) == norm_m), None)
+        ref = same["mean"] if same else statistics.mean(s["tmean"] for s in rs)
+        ref_label = same["label"] if same else "집계 기간"
+        gap = ref - nd
+        if gap >= 1.0:
+            norm_remark = f"{ref_label} 평균기온 {ft(ref)}는 {ctx['norm_month']} 평년 평균({ft(nd)})보다 {fm(gap)}℃ 높은 따뜻한 편이어서"
+        elif gap <= -1.0:
+            norm_remark = f"{ref_label} 평균기온 {ft(ref)}는 {ctx['norm_month']} 평년 평균({ft(nd)})보다 {fm(abs(gap))}℃ 낮은 추운 편이어서"
+        else:
+            norm_remark = f"{ref_label} 평균기온 {ft(ref)}는 {ctx['norm_month']} 평년 평균({ft(nd)})과 비슷한 편이어서"
+        close_sentence = (
+            f"{norm_remark}, 설계 기준 창호(TDR {TDR_STD:.2f})의 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었습니다."
+        )
+    else:
+        close_sentence = f"설계 기준 창호(TDR {TDR_STD:.2f})의 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었습니다."
     L.append(
-        f"이번 집계 기간은 {start_d}부터 {end_d}까지 {days}일입니다. 11월 하순({ctx['split_nov_days']}일)과 12월 1~18일({ctx['split_dec_days']}일)이 포함됩니다. "
-        f"{split_sentence} 노후 창호 가정(TDR {TDR_OLD:.2f})에서는 추운 날 새벽을 중심으로 위험일이 나타났습니다. "
-        f"가장 추운 날은 {coldest['name']}의 {compact_date(coldest['tmin_abs_date'])}로 일 최저기온 {ft(coldest['tmin_abs'])}였고, "
+        f"이번 집계 기간은 {start_d}부터 {end_d}까지 {days}일입니다. {split_sentence} {close_sentence} "
+        + ("노후 창호 가정(TDR {:.2f})에서도 결로 위험일은 6개 시군 모두 0일이었습니다. ".format(TDR_OLD) if old_zero else
+           f"노후 창호 가정(TDR {TDR_OLD:.2f})에서는 추운 날 새벽을 중심으로 위험일이 나타났습니다. ")
+        + f"가장 추운 날은 {coldest['name']}의 {compact_date(coldest['tmin_abs_date'])}로 일 최저기온 {ft(coldest['tmin_abs'])}였고, "
         f"평균기온이 가장 높은 곳은 {josa(warmest['name'], '으로', '로')} {ft(warmest['tmean'])}였습니다."
     )
     L.append("")
-    L.append("**표 1. 6개 시군 기상 요약 (집계 기간 30일 실측)**")
+    L.append(f"**표 1. 6개 시군 기상 요약 (집계 기간 {days}일 실측)**")
     L.append("")
-    L.append("| 지역 | 평균기온 | 평균 최저기온 | 최한일 최저기온 | 평균 습도 | 12월 평년 |")
-    L.append("| --- | --- | --- | --- | --- | --- |")
+    has_norm = ctx.get("norm_col_label") is not None
+    if has_norm:
+        L.append(f"| 지역 | 평균기온 | 평균 최저기온 | 최한일 최저기온 | 평균 습도 | {ctx['norm_col_label']} |")
+        L.append("| --- | --- | --- | --- | --- | --- |")
+    else:
+        L.append("| 지역 | 평균기온 | 평균 최저기온 | 최한일 최저기온 | 평균 습도 |")
+        L.append("| --- | --- | --- | --- | --- |")
     for s in rs:
-        L.append(
+        row = (
             f"| {s['name']} | {ft(s['tmean'])} | {ft(s['tmin_mean'])} | {ft(s['tmin_abs'])} ({md_date(s['tmin_abs_date'])}) | "
-            f"{fp(s['rh_mean'])} | {ft(s['norm_dec'])} |"
+            f"{fp(s['rh_mean'])} |"
         )
+        if has_norm:
+            row += f" {ft(s[ctx['norm_key']])} |"
+        L.append(row)
     L.append("")
     L.append("**표 2. 지역별 결로·습도 지수 (실내 21℃ 기준)**")
     L.append("")
@@ -596,10 +648,14 @@ def build_markdown(ctx: dict) -> str:
             f"{s['old_risk_days']}일 | {s['vent_window']} |"
         )
     L.append("")
+    norm_note = (
+        f" {ctx['norm_col_label']}은 기상청 기후평년값(1991~2020)의 {ctx['norm_month']} 평균기온이며, 집계 기간이 {days}일이라 비교는 참고값입니다(연천은 인근 철원 관측지점 기준)."
+        if has_norm else " 기상청 기후평년값(1991~2020)은 12월·1월 값만 수록해 이번 달 표에는 싣지 않았습니다."
+    )
     L.append(
         '<p class="table-note">※ 기온·습도는 Open-Meteo Historical Weather API(ERA5 재분석)의 '
-        f'{ctx["start"]}~{ctx["end"]} 일별 값입니다. 창 표면온도·권장 습도 상한·결로 위험일은 실내 21℃와 TDR 가정(0.28/0.45)으로 계산한 추정값입니다. '
-        '12월 평년은 기상청 기후평년값(1991~2020)의 12월 평균기온이며, 집계 기간에 11월 하순이 포함돼 있어 참고값입니다(연천은 인근 철원 관측지점 기준).</p>'
+        f'{ctx["start"]}~{ctx["end"]} 일별 값입니다. 창 표면온도·권장 습도 상한·결로 위험일은 실내 21℃와 TDR 가정(0.28/0.45)으로 계산한 추정값입니다.'
+        + norm_note + '</p>'
     )
     L.append("")
 
@@ -608,20 +664,29 @@ def build_markdown(ctx: dict) -> str:
     L.append(svg_risk_chart(ranked, ctx))
     L.append(
         f'<figcaption>{ctx["issue_label"]} 결로 위험일수입니다. 표준 창호(TDR {TDR_STD:.2f}·실내 55%)는 6개 시군 모두 {ctx["std_total"]}일이었고, '
-        f'노후 창호 가정(TDR {TDR_OLD:.2f}·실내 50%)에서는 {josa(old_max["name"], "이", "가")} {old_max["old_risk_days"]}일로 가장 많았습니다. '
-        f'막대 옆 숫자는 결로 위험일수이며, 지역 이름 아래는 집계 기간 중 최한일 최저기온입니다.</figcaption>'
+        + (f'노후 창호 가정(TDR {TDR_OLD:.2f}·실내 50%)에서도 6개 시군 모두 0일이었습니다. ' if old_zero else
+           f'노후 창호 가정(TDR {TDR_OLD:.2f}·실내 50%)에서는 {josa(old_max["name"], "이", "가")} {old_max["old_risk_days"]}일로 가장 많았습니다. ')
+        + f'막대 옆 숫자는 결로 위험일수이며, 지역 이름 아래는 집계 기간 중 최한일 최저기온입니다.</figcaption>'
     )
     L.append('</figure>')
     L.append("")
-    L.append(
-        f"위 막대그래프를 보면 가장 추운 {josa(old_max['name'], '이', '가')} 노후 창호 가정에서 {old_max['old_risk_days']}일로 가장 많고, "
-        f"{josa(old_min['name'], '이', '가')} {old_min['old_risk_days']}일로 가장 적었습니다. 최한일 최저기온은 "
-        f"{old_max['name']} {ft(old_max['tmin_abs'])}, {old_min['name']} {ft(old_min['tmin_abs'])}로 {fm(abs(old_max['tmin_abs'] - old_min['tmin_abs']))}℃ 차이지만, "
-        f"위험일은 일 최저기온이 약 {ft(ctx['threshold_old'])} 아래로 내려간 날의 수로 정해지기 때문에 날마다의 기온 분포에 따라 차이가 벌어집니다. "
-        f"같은 추위라도 노후 창호의 단열 상태에 따라 실제 결로 위험이 크게 달라진다는 뜻입니다. "
-        f"표준 창호 기준 위험일이 {ctx['std_total']}일이어도 방심하지 말아야 하는 이유는, 바깥이 -15℃ 안팎으로 내려가는 1월 한파에는 "
-        f"설계 기준 창호도 위험 구간에 들어가기 때문입니다."
-    )
+    if old_zero:
+        L.append(
+            f"위 막대그래프처럼 이번 달은 표준·노후 시나리오 모두 6개 시군 결로 위험일이 {ctx['std_total']}일이었습니다. "
+            f"일 최저기온이 약 {ft(ctx['threshold_old'])} 아래로 내려가는 날이 없었다는 뜻으로, 기온이 내려가는 다음 달에는 "
+            f"노후 창호를 중심으로 위험일이 나타날 수 있습니다. 같은 추위라도 노후 창호의 단열 상태에 따라 실제 결로 위험이 크게 달라지므로, "
+            f"창틀 물기와 습도계 숫자는 매일 확인하세요."
+        )
+    else:
+        L.append(
+            f"위 막대그래프를 보면 가장 추운 {josa(old_max['name'], '이', '가')} 노후 창호 가정에서 {old_max['old_risk_days']}일로 가장 많고, "
+            f"{josa(old_min['name'], '이', '가')} {old_min['old_risk_days']}일로 가장 적었습니다. 최한일 최저기온은 "
+            f"{old_max['name']} {ft(old_max['tmin_abs'])}, {old_min['name']} {ft(old_min['tmin_abs'])}로 {fm(abs(old_max['tmin_abs'] - old_min['tmin_abs']))}℃ 차이지만, "
+            f"위험일은 일 최저기온이 약 {ft(ctx['threshold_old'])} 아래로 내려간 날의 수로 정해지기 때문에 날마다의 기온 분포에 따라 차이가 벌어집니다. "
+            f"같은 추위라도 노후 창호의 단열 상태에 따라 실제 결로 위험이 크게 달라진다는 뜻입니다. "
+            f"표준 창호 기준 위험일이 {ctx['std_total']}일이어도 방심하지 말아야 하는 이유는, 바깥이 -15℃ 안팎으로 내려가는 1월 한파에는 "
+            f"설계 기준 창호도 위험 구간에 들어가기 때문입니다."
+        )
     L.append("")
 
     # 2. 계산 방법
@@ -741,7 +806,8 @@ def build_markdown(ctx: dict) -> str:
     L.append("")
     L.append(
         f"1. [ ] **온습도계를 침대 머리맡 1m 높이에 둡니다.** 목표는 20~22℃, 45~55%. "
-        f"이번 달 권장 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}였으니, 추운 날 새벽에는 50% 안팎으로 맞춥니다."
+        + (f"이번 달 권장 상한은 6개 시군 모두 일반 목표 상한 {fp(RH_CAP_CEILING)}로 계산됐으니, 추운 날 새벽에는 50% 안팎으로 맞춥니다." if rhcap_capped else
+           f"이번 달 권장 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}였으니, 추운 날 새벽에는 50% 안팎으로 맞춥니다.")
     )
     L.append(
         f"2. [ ] **기상 앱에서 그날 일 최저기온을 확인합니다.** 일 최저기온이 {ft(ctx['threshold_old'])} 아래면 노후 창호 가정에서 "
@@ -781,21 +847,40 @@ def build_markdown(ctx: dict) -> str:
         f"<p>설계 기준 창호(TDR {TDR_STD:.2f})라면 이번 {days}일의 가장 추운 밤({ft(coldest['tmin_abs'])})에도 추정 표면온도 "
         f"{ft(coldest['surface_std_cold'])}가 이슬점 {ft(ctx['td55'])}(21℃·55%)보다 낮지 않아 위험일은 {ctx['std_total']}일이었습니다. "
         f"다만 바깥이 {ft(ctx['threshold_std'])} 아래로 내려가는 한파에는 표면온도가 이슬점 아래로 떨어지고, "
-        f"노후 창호·홑창·외벽 모서리는 이번 달에도 위험일이 있었습니다. 창틀 물기는 매일 확인하는 것이 안전합니다.</p></details>"
+        + ("노후 창호·홑창·외벽 모서리는 기온이 더 내려가는 날에도 먼저 위험해집니다. " if old_zero else
+           "노후 창호·홑창·외벽 모서리는 이번 달에도 위험일이 있었습니다. ")
+        + "창틀 물기는 매일 확인하는 것이 안전합니다.</p></details>"
     )
+    if old_zero:
+        faq2_answer = (
+            f"<p>설계기준을 충족하지 못하는 노후 창호·홑창·단열이 약한 외벽 모서리를 가정한 시나리오입니다. 이번 달은 실내 21℃·50%에서도 "
+            f"6개 시군 모두 결로 위험일이 0일이었지만, 일 최저기온이 약 {ft(ctx['threshold_old'])} 아래로 내려가는 날부터 노후 창호 가정에서는 "
+            f"위험이 시작됩니다. 우리 집 창호가 오래됐다면 추운 날을 기준으로 습도를 관리하세요.</p></details>"
+        )
+    else:
+        faq2_answer = (
+            f"<p>설계기준을 충족하지 못하는 노후 창호·홑창·단열이 약한 외벽 모서리를 가정한 시나리오입니다. 같은 실내 21℃·50%라도 "
+            f"노후 창호 가정에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일, "
+            f"{josa(old_min['name'], '이', '가')} {old_min['old_risk_days']}일의 결로 위험일이 있었습니다. "
+            f"실제 위험은 창호 종류와 단열 상태에 따라 달라지므로, 우리 집 창호가 오래됐다면 노후 시나리오를 기준으로 습도를 관리하세요.</p></details>"
+        )
     L.append(
-        "<details><summary>노후 창호(TDR 0.45) 기준은 왜 따로 보나요?</summary>"
-        f"<p>설계기준을 충족하지 못하는 노후 창호·홑창·단열이 약한 외벽 모서리를 가정한 시나리오입니다. 같은 실내 21℃·50%라도 "
-        f"노후 창호 가정에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일, "
-        f"{josa(old_min['name'], '이', '가')} {old_min['old_risk_days']}일의 결로 위험일이 있었습니다. "
-        f"실제 위험은 창호 종류와 단열 상태에 따라 달라지므로, 우리 집 창호가 오래됐다면 노후 시나리오를 기준으로 습도를 관리하세요.</p></details>"
+        f"<details><summary>노후 창호(TDR {TDR_OLD:.2f}) 기준은 왜 따로 보나요?</summary>" + faq2_answer
     )
-    L.append(
-        "<details><summary>권장 습도 상한이 53~54%라는데 45~55% 목표와 어떻게 다른가요?</summary>"
-        f"<p>45~55%는 일반적인 쾌적·위생 관리 범위이고, 권장 습도 상한은 가장 추운 날 새벽의 창 표면온도에서 이슬점을 2℃ 낮게 유지하는 최대 습도입니다. "
-        f"이번 달 6개 시군의 표준 창호 기준 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}로 일반 상한 55%보다 조금 낮았습니다. "
-        f"평소에는 45~50%, 추운 날 새벽에는 50% 안팎을 권합니다.</p></details>"
-    )
+    if rhcap_capped:
+        faq3_q = "<details><summary>권장 습도 상한이 6개 시군 모두 55%인데 45~55% 목표와 어떻게 다른가요?</summary>"
+        faq3_a = (
+            "<p>45~55%는 일반적인 쾌적·위생 관리 범위이고, 권장 습도 상한은 가장 추운 날 새벽의 창 표면온도에서 이슬점을 2℃ 낮게 유지하는 최대 습도입니다. "
+            "이번 달은 6개 시군 모두 일반 상한 55%로 계산됐습니다. 평소에는 45~50%, 추운 날 새벽에는 50% 안팎을 권합니다.</p></details>"
+        )
+    else:
+        faq3_q = f"<details><summary>권장 습도 상한이 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}라는데 45~55% 목표와 어떻게 다른가요?</summary>"
+        faq3_a = (
+            "<p>45~55%는 일반적인 쾌적·위생 관리 범위이고, 권장 습도 상한은 가장 추운 날 새벽의 창 표면온도에서 이슬점을 2℃ 낮게 유지하는 최대 습도입니다. "
+            f"이번 달 6개 시군의 표준 창호 기준 상한은 {fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}로 일반 상한 55%보다 조금 낮았습니다. "
+            "평소에는 45~50%, 추운 날 새벽에는 50% 안팎을 권합니다.</p></details>"
+        )
+    L.append(faq3_q + faq3_a)
     L.append(
         "<details><summary>환기는 언제 하는 게 좋나요?</summary>"
         f"<p>이번 30일 시간별 기온을 보면 6개 시군 모두 {ctx['vent_window_common']}가 가장 따뜻하고 {ctx['cold_window_common']}가 가장 추웠습니다. "
@@ -924,6 +1009,7 @@ def main() -> int:
     raw_dir = DATA_DIR / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     stats = []
+    raw_fetched_at = None
     for ri, region in enumerate(REGIONS):
         cache_path = raw_dir / f"{issue_yyyymm}-{region['key']}.json"
         if cache_path.exists() and not args.refresh_data:
@@ -937,8 +1023,12 @@ def main() -> int:
             raw["_request"] = {"start": start, "end": end, "lat": region["lat"], "lon": region["lon"]}
             cache_path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
             source = "api"
+        if raw.get("_fetched_at_kst") and raw_fetched_at is None:
+            raw_fetched_at = raw["_fetched_at_kst"]
         stats.append(compute_stats(region, raw, start, end))
         print(f"  - {region['name']}: done ({source}; grid {raw.get('latitude')}, {raw.get('longitude')}, {raw.get('elevation')}m)")
+    if raw_fetched_at:
+        fetched_at = raw_fetched_at  # 캐시를 쓴 경우에도 실제 조회 시각을 쓴다
 
     n_days = stats[0]["n_days"]
     if any(s["n_days"] != n_days for s in stats):
@@ -981,6 +1071,31 @@ def main() -> int:
             "date": prev_path.stem[:10],
         }
 
+    # 월별 구간 평균(전 지역 평균)
+    month_keys = sorted({g["key"] for s in stats for g in s["month_groups"]})
+    month_splits = []
+    for key in month_keys:
+        gs = [g for s in stats for g in s["month_groups"] if g["key"] == key]
+        first = min(g["first_day"] for g in gs)
+        last = max(g["last_day"] for g in gs)
+        days_g = max(g["days"] for g in gs)
+        mi = int(key[5:7])
+        label = f"{mi}월 전체" if (first == 1 and days_g >= 28) else f"{mi}월 {first}~{last}일"
+        month_splits.append({
+            "key": key, "label": label, "days": days_g, "first": first, "last": last,
+            "mean": statistics.mean(g["mean"] for g in gs),
+        })
+
+    # 평년 비교: 집계 기간이 속한 달(종료일 기준)이 12월·1월일 때만
+    data_month = int(end[5:7])
+    if data_month == 12:
+        norm_key, norm_col_label = "norm_dec", "12월 평년"
+    elif data_month == 1:
+        norm_key, norm_col_label = "norm_jan", "1월 평년"
+    else:
+        norm_key, norm_col_label = None, None
+    norm_avg = statistics.mean(s[norm_key] for s in stats) if norm_key else None
+
     vent_counts: dict[str, int] = {}
     cold_counts: dict[str, int] = {}
     for s in stats:
@@ -1016,12 +1131,11 @@ def main() -> int:
         "ah_in": absolute_humidity(T_IN, RH_MID),
         "ah_min": min(s["out_ah"] for s in stats),
         "ah_max": max(s["out_ah"] for s in stats),
-        "split_nov_avg": statistics.mean(s["split_nov_mean"] for s in stats if s["split_nov_mean"] is not None),
-        "split_dec_avg": statistics.mean(s["split_dec_mean"] for s in stats if s["split_dec_mean"] is not None),
-        "norm_dec_min": min(s["norm_dec"] for s in stats),
-        "norm_dec_max": max(s["norm_dec"] for s in stats),
-        "split_nov_days": max(s["split_nov_days"] for s in stats),
-        "split_dec_days": max(s["split_dec_days"] for s in stats),
+        "month_splits": month_splits,
+        "norm_col_label": norm_col_label,
+        "norm_key": norm_key,
+        "norm_month": f"{data_month}월",
+        "norm_avg": norm_avg,
         "vent_window_common": vent_common,
         "cold_window_common": cold_common,
         "prev_issue": prev_issue,
