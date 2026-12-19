@@ -1633,6 +1633,9 @@ def build_feeds(posts):
         pub = client[3:]
         (ROOT / "ads.txt").write_text("google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub, encoding="utf-8")
 
+    # IndexNow 키 파일 (Bing·Naver·Yandex 등 URL 변경 통보용 — 공개 키, 비밀 아님)
+    (ROOT / "8dad8fb5ab1a4e3aa7db0ebcacb353ed.txt").write_text("8dad8fb5ab1a4e3aa7db0ebcacb353ed", encoding="utf-8")
+
     # .nojekyll
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
