@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Allow: /diagnosis/
 
-Sitemap: https://dntrlsek4321.github.io/sitemap.xml
+Sitemap: https://sleepspacelab.kr/sitemap.xml

@@ -2,7 +2,7 @@
 
 > 습도·전자파·수평·프레임·슬립테크 인사이트 — GitHub Pages 정적 블로그
 
-- **라이브 주소:** https://dntrlsek4321.github.io/
+- **라이브 주소:** https://sleepspacelab.kr/
 - **리포지토리:** https://github.com/dntrlsek4321/dntrlsek4321.github.io
 - **운영:** 박상면 (경기 북부 의정부·양주·포천 수면·공간환경 진단)
 

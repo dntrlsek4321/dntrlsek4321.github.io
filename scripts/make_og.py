@@ -68,7 +68,7 @@ def main():
         text(d, (x + 15, 558), c, f, INK)
         x += tw + 42
 
-    d.text((844, 528), "dntrlsek4321.github.io", font=font(SANS, 18), fill=CREAM)
+    d.text((844, 528), "sleepspacelab.kr", font=font(SANS, 18), fill=CREAM)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)

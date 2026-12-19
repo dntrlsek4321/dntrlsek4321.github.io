@@ -15,4 +15,4 @@ fi
 
 git commit -m "$msg"
 git push origin main
-echo "배포 완료: https://dntrlsek4321.github.io/"
+echo "배포 완료: https://sleepspacelab.kr/"
