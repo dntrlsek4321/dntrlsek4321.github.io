@@ -82,6 +82,14 @@ CARDS = {
         "subtitle": "의정부·양주·동두천·포천·철원·연천 실측 30일",
         "metrics": [("0일", "표준 창호(TDR 0.28) 위험일"), ("9일", "노후 창호 최다 · 철원"), ("53.1%", "철원 권장 습도 상한")],
     },
+    "back-knee-scoliosis-mattress-frame-combination": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 08 · 침대 구조",
+        "category": "침대 구조",
+        "title": "허리·무릎·측만증\n아침 통증과 침대 조합",
+        "subtitle": "매트리스 경도·침대 높이·프레임 수평",
+        "metrics": [("OR 2.36", "중간 단단함이 침상 통증 호전"), ("3.5cm", "2m 침대 1° 기울기"), ("90°", "앉았을 때 무릎 각도 기준")],
+    },
 }
 
 
