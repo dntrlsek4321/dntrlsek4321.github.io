@@ -76,7 +76,7 @@ ICON_TOPIC_EMF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 TOPIC_ICONS = {"침대 구조": ICON_TOPIC_FRAME, "침실 공기": ICON_TOPIC_AIR, "전자파·배치": ICON_TOPIC_EMF}
 TOPIC_DESCRIPTIONS = {
-    "침대 구조": "프레임 수평과 통기성, 갈빗대·저상형·통MDF 구조 비교, 매트리스 아래에서 벌어지는 일.",
+    "침대 구조": "매트리스 꺼짐·소음·경도·교체 시기, 프레임 하중·수평과 통기성, 렌탈 vs 구매 비용까지.",
     "침실 공기": "침실 습도 45~55%, 온도 20~22℃, TVOC·초미세먼지·집먼지진드기 관리의 숫자.",
     "전자파·배치": "전자파 인체보호기준 대비 측정값, 돌침대와 라돈, 전자기기를 베개에서 얼마나 멀리 둘까.",
 }
@@ -579,7 +579,7 @@ def cta_dialog_html() -> str:
     )
 
 
-def cta_banner_html() -> str:
+def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
     if not CTA.get("enabled", True):
         return ""
     label = esc(CTA.get("button_label", "상담·무료 정밀진단 문의"))
@@ -589,6 +589,10 @@ def cta_banner_html() -> str:
     else:
         action = '<button type="button" class="btn btn-cta" data-cta-open="cta">%s %s</button>' % (label, ICON_ARROW)
         sub = "곧 온라인 신청서가 연결됩니다"
+    precheck = (
+        '<p class="cta-precheck"><a href="%sreplace-check/index.html">매트리스·프레임 교체 시기 1분 체크로 교체 신호 먼저 확인하기 %s</a></p>'
+        % (root, ICON_ARROW)
+    ) if show_precheck else ""
     return (
         '<section class="cta-banner" aria-label="%s">'
         '<div class="cta-inner">'
@@ -596,13 +600,14 @@ def cta_banner_html() -> str:
         '<span class="cta-eyebrow">%s</span>'
         '<h2>%s</h2>'
         '<p>%s</p>'
+        '%s'
         '<p class="cta-note">%s</p>'
         '</div>'
         '<div class="cta-action">%s<span class="cta-sub">%s</span></div>'
         '</div></section>'
         % (
             esc(CTA.get("eyebrow", "무료 수면·공간 정밀진단")), esc(CTA.get("eyebrow", "")), esc(CTA.get("title", "")),
-            esc(CTA.get("body", "")), esc(CTA.get("note", "")), action, esc(sub),
+            esc(CTA.get("body", "")), precheck, esc(CTA.get("note", "")), action, esc(sub),
         )
     )
 
@@ -724,18 +729,21 @@ def related_posts_html(post, posts, root: str = "") -> str:
 
 
 def lead_magnet_html(post, root: str = "../") -> str:
-    """글의 CTA 배너 바로 위에서 30초 자가진단 페이지로 자연스럽게 잇는다."""
+    """글의 CTA 배너 바로 위에서 매트리스·프레임 교체 시기 체크와 30초 자가진단으로 자연스럽게 잇는다."""
     src = post["slug"]
     return (
-        '<aside class="lead-magnet" aria-label="30초 침실 결로·곰팡이 자가진단">'
+        '<aside class="lead-magnet" aria-label="매트리스·프레임 교체 시기 1분 체크 · 30초 침실 결로·곰팡이 자가진단">'
         '<div class="lead-magnet-copy">'
-        '<span class="lead-magnet-eyebrow">무료 자가진단 · 30초</span>'
-        '<h3>우리 집 침실 결로·곰팡이 위험도는 어느 정도일까요?</h3>'
-        '<p>6개 질문에 답하면 위험 등급(안심·주의·위험)과 맞춤 실천 팁 3가지를 바로 보여드려요. 회원가입 없이 휴대폰에서 30초면 충분합니다.</p>'
+        '<span class="lead-magnet-eyebrow">무료 자가점검 · 1분</span>'
+        '<h3>매트리스·프레임, 지금 바꿔야 할 때일까요?</h3>'
+        '<p>6문항으로 0~100점 교체 신호와 먼저 손봐야 할 쪽(프레임·매트리스·습도 환경)을 확인한 뒤, 경기 북부 무료 방문 점검으로 이어지세요. 30초 결로·곰팡이 자가진단도 함께 쓸 수 있습니다.</p>'
         '</div>'
-        '<a class="btn btn-primary lead-magnet-btn" href="%sdiagnosis/index.html?src=%s">30초 자가진단 시작하기 %s</a>'
+        '<div class="lead-magnet-actions">'
+        '<a class="btn btn-primary lead-magnet-btn" href="%sreplace-check/index.html?src=%s">매트리스·프레임 교체 시기 1분 체크 %s</a>'
+        '<a class="btn btn-ghost btn-sm" href="%sdiagnosis/index.html?src=%s">30초 결로·곰팡이 자가진단</a>'
+        '</div>'
         '</aside>'
-        % (root, esc(src), ICON_ARROW)
+        % (root, esc(src), ICON_ARROW, root, esc(src))
     )
 
 
@@ -1078,17 +1086,23 @@ def build_index(posts):
     featured = next((p for p in posts if p["featured"]), posts[0] if posts else None)
     rest = [p for p in posts if p is not featured]
 
+    cta_url = (CTA.get("url") or "").strip()
+    if cta_url:
+        hero_cta = '<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">무료 방문 점검 신청</a>' % esc(cta_url)
+    else:
+        hero_cta = '<button type="button" class="btn btn-ghost" data-cta-open="cta">무료 방문 점검 문의</button>'
+
     hero = (
         '<section class="hero">'
         '<div class="container hero-inner">'
         '<div class="hero-copy">'
-        '<span class="eyebrow">수면 환경 · 공간 컨설팅 인사이트</span>'
-        '<h1>잠은 침대가 아니라<br><em>공간</em>에서 결정됩니다</h1>'
+        '<span class="eyebrow">매트리스·프레임 · 수면·공간환경 인사이트</span>'
+        '<h1>잠은 매트리스·프레임과<br><em>공간</em>에서 결정됩니다</h1>'
         '<p class="lead">%s</p>'
         '<div class="hero-actions">'
-        '<a class="btn btn-gold" href="diagnosis/index.html">30초 결로·곰팡이 자가진단</a>'
+        '<a class="btn btn-gold" href="replace-check/index.html">매트리스·프레임 교체 시기 1분 체크</a>'
         '<a class="btn btn-primary" href="#posts">최신 인사이트 읽기 %s</a>'
-        '<button type="button" class="btn btn-ghost" data-cta-open="cta">무료 정밀진단 문의</button>'
+        '%s'
         '</div>'
         '<div class="hero-meta">'
         '<span>%s %s</span><span>%s %s</span><span>%s %s</span>'
@@ -1104,8 +1118,8 @@ def build_index(posts):
         '</div></aside>'
         '</div></section>'
         % (
-            esc(SITE["description"]), ICON_ARROW,
-            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 도구 2종 · 무료 자가진단 · 무료 정밀진단" % len(posts),
+            esc(SITE["description"]), ICON_ARROW, hero_cta,
+            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 자가점검 3종 · 무료 방문 점검" % len(posts),
         )
     )
 
@@ -1151,7 +1165,7 @@ def build_index(posts):
         tools_section_html("") +
         '<section class="section" id="posts"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">INSIGHTS</span><h2>최신 수면·공간 인사이트</h2>'
-        '<p>매트리스보다 먼저 봐야 할 프레임, 아이 방의 습도와 공기질, 침실 전자파 배치까지 — 측정 기준과 함께 정리했습니다.</p></div></div>'
+        '<p>매트리스 꺼짐·소음·경도·프레임 하중·교체 시기부터, 아이 방의 습도와 공기질, 침실 전자파 배치까지 — 측정 기준과 함께 정리했습니다.</p></div></div>'
         '%s'
         '<div class="filter-bar" id="tagFilter" role="group" aria-label="주제·태그로 글 거르기">%s</div>'
         '<div class="card-grid%s" id="postGrid">%s</div>'
@@ -1159,7 +1173,7 @@ def build_index(posts):
         '</div></section>'
         '<section class="section section--alt" id="topics"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">TOPICS</span><h2>주제별로 찾아보기</h2>'
-        '<p>수면 환경을 구성하는 세 가지 축 — 침대 구조, 침실 공기, 전자파와 배치.</p></div></div>'
+        '<p>수면 환경의 중심인 매트리스·프레임(침대 구조)과 침실 공기, 전자파와 배치.</p></div></div>'
         '<div class="topic-grid">%s</div>'
         '</div></section>'
         '<section class="section" id="about"><div class="container about-preview">'
@@ -1181,9 +1195,9 @@ def build_index(posts):
         "@id": SITE_URL + "/#person",
         "name": AUTHOR,
         "url": SITE_URL + "/about.html",
-        "jobTitle": "홈케어·수면환경 전문가",
+        "jobTitle": "홈케어·침대(매트리스·프레임)·수면환경 전문가",
         "description": SITE.get("author_role", ""),
-        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "침대 프레임 수평", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
+        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "매트리스 교체 시기", "매트리스 꺼짐·소음", "매트리스 경도", "침대 프레임 수평·하중", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
         "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
     }
     jsonld = {
@@ -1350,7 +1364,7 @@ def build_post(post, posts):
             share_row,
             summary_card,
             lead_magnet,
-            cta_banner_html(),
+            cta_banner_html(root),
             ad_slot("below_post"),
             author_box,
             prev_next,
@@ -1447,9 +1461,9 @@ def build_about(posts):
         "@id": SITE_URL + "/#person",
         "name": AUTHOR,
         "url": SITE_URL + "/about.html",
-        "jobTitle": "홈케어·수면환경 전문가",
+        "jobTitle": "홈케어·침대(매트리스·프레임)·수면환경 전문가",
         "description": SITE.get("author_role", ""),
-        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "침대 프레임 수평", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
+        "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "매트리스 교체 시기", "매트리스 꺼짐·소음", "매트리스 경도", "침대 프레임 수평·하중", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
         "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
     }
     jsonld = {
@@ -1510,7 +1524,7 @@ def build_diagnosis(posts):
         .replace("{{RELATED_POSTS}}", related)
         .replace("{{CTA_URL}}", esc(cta_url))
         .replace("{{CTA_LABEL}}", esc(cta_label))
-        .replace("{{CTA_BANNER}}", cta_banner_html())
+        .replace("{{CTA_BANNER}}", cta_banner_html("../"))
     )
     description = (
         "30초면 끝나는 침실 결로·곰팡이 위험도 자가진단. 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·"
@@ -1972,7 +1986,7 @@ def build_humidity_calc(posts):
     body = (body
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
-            .replace("{{CTA_BANNER}}", cta_banner_html())
+            .replace("{{CTA_BANNER}}", cta_banner_html("../"))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label)))
 
@@ -2369,7 +2383,7 @@ def build_replace_check(posts):
             .replace("{{QUIZ_HTML}}", quiz_html)
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
-            .replace("{{CTA_BANNER}}", cta_banner_html())
+            .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label)))
 

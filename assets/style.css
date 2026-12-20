@@ -399,6 +399,10 @@ button { font: inherit; cursor: pointer; }
 .cta-banner h2, .cta-banner h3 { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.38; letter-spacing: -.02em; margin: 0 0 10px; color: #fbf7ec; }
 .cta-banner p { margin: 0 0 8px; font-size: .93rem; line-height: 1.75; color: rgba(243, 238, 225, .86); max-width: 40rem; }
 .cta-note { font-size: .8rem !important; color: rgba(243, 238, 225, .66) !important; margin-bottom: 0 !important; }
+.cta-precheck { margin: 2px 0 8px !important; font-size: .86rem !important; }
+.cta-precheck a { color: #f0d9a8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
+.cta-precheck a:hover { color: #fff3d6; }
+.cta-precheck a svg { width: 15px; height: 15px; }
 .cta-action { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 .cta-banner .btn-cta { background: #f0d9a8; color: #20362d; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); white-space: nowrap; padding: 15px 24px; }
 .cta-banner .btn-cta:hover { background: #f8e7c2; color: #17281f; }
@@ -555,6 +559,7 @@ button { font: inherit; cursor: pointer; }
 .lead-magnet h3 { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.45; letter-spacing: -.015em; margin: 0 0 6px; }
 .lead-magnet p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.7; }
 .lead-magnet-btn { white-space: nowrap; }
+.lead-magnet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 @media (max-width: 760px) {
   .diag-promo { padding: 22px 0; }
@@ -562,7 +567,9 @@ button { font: inherit; cursor: pointer; }
   .diag-promo-action .btn { width: 100%; }
   .diag-promo-sub { text-align: center; }
   .lead-magnet { padding: 20px 18px; border-radius: 18px; }
+  .lead-magnet-actions { width: 100%; flex-direction: column; align-items: stretch; }
   .lead-magnet-btn { width: 100%; }
+  .lead-magnet-actions .btn { width: 100%; }
 }
 
 /* ==========================================================================
