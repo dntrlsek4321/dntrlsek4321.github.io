@@ -403,6 +403,15 @@ button { font: inherit; cursor: pointer; }
 .cta-precheck a { color: #f0d9a8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
 .cta-precheck a:hover { color: #fff3d6; }
 .cta-precheck a svg { width: 15px; height: 15px; }
+/* 신청 전 안심 체크 3가지 + 우선 방문 지역 (CTA 공통) */
+.cta-assure-wrap { margin: 12px 0 10px; }
+.cta-assure-title { margin: 0 0 6px !important; font-size: .74rem !important; font-weight: 800; letter-spacing: .08em; color: #e4c184 !important; }
+.cta-assure { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.cta-assure li { position: relative; padding-left: 20px; font-size: .85rem; line-height: 1.62; color: rgba(243, 238, 225, .9); max-width: 42rem; }
+.cta-assure li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #e4c184; font-weight: 900; }
+.cta-assure li strong { color: #fbf7ec; font-weight: 700; margin-right: 6px; }
+.cta-region { margin: 0 0 6px !important; font-size: .82rem !important; line-height: 1.6 !important; color: rgba(243, 238, 225, .82) !important; }
+.cta-region strong { color: #e4c184; font-weight: 800; margin-right: 6px; }
 .cta-action { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 .cta-banner .btn-cta { background: #f0d9a8; color: #20362d; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); white-space: nowrap; padding: 15px 24px; }
 .cta-banner .btn-cta:hover { background: #f8e7c2; color: #17281f; }

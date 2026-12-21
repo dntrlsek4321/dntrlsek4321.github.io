@@ -87,6 +87,14 @@
 .tool-result--cta > div:first-child { flex: 1 1 360px; min-width: 0; }
 .tool-result--cta .btn-cta { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 22px rgba(31, 91, 79, .22); white-space: normal; }
 [data-theme="dark"] .tool-result--cta .btn-cta { color: #0d1a17; }
+.tool-result--cta .cta-assure-wrap { margin: 10px 0 2px; }
+.tool-result--cta .cta-assure-title { margin: 0 0 4px !important; font-size: .72rem !important; letter-spacing: .06em; color: var(--accent) !important; }
+.tool-result--cta .cta-assure { margin: 0 0 6px; gap: 2px; }
+.tool-result--cta .cta-assure li { font-size: .8rem; line-height: 1.58; color: var(--ink-2); }
+.tool-result--cta .cta-assure li::before { color: var(--accent); }
+.tool-result--cta .cta-assure li strong { color: var(--ink); }
+.tool-result--cta .cta-region { margin: 0 !important; font-size: .78rem !important; color: var(--ink-2) !important; }
+.tool-result--cta .cta-region strong { color: var(--ink); }
 
 .tool-guide { margin: 34px 0 0; }
 .tool-guide h2, .tool-faq h2 { font-family: var(--font-serif); font-weight: 800; font-size: clamp(1.3rem, 2.6vw, 1.55rem); letter-spacing: -.02em; margin: 0 0 12px; }

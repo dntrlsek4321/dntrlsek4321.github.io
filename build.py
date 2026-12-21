@@ -579,6 +579,30 @@ def cta_dialog_html() -> str:
     )
 
 
+def cta_assure_html() -> str:
+    """무료 방문 점검 CTA 공통 — 신청 전 안심 3요소와 우선 방문 지역 안내."""
+    items = [a for a in (CTA.get("assurances") or []) if isinstance(a, dict)]
+    if not items:
+        return ""
+    lis = "".join(
+        '<li><strong>%s</strong><span>%s</span></li>' % (esc(a.get("title", "")), esc(a.get("text", "")))
+        for a in items
+    )
+    region = (CTA.get("priority_region") or "").strip()
+    region_html = (
+        '<p class="cta-region"><strong>%s</strong><span>%s</span></p>'
+        % (esc(CTA.get("priority_region_label", "우선 방문 지역")), esc(region))
+    ) if region else ""
+    return (
+        '<div class="cta-assure-wrap">'
+        '<p class="cta-assure-title">%s</p>'
+        '<ul class="cta-assure">%s</ul>'
+        '%s'
+        '</div>'
+        % (esc(CTA.get("assurances_title", "신청 전 안심 체크 3가지")), lis, region_html)
+    )
+
+
 def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
     if not CTA.get("enabled", True):
         return ""
@@ -601,13 +625,14 @@ def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
         '<h2>%s</h2>'
         '<p>%s</p>'
         '%s'
+        '%s'
         '<p class="cta-note">%s</p>'
         '</div>'
         '<div class="cta-action">%s<span class="cta-sub">%s</span></div>'
         '</div></section>'
         % (
             esc(CTA.get("eyebrow", "무료 수면·공간 정밀진단")), esc(CTA.get("eyebrow", "")), esc(CTA.get("title", "")),
-            esc(CTA.get("body", "")), precheck, esc(CTA.get("note", "")), action, esc(sub),
+            esc(CTA.get("body", "")), precheck, cta_assure_html(), esc(CTA.get("note", "")), action, esc(sub),
         )
     )
 
@@ -1524,6 +1549,7 @@ def build_diagnosis(posts):
         .replace("{{RELATED_POSTS}}", related)
         .replace("{{CTA_URL}}", esc(cta_url))
         .replace("{{CTA_LABEL}}", esc(cta_label))
+        .replace("{{CTA_ASSURE}}", cta_assure_html())
         .replace("{{CTA_BANNER}}", cta_banner_html("../"))
     )
     description = (
@@ -1768,8 +1794,9 @@ def build_humidity_calc(posts):
 <div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
 <div>
 <span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
-<h3>계산 결과가 위험 쪽이라면, 현장에서 직접 확인해 보세요</h3>
-<p>침대 프레임 수평·하단 통기성, 침실 온·습도와 결로 원인, 전자기기 배치까지 의정부·양주·포천 경기 북부 현장에서 직접 측정해 드립니다. 무료로 진행하고 구글폼으로 30초면 신청할 수 있어요.</p>
+<h3>계산 결과가 위험 쪽이라면, 현장에서 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 세 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
 </div>
 <a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
 </div>
@@ -1988,7 +2015,8 @@ def build_humidity_calc(posts):
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../"))
             .replace("{{CTA_URL}}", esc(cta_url))
-            .replace("{{CTA_LABEL}}", esc(cta_label)))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
 
     description = (
         "겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 "
@@ -2177,8 +2205,9 @@ def build_replace_check(posts):
 <div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
 <div>
 <span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
-<h3>매트리스·프레임, 현장에서 직접 확인해 보세요</h3>
-<p>프레임 수평·중앙 지지대·갈빗대와 하단 통기성, 침실 온·습도까지 의정부·양주·포천 경기 북부 현장에서 직접 측정해 드립니다. 무료로 진행하고 구글폼으로 30초면 신청할 수 있어요.</p>
+<h3>매트리스·프레임, 현장에서 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 세 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
 </div>
 <a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
 </div>
@@ -2385,7 +2414,8 @@ def build_replace_check(posts):
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
-            .replace("{{CTA_LABEL}}", esc(cta_label)))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
 
     description = (
         "매트리스·프레임 교체 시기 1분 체크. 사용 기간, 꺼짐·허리 불편, 프레임 삐걱·수평, 곰팡이·냄새, "
