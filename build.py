@@ -591,7 +591,7 @@ def cta_assure_html() -> str:
     region = (CTA.get("priority_region") or "").strip()
     region_html = (
         '<p class="cta-region"><strong>%s</strong><span>%s</span></p>'
-        % (esc(CTA.get("priority_region_label", "우선 방문 지역")), esc(region))
+        % (esc(CTA.get("priority_region_label", "방문 가능 지역")), esc(region))
     ) if region else ""
     return (
         '<div class="cta-assure-wrap">'
