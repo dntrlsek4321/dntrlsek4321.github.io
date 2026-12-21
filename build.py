@@ -593,6 +593,12 @@ def cta_assure_html() -> str:
         '<p class="cta-region"><strong>%s</strong><span>%s</span></p>'
         % (esc(CTA.get("priority_region_label", "방문 가능 지역")), esc(region))
     ) if region else ""
+    remote = (CTA.get("remote_text") or "").strip()
+    if remote:
+        region_html += (
+            '<p class="cta-region cta-region--remote"><strong>%s</strong><span>%s</span></p>'
+            % (esc(CTA.get("remote_label", "비대면 상담")), esc(remote))
+        )
     return (
         '<div class="cta-assure-wrap">'
         '<p class="cta-assure-title">%s</p>'
