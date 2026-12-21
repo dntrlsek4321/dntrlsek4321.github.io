@@ -580,7 +580,7 @@ def cta_dialog_html() -> str:
 
 
 def cta_assure_html() -> str:
-    """무료 방문 점검 CTA 공통 — 신청 전 안심 3요소와 우선 방문 지역 안내."""
+    """무료 방문 점검 CTA 공통 — 신청 전 안심 체크 2가지와 우선 방문 지역 안내."""
     items = [a for a in (CTA.get("assurances") or []) if isinstance(a, dict)]
     if not items:
         return ""
@@ -605,7 +605,7 @@ def cta_assure_html() -> str:
         '<ul class="cta-assure">%s</ul>'
         '%s'
         '</div>'
-        % (esc(CTA.get("assurances_title", "신청 전 안심 체크 3가지")), lis, region_html)
+        % (esc(CTA.get("assurances_title", "신청 전 안심 체크 2가지")), lis, region_html)
     )
 
 
@@ -1801,7 +1801,7 @@ def build_humidity_calc(posts):
 <div>
 <span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
 <h3>계산 결과가 위험 쪽이라면, 현장에서 확인해 보세요</h3>
-<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 세 가지를 먼저 안내해 드립니다.</p>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
 <a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
@@ -2212,7 +2212,7 @@ def build_replace_check(posts):
 <div>
 <span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
 <h3>매트리스·프레임, 현장에서 확인해 보세요</h3>
-<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 세 가지를 먼저 안내해 드립니다.</p>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
 <a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>

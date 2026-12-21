@@ -403,7 +403,7 @@ button { font: inherit; cursor: pointer; }
 .cta-precheck a { color: #f0d9a8; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 6px; }
 .cta-precheck a:hover { color: #fff3d6; }
 .cta-precheck a svg { width: 15px; height: 15px; }
-/* 신청 전 안심 체크 3가지 + 우선 방문 지역 (CTA 공통) */
+/* 신청 전 안심 체크 2가지 + 우선 방문 지역 (CTA 공통) */
 .cta-assure-wrap { margin: 12px 0 10px; }
 .cta-assure-title { margin: 0 0 6px !important; font-size: .74rem !important; font-weight: 800; letter-spacing: .08em; color: #e4c184 !important; }
 .cta-assure { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
