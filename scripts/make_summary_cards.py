@@ -98,6 +98,14 @@ CARDS = {
         "subtitle": "30% 아래일 때 올리는 법",
         "metrics": [("약 15%", "0℃·60% 공기 → 21℃"), ("40~50%", "겨울 침실 목표 습도"), ("5~10분", "하루 2~3회 맞통풍")],
     },
+    "center-support-slats-sagging-check-reinforce": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 10 · 침대 구조",
+        "category": "침대 구조",
+        "title": "침대 가운데가 꺼질 때\n중앙 지지대 점검",
+        "subtitle": "5분 자가 점검과 보강 순서",
+        "metrics": [("5~7cm", "폼·라텍스 갈빗대 간격"), ("1cm↑", "가운데 처짐 기준"), ("3.5cm", "2m 침대 1° 기울기")],
+    },
 }
 
 
