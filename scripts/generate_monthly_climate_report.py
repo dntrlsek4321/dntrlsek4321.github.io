@@ -50,6 +50,15 @@ KST = timezone(timedelta(hours=9))
 API_URL = "https://archive-api.open-meteo.com/v1/archive"
 USER_AGENT = "sleepspacelab-climate-report/1.0 (https://sleepspacelab.kr/)"
 
+# ── 전환 구조 (2026-12-23 확정) ──────────────────────────────────────────────
+# 제목 3번(즉시 판별형) + 중간 전환 블록 + 하단 CTA.
+# 하단 CTA는 자가진단 페이지(진단 A안) → 구글폼 4칸으로 이어지며, UTM 규칙을 고정한다.
+DIAGNOSIS_CTA_URL = f"{SITE_URL}/diagnosis/?utm_source=monthly_report&utm_medium=blog"
+DIAGNOSIS_CTA_LABEL = "우리 집 매트리스·침실 30초 무료 점검하기"
+ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+MID_BLOCK_HEADING = "결로 위험일이 많은 달, 매트리스 밑면·프레임 교체/점검을 먼저 확인해야 하는 신호 3가지"
+KEYWORD_LINE = "월간 경기 북부 6개 시군 결로·습도 실측 지수"
+
 # ── 실내 기준과 가정 ────────────────────────────────────────────────────────
 T_IN = 21.0           # 실내 기준 온도(℃)
 TDR_STD = 0.28        # 표준 시나리오: 국토교통부 결로 방지 설계기준 중부2(-15℃) 창틀·창짝 TDR(PVC)
@@ -508,8 +517,9 @@ def build_markdown(ctx: dict) -> str:
     rhcap_min = ctx["rhcap_min"]
     rhcap_max = ctx["rhcap_max"]
 
-    title = (f"{ctx['year']}년 {ctx['month']}월 경기 북부 {('겨울 ' if ctx['month'] in (12, 1, 2) else '')}결로·습도 지수 — "
-             f"의정부·양주·동두천·포천·철원·연천 6개 시군 실측 리포트")
+    # 제목 공식(3번 즉시 판별형): 질문형 훅 + (경기 북부 {M}월 기준).
+    # '월간 경기 북부 6개 시군 결로·습도 실측 지수' 검색 키워드 문구는 summary(설명문)·본문·요약 카드에 유지한다.
+    title = f"우리 집 창문 물방울, 환기 문제일까 단열 문제일까? (경기 북부 {ctx['month']}월 기준)"
     old_zero = old_max["old_risk_days"] == 0
     rhcap_capped = abs(rhcap_min["rh_cap_std"] - RH_CAP_CEILING) < 1e-9
     if old_zero:
@@ -527,6 +537,7 @@ def build_markdown(ctx: dict) -> str:
         rhcap_callout = f"실내 21℃ 기준 권장 습도 상한은 **{josa(rhcap_min['name'], '이', '가')} {fp(rhcap_min['rh_cap_std'])}**까지 낮아졌습니다."
         rhcap_stat_note = f"{rhcap_min['name']} · 실내 21℃ · 안전 여유 2℃"
     summary = (
+        f"{KEYWORD_LINE}. "
         f"{start_d}~{end_d} {days}일간 경기 북부 6개 시군(의정부·양주·동두천·포천·철원·연천)의 실제 기온·습도 자료로 "
         f"이슬점, 추정 창 표면온도, 결로 위험일수, 권장 습도 상한, 환기 적기를 계산한 월간 리포트입니다. "
         f"표준 창호(TDR {TDR_STD:.2f}) 기준 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었고, " +
@@ -559,9 +570,20 @@ def build_markdown(ctx: dict) -> str:
     )
     L.append("")
 
+    # 제목의 질문(환기 문제 vs 단열 문제)에 이번 달 실측 기준으로 바로 답한다.
+    L.append(
+        f"**우리 집 창문 물방울은 왜 생길까요?** 결로는 실내 공기의 이슬점이 창 표면온도보다 높아질 때 생깁니다. "
+        f"실내 21℃ 기준으로 습도 55%(목표 상한)의 이슬점은 {ft(ctx['td55'])}, 50%(목표 중앙)의 이슬점은 {ft(ctx['td50'])}입니다. "
+        f"표준 창호(TDR {TDR_STD:.2f})는 습도 55% 기준 일 최저기온이 약 {ft(ctx['threshold_std'])} 아래로 내려갈 때, "
+        f"노후 창호(TDR {TDR_OLD:.2f}) 가정은 습도 50% 기준 약 {ft(ctx['threshold_old'])} 아래로 내려갈 때 창 표면온도가 이슬점 아래로 내려갑니다. "
+        f"같은 온도라도 실내 습도가 높거나 환기가 부족해도(환기 문제) 창틀에 물이 맺히고, 창호 단열이 약해 표면이 차가워도(단열 문제) 더 따뜻한 날부터 물방울이 생길 수 있습니다. "
+        f"아침 창틀 물기를 닦고 침실 습도를 50% 안팎으로 낮춰 2~3일 지켜봤을 때 물방울이 줄면 습도·환기 쪽을, 습도를 낮춰도 추운 날 새벽에 계속 맺히면 창호 단열 쪽을 먼저 점검해 보세요."
+    )
+    L.append("")
+
     L.append(
         f"{ctx['year']}년 {ctx['month']}월호는 경기 북부 6개 시군의 최근 {days}일({start_d}~{end_d}) 실제 기상 자료를 같은 기준으로 계산한 "
-        f"**월간 결로·습도 지수** {ctx['issue_no_label']}입니다. 의정부·양주·동두천·포천·철원·연천의 대표 좌표에서 "
+        f"**{KEYWORD_LINE}** {ctx['issue_no_label']}입니다. 의정부·양주·동두천·포천·철원·연천의 대표 좌표에서 "
         f"일별 평균·최저기온과 상대습도, 시간별 기온을 조회해 **이슬점**, **추정 창 표면온도**, **결로 위험일수**, "
         f"**권장 습도 상한**, **환기 적기**를 지역별로 정리했습니다. 표와 그래프의 수치는 모두 실제 조회한 기상 자료에 "
         f"아래 산출식을 적용한 결과이고, 가정에 기댄 값은 본문과 캡션에 '가정'이라고 밝혔습니다."
@@ -801,8 +823,60 @@ def build_markdown(ctx: dict) -> str:
     )
     L.append("")
 
-    # 5. 체크리스트
-    L.append("## 5. 이번 달 우리 집 체크리스트")
+    # 5. 중간 전환 블록 (실측 수치 연동 · 과장/단정·가격/코웨이 언급 없음)
+    L.append(f"## 5. {MID_BLOCK_HEADING}")
+    L.append("")
+    rhcap_phrase = (f"6개 시군 모두 {fp(RH_CAP_CEILING)}" if rhcap_capped
+                    else f"{fp(rhcap_min['rh_cap_std'])}~{fp(rhcap_max['rh_cap_std'])}")
+    below_ceiling = [s for s in rs if s["rh_cap_std"] < RH_CAP_CEILING - 1e-9]
+    if old_zero:
+        mid_old_sentence = f"노후 창호(TDR {TDR_OLD:.2f}) 가정에서도 6개 시군 모두 0일이었습니다. "
+    else:
+        mid_old_sentence = (
+            f"노후 창호(TDR {TDR_OLD:.2f}) 가정에서는 {josa(old_max['name'], '이', '가')} {old_max['old_risk_days']}일로 가장 많았고, "
+            f"{josa(old_min['name'], '이', '가')} {old_min['old_risk_days']}일이었습니다. "
+        )
+    if rhcap_capped:
+        mid_rh_sentence = f"실내 21℃ 기준 권장 습도 상한은 6개 시군 모두 일반 목표 상한 {fp(RH_CAP_CEILING)}로 계산됐습니다. "
+    elif below_ceiling:
+        mid_rh_sentence = (
+            f"실내 21℃ 기준 권장 습도 상한은 {rhcap_phrase}로, "
+            + (f"6개 시군 모두가 " if len(below_ceiling) == len(rs) else f"6개 시군 중 {len(below_ceiling)}곳이 ")
+            + f"일반 목표 상한 {fp(RH_CAP_CEILING)}보다 낮게 계산됐습니다. "
+        )
+    else:
+        mid_rh_sentence = f"실내 21℃ 기준 권장 습도 상한은 {rhcap_phrase}였습니다. "
+    L.append(
+        f"이번 달 {start_d}~{end_d} {days}일 실측에서 표준 창호(TDR {TDR_STD:.2f}) 기준 결로 위험일은 6개 시군 모두 {ctx['std_total']}일이었습니다. "
+        + mid_old_sentence + mid_rh_sentence +
+        f"가장 추운 밤 {josa(coldest['name'], '의', '의')} 일 최저기온은 {ft(coldest['tmin_abs'])}였습니다. "
+        f"환기와 습도 관리만으로 창틀 물기가 잦아들지 않는다면, 수분이 매트리스 안쪽까지 내려갔는지 아래 3가지 신호를 먼저 확인해 보세요."
+    )
+    L.append("")
+    L.append(
+        f"1. **창틀 물방울이 반복되고, 침실 습도가 권장 상한을 넘습니다** — 아침마다 창틀·창 유리에 물방울(겨울에는 성에)이 맺히고, "
+        f"침대 머리맡 온습도계가 이번 달 권장 상한({rhcap_phrase})을 넘는 날이 이어지는 경우입니다. "
+        f"창틀에 맺힌 물기는 커튼·벽지·침대 가장자리로 흘러내리기 쉬우니, 먼저 침실 습도를 50% 안팎으로 낮추고 창틀 물기는 아침에 바로 닦아 보세요."
+    )
+    L.append(
+        "2. **매트리스가 바닥·벽에 밀착돼 프레임 아래 통풍이 되지 않습니다** — 매트리스가 바닥에 직접 닿아 있거나 벽·헤드보드에 붙어 있고, "
+        "프레임 하단의 통기구·메쉬가 먼지로 막혀 있거나 가구와 벽 사이(5~10cm)에 공기가 지나갈 틈이 없는 상태입니다. "
+        "자는 동안 몸에서 나온 수분이 빠져나가지 못하고 매트리스 밑면에 오래 머물 수 있으니, 매트리스를 세워 밑면 상태를 확인하고 프레임 아래 통풍 길을 만들어 주세요."
+    )
+    L.append(
+        "3. **사용 8~10년이 지났거나, 같은 자리가 3cm 이상 꺼져 있습니다** — 매트리스를 8~10년 넘게 썼거나, 자주 자는 자리가 3cm 이상 꺼져 있거나, "
+        "눌렀다 놓았을 때 천천히 돌아오거나, 밑면·프레임에 눅눅한 자국·냄새가 보이면 교체·점검 시기를 확인해 볼 신호입니다. "
+        "소재와 사용 환경에 따라 달라 한 가지 신호만으로 단정하지 말고, 여러 신호가 겹치는지 함께 보세요."
+    )
+    L.append("")
+    L.append(
+        "세 가지 중 하나라도 해당하면 [매트리스·프레임 교체 시기 1분 체크](../replace-check/index.html)로 교체·점검 신호를 먼저 확인해 보세요. "
+        "이 리포트의 수치는 일반적인 침실 환경 관리 참고값이며, 매트리스·프레임의 실제 상태는 제품과 사용 환경에 따라 다를 수 있습니다."
+    )
+    L.append("")
+
+    # 6. 체크리스트
+    L.append("## 6. 이번 달 우리 집 체크리스트")
     L.append("")
     L.append(
         f"1. [ ] **온습도계를 침대 머리맡 1m 높이에 둡니다.** 목표는 20~22℃, 45~55%. "
@@ -821,8 +895,8 @@ def build_markdown(ctx: dict) -> str:
     L.append("<!--AD_SLOT:in_article-->")
     L.append("")
 
-    # 6. 함께 보면 좋은 도구와 글
-    L.append("## 6. 함께 보면 좋은 도구와 글")
+    # 7. 함께 보면 좋은 도구와 글
+    L.append("## 7. 함께 보면 좋은 도구와 글")
     L.append("")
     L.append(
         "우리 집 침실의 결로·곰팡이 위험도가 궁금하면 [30초 침실 결로·곰팡이 위험도 자가진단](../diagnosis/index.html)을, "
@@ -838,8 +912,8 @@ def build_markdown(ctx: dict) -> str:
         L.append(f"지난 호: [{p['title']}]({p['href']}) — {p['date']} 발행.")
         L.append("")
 
-    # 7. FAQ
-    L.append("## 7. 자주 묻는 질문")
+    # 8. FAQ
+    L.append("## 8. 자주 묻는 질문")
     L.append("")
     L.append('<div class="faq">')
     L.append(
@@ -895,8 +969,8 @@ def build_markdown(ctx: dict) -> str:
     L.append('</div>')
     L.append("")
 
-    # 8. 데이터 출처와 산출 기준
-    L.append("## 8. 데이터 출처와 산출 기준")
+    # 9. 데이터 출처와 산출 기준
+    L.append("## 9. 데이터 출처와 산출 기준")
     L.append("")
     L.append(
         f"- **기상 실측 자료**: Open-Meteo Historical Weather API(ERA5 재분석 격자, archive-api.open-meteo.com) — "
@@ -935,6 +1009,25 @@ def build_markdown(ctx: dict) -> str:
         f"> 이 리포트의 수치는 집계 기간({start_d}~{end_d})의 실제 기상 자료와 명시된 가정으로 계산한 참고값입니다. "
         f"우리 집 창틀에 물기가 보이면 습도계로 45~55%를 확인하고, 아침에 물기를 닦고, {ctx['vent_window_common']}에 짧게 환기하세요. "
         f"곰팡이나 피부·호흡기 증상이 계속되면 의료진과 상담하세요."
+    )
+    L.append("")
+
+    # ── 하단 CTA: 자가진단 페이지(진단 A안) → 구글폼 4칸 직결 · UTM 고정 ──
+    L.append(
+        '<section class="cta-banner" aria-label="우리 집 매트리스·침실 30초 무료 점검">'
+        '<div class="cta-inner">'
+        '<div class="cta-copy">'
+        '<span class="cta-eyebrow">무료 자가진단 · 30초</span>'
+        '<h2>우리 집 창문 물방울, 침실 안쪽까지 번졌는지 30초로 확인하세요</h2>'
+        '<p>아침마다 창틀 물기가 반복된다면 습도·환기뿐 아니라 매트리스 하단 통풍까지 함께 무너져 있는 경우가 있습니다. '
+        '6문항 결로·곰팡이 위험도 자가진단으로 우리 집 위험 등급과 맞춤 실천 팁 3가지를 확인한 뒤, 필요할 때만 무료 점검으로 이어지세요.</p>'
+        '<p class="cta-note">응답은 서버로 전송·저장되지 않고, 결과는 지금 보고 있는 브라우저에서만 계산됩니다.</p>'
+        '</div>'
+        '<div class="cta-action">'
+        f'<a class="btn btn-cta" href="{DIAGNOSIS_CTA_URL}" target="_blank" rel="noopener">{DIAGNOSIS_CTA_LABEL} {ARROW_SVG}</a>'
+        '<span class="cta-sub">새 창에서 진단 페이지가 열립니다</span>'
+        '</div>'
+        '</div></section>'
     )
     L.append("")
     return "\n".join(L)
@@ -1149,10 +1242,10 @@ def main() -> int:
     issue_seq = len([p for p in POSTS_DIR.glob("*-northern-gyeonggi-condensation-index-*.md") if p != post_path]) + 1
     card = {
         "accent": "#35688a", "accent2": "#4b82a8", "soft": "#d9e6f2",
-        "kicker": f"MONTHLY {issue_seq:02d} · 결로·습도 지수",
+        "kicker": f"MONTHLY {issue_seq:02d} · {KEYWORD_LINE}",
         "category": "침실 공기",
-        "title": f"경기 북부 6개 시군\n{month}월 결로·습도 지수",
-        "subtitle": f"의정부·양주·동두천·포천·철원·연천 실측 {n_days}일",
+        "title": "우리 집 창문 물방울,\n환기 문제일까 단열 문제일까?",
+        "subtitle": f"경기 북부 {month}월 기준 · 의정부·양주·동두천·포천·철원·연천 실측 {n_days}일",
         "metrics": [
             (f"{ctx['std_total']}일", f"표준 창호(TDR {TDR_STD:.2f}) 위험일"),
             (f"{old_max['old_risk_days']}일", f"노후 창호 최다 · {old_max['name']}"),

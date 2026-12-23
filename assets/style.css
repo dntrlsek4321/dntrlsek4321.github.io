@@ -417,6 +417,10 @@ button { font: inherit; cursor: pointer; }
 .cta-banner .btn-cta:hover { background: #f8e7c2; color: #17281f; }
 .cta-banner .btn-cta svg { width: 17px; height: 17px; }
 .cta-banner .cta-sub { text-align: center; font-size: .74rem; color: rgba(243, 238, 225, .6); }
+/* 본문(.prose) 안에 들어가는 월간 리포트 하단 CTA — prose의 h2·링크 기본 장식 무력화 */
+.prose .cta-banner h2 { border-top: 0; padding-top: 0; }
+.prose .cta-banner h2::before { display: none; }
+.prose .cta-banner .btn-cta { font-weight: 700; }
 
 /* Author box / related / prev-next */
 .author-box { margin-top: 22px; display: flex; gap: 18px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
