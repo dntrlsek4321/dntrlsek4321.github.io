@@ -941,12 +941,15 @@ DIAGNOSIS_FILLER_TIPS = [
 DIAGNOSIS_GRADES = [
     {"key": "safe", "min": 0, "max": 2, "label": "안심",
      "title": "지금의 결로·곰팡이 관리가 잘 되고 있어요",
+     "cta": "매트리스 수명·점검 시기 확인하기",
      "desc": "위험 신호가 거의 없어요. 지금 습관을 유지하면서 겨울 난방을 시작할 때와 장마철에만 온습도계로 한 번 더 확인해 주세요."},
     {"key": "caution", "min": 3, "max": 6, "label": "주의",
      "title": "한두 가지 습관만 바꾸면 충분히 돌아설 수 있어요",
+     "cta": "우리 집 교체·관리 필요 여부 점검받기",
      "desc": "결로·곰팡이가 생기기 쉬운 조건이 일부 보여요. 아래 맞춤 팁 3가지를 2주만 실천해 보세요."},
     {"key": "danger", "min": 7, "max": 12, "label": "위험",
      "title": "결로·곰팡이가 이미 진행 중일 수 있어요",
+     "cta": "침실 환경·매트리스 무료 현장 점검 신청",
      "desc": "습도·환기·하단 통풍이 동시에 무너진 상태예요. 원인을 하나씩 차단하고, 번진 범위가 넓다면 현장 점검이 필요합니다."},
 ]
 
@@ -1544,7 +1547,7 @@ def build_diagnosis(posts):
     """30초 침실 결로·곰팡이 위험도 자가진단 페이지 (/diagnosis/index.html)."""
     template = render_template("diagnosis.html")
     cta_url = CTA.get("url", "") or "#"
-    cta_label = "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)"
+    cta_label = DIAGNOSIS_GRADES[0]["cta"]  # 초기 등급(안심) 기준 — 결과 표시 시 등급별로 JS가 교체
     related = "".join(post_card_html(p, "../") for p in posts[:3])
     body = (
         template
