@@ -98,6 +98,14 @@ CARDS = {
         "subtitle": "30% 아래일 때 올리는 법",
         "metrics": [("약 15%", "0℃·60% 공기 → 21℃"), ("40~50%", "겨울 침실 목표 습도"), ("5~10분", "하루 2~3회 맞통풍")],
     },
+    "hoeryong-parkview-january-movein-condensation-checklist": {
+        "accent": "#35688a", "accent2": "#4b82a8", "soft": "#d9e6f2",
+        "kicker": "INSIGHT 11 · 침실 공기",
+        "category": "침실 공기",
+        "title": "회룡역파크뷰 1월 입주\n겨울 신축 결로·침대 점검",
+        "subtitle": "기존 침대 옮기기 전 체크리스트",
+        "metrics": [("-3.5℃", "의정부 1월 평년기온"), ("53.8%", "권장 습도 상한(21℃)"), ("40~50%", "침실 목표 습도")],
+    },
     "center-support-slats-sagging-check-reinforce": {
         "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
         "kicker": "INSIGHT 10 · 침대 구조",
