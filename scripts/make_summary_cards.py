@@ -114,6 +114,14 @@ CARDS = {
         "subtitle": "5분 자가 점검과 보강 순서",
         "metrics": [("5~7cm", "폼·라텍스 갈빗대 간격"), ("1cm↑", "가운데 처짐 기준"), ("3.5cm", "2m 침대 1° 기울기")],
     },
+    "wood-vs-steel-vs-fabric-bed-frame-comparison": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 12 · 침대 구조",
+        "category": "침대 구조",
+        "title": "원목 vs 철제 vs 패브릭\n침대 프레임 비교",
+        "subtitle": "소음·진동·통기성·수명",
+        "metrics": [("원목", "진동 흡수·통기성"), ("철제", "하중·정밀 조립"), ("패브릭", "정숙함·관리 필요")],
+    },
 }
 
 
