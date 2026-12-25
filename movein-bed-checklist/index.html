@@ -415,13 +415,17 @@
     if (printMeta) printMeta.textContent = "이사일: " + (state.date || "—") + " · 진행률: " + done + " / " + TOTAL;
   }
 
-  dateInput.addEventListener("change", function () {
-    state.date = dateInput.value || "";
+  function onDateChange() {
+    var v = dateInput.value || "";
+    if (v === state.date) return;
+    state.date = v;
     save(true);
     updateDday();
     updateProgress();
     try { if (typeof window.gtag === "function") window.gtag("event", "tool_checklist", { tool_name: "movein_bed_checklist", action: "date_set" }); } catch (e) {}
-  });
+  }
+  dateInput.addEventListener("change", onDateChange);
+  dateInput.addEventListener("input", onDateChange);
   boxes.forEach(function (cb) {
     cb.addEventListener("change", function () {
       var k = cb.getAttribute("data-item");
