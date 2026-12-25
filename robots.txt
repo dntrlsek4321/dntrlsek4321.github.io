@@ -3,6 +3,8 @@ Allow: /
 Allow: /diagnosis/
 Allow: /humidity-calc/
 Allow: /replace-check/
+Allow: /movein-bed-checklist/
+Allow: /humidifier-dehumidifier-size/
 
 User-agent: OAI-SearchBot
 Allow: /

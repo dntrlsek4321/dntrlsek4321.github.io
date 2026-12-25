@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방 크기별 가습기·제습기 용량 계산기 | 박상면의 수면·공간환경 연구소</title>
+<meta name="description" content="방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다.">
+<link rel="canonical" href="https://sleepspacelab.kr/humidifier-dehumidifier-size/">
+<meta name="theme-color" content="#1f5b4f">
+<meta name="author" content="박상면">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="H-ccDwt-ARVQuURz8gbZCZ6B2eKMQMHWCUiHkNm3QPg">
+<meta name="naver-site-verification" content="7a123b9da609e03bbf6ec4763b16dbde8c9486e6" />
+<meta name="naver-site-verification" content="074d81c4eb894212888506be8d1dbde85ce25e2c" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MF357HFYR7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MF357HFYR7');
+</script>
+<meta property="og:site_name" content="박상면의 수면·공간환경 연구소">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="방 크기별 가습기·제습기 용량 계산기 | 박상면의 수면·공간환경 연구소">
+<meta property="og:description" content="방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다.">
+<meta property="og:url" content="https://sleepspacelab.kr/humidifier-dehumidifier-size/">
+<meta property="og:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="방 크기별 가습기·제습기 용량 계산기 | 박상면의 수면·공간환경 연구소">
+<meta name="twitter:description" content="방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다.">
+<meta name="twitter:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="박상면의 수면·공간환경 연구소 RSS" href="../rss.xml">
+<link rel="alternate" type="application/feed+json" title="박상면의 수면·공간환경 연구소 JSON Feed" href="../feed.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('ssb-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="방 크기별 가습기·제습기 용량 계산기">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/",
+      "name": "방 크기별 가습기·제습기 용량 계산기 — 박상면의 수면·공간환경 연구소",
+      "description": "방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다.",
+      "url": "https://sleepspacelab.kr/humidifier-dehumidifier-size/",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://sleepspacelab.kr/#person",
+        "name": "박상면",
+        "url": "https://sleepspacelab.kr/about.html"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://sleepspacelab.kr/assets/og-cover.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/#tool",
+      "name": "방 크기별 가습기·제습기 용량 계산기",
+      "url": "https://sleepspacelab.kr/humidifier-dehumidifier-size/",
+      "description": "방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "HTML5, JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://sleepspacelab.kr/#person",
+        "name": "박상면",
+        "url": "https://sleepspacelab.kr/about.html"
+      },
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://sleepspacelab.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 도구",
+          "item": "https://sleepspacelab.kr/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "방 크기별 가습기·제습기 용량 계산기",
+          "item": "https://sleepspacelab.kr/humidifier-dehumidifier-size/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/#faq",
+      "isPartOf": {
+        "@id": "https://sleepspacelab.kr/humidifier-dehumidifier-size/"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "권장 용량과 가동시간은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "방 부피(면적 × 천장 높이)와 실내 온도에서 현재·목표 습도의 절대습도 차이를 마그누스 근사식으로 구합니다. 여기에 공기 교체 횟수(회/h)와 여유율 1.2배를 곱해 하루 필요 가습·제습량(L/일)을 내고, 가습기는 취침 8시간 기준의 시간당 가습량(mL/h)을, 제습기는 실내 온도 보정을 거친 제품 표기 용량(L/일)을 표준 용량 단계에서 고릅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "평과 ㎡는 어떻게 바꾸나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1평 = 3.3058㎡입니다. 계산기의 ㎡·평 버튼을 누르면 입력한 면적이 자동으로 환산됩니다. 예를 들어 15㎡는 약 4.5평입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제습기 표기 용량(L/일)과 계산 결과가 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "제품에 적힌 제습량은 일반적으로 27℃·60% 표준 조건에서 잰 값이라, 실내 온도가 낮으면 실제 제습량이 줄어듭니다. 계산기는 22℃ 이하 ×1.8, 23~25℃ ×1.5, 26℃ 이상 ×1.0으로 보정해 권장 표기 용량을 잡았습니다. 제품 방식(컴프레서·제습제)에 따라 차이가 크므로 상품 표기 조건을 함께 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가습기 표기 mL/h는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가습기가 한 시간에 내보내는 물의 양(시간당 가습량)입니다. 계산 결과의 '권장 제품 표기 용량' 이상인 제품을 고르면, 하루 권장 가동시간 안에 필요한 수분을 채울 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "하루 가동시간은 어떻게 활용하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "권장 용량의 제품으로 하루 필요량을 채우는 데 걸리는 시간입니다. 가습기는 취침 30~60분 전에 켜서 8시간 안팎, 제습기는 목표 습도까지 연속 가동한 뒤 자동 습도 조절로 50~55%에서 멈추도록 설정하는 것을 권장합니다. 온습도계로 실제 습도를 확인하며 조절하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값은 저장되거나 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<!-- AdSense: config.json의 ads.enabled=true, ads.adsense_client_id 설정 시 자동 삽입됩니다 -->
+</head>
+<body class="page-tool page-humidifier-size">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header" id="siteHeader"><div class="container header-inner"><a class="brand" href="../index.html" aria-label="박상면의 수면·공간환경 연구소 홈"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.4 3.6A8.7 8.7 0 1 0 20.3 14.6 6.8 6.8 0 0 1 15.4 3.6z" fill="currentColor"/><path d="M3.6 20.4h16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>박상면의 수면·공간환경 연구소</strong><small>매트리스·프레임 · 수면·침실환경 인사이트</small></span></a><nav class="site-nav" aria-label="주요 메뉴"><a href="../index.html">홈</a><a href="../index.html#posts">인사이트</a><a href="../index.html#topics">주제</a><a href="../index.html#tools" aria-current="page">도구</a><a href="../diagnosis/index.html">자가진단</a><a href="../about.html">연구소 소개</a></nav><div class="header-actions"><button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="다크/라이트 모드 전환"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<main id="main">
+<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">방 크기별 가습기·제습기 용량 계산기</li></ol>
+</nav>
+
+<div class="container tool-disclosure-wrap"><p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 4탄</span>
+<h1>방 크기별<br>가습기·제습기 용량 계산기</h1>
+<p class="lead">방 면적(평·㎡), 천장 높이, 실내 온도, 현재·목표 습도를 넣으면 <strong>하루 필요 가습·제습량(L/일)</strong>과 <strong>권장 제품 용량(mL/h · L/일)</strong>, <strong>하루 가동시간</strong>을 바로 계산해요.</p>
+<ul class="tool-facts"><li>6개 입력 · 약 20초</li><li>평 ↔ ㎡ 전환</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#szCard">바로 계산하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="방 면적과 습도 게이지, 가습 방울과 제습 표시를 표현한 일러스트">
+<title>방 크기별 가습기·제습기 용량 계산기 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="24" y="34" width="180" height="150" rx="14" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2"/>
+<line x1="84" y1="34" x2="84" y2="184" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="144" y1="34" x2="144" y2="184" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="24" y1="84" x2="204" y2="84" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="24" y1="134" x2="204" y2="134" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<text x="114" y="116" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ig-blue)">15㎡</text>
+<text x="114" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">≈ 4.5평 · 천장 2.4m</text>
+<text x="114" y="162" text-anchor="middle" font-size="10" fill="var(--ink-3)">바닥 면적 × 천장 높이 = 방 부피</text>
+<rect x="224" y="34" width="112" height="150" rx="16" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="280" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">목표 습도 45~55%</text>
+<rect x="240" y="68" width="80" height="16" rx="8" fill="var(--bg-2)"/>
+<rect x="240" y="68" width="36" height="16" rx="8" fill="var(--ig-blue)"/>
+<rect x="276" y="68" width="20" height="16" rx="4" fill="var(--ig-accent)"/>
+<text x="258" y="102" text-anchor="middle" font-size="10" fill="var(--ink-3)">지금 30%</text>
+<text x="300" y="102" text-anchor="middle" font-size="10" fill="var(--ink-3)">목표 45%</text>
+<g fill="var(--ig-blue)">
+<path d="M252 122c0-7 5.5-13 5.5-13s5.5 6 5.5 13a5.5 5.5 0 0 1-11 0z"/>
+<path d="M276 128c0-5 4-9 4-9s4 4 4 9a4 4 0 0 1-8 0z"/>
+</g>
+<text x="266" y="160" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">가습 mL/h</text>
+<text x="300" y="160" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">제습 L/일</text>
+<rect x="24" y="200" width="312" height="44" rx="12" fill="var(--ig-accent-soft)"/>
+<text x="180" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ig-accent)">면적 · 천장고 · 현재/목표 습도 → 권장 용량</text>
+<text x="180" y="236" text-anchor="middle" font-size="10" fill="var(--ink-2)">하루 필요량(L/일) · 하루 가동시간(시간)</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<div class="tool-card" id="szCard">
+<div class="tool-card-top"><h2>우리 방 조건 입력</h2><span>ROOM SIZE · 20초</span></div>
+<form id="szForm" class="hc-form" novalidate>
+<div class="hc-field">
+<label for="szArea">방 면적</label>
+<div class="sz-area-row">
+<div class="hc-input-wrap"><input id="szArea" name="szArea" type="number" inputmode="decimal" min="0.5" max="400" step="0.1" value="15"><span id="szAreaUnit">㎡</span></div>
+<div class="sz-unit-toggle" role="group" aria-label="면적 단위">
+<button type="button" class="sz-unit-btn is-active" data-unit="m2" aria-pressed="true">㎡</button>
+<button type="button" class="sz-unit-btn" data-unit="pyeong" aria-pressed="false">평</button>
+</div>
+</div>
+</div>
+<div class="hc-field">
+<label for="szCeil">천장 높이</label>
+<div class="hc-input-wrap"><input id="szCeil" name="szCeil" type="number" inputmode="decimal" min="2" max="4" step="0.1" value="2.4"><span>m</span></div>
+</div>
+<div class="hc-field">
+<label for="szTemp">실내 온도</label>
+<div class="hc-input-wrap"><input id="szTemp" name="szTemp" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="21"><span>℃</span></div>
+</div>
+<div class="hc-field">
+<label for="szCur">현재 습도</label>
+<div class="hc-input-wrap"><input id="szCur" name="szCur" type="number" inputmode="numeric" min="10" max="100" step="1" value="30"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="szTarget">목표 습도</label>
+<div class="hc-input-wrap"><input id="szTarget" name="szTarget" type="number" inputmode="numeric" min="20" max="80" step="1" value="45"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="szAch">공기 교체(틈새·환기)</label>
+<select id="szAch" name="szAch"><option value="0.3">낮음 — 문 닫힘, 틈새 적음 (0.3회/h)</option><option value="0.5" selected>보통 — 일반 침실 (0.5회/h)</option><option value="0.8">잦음 — 환기 자주 (0.8회/h)</option></select>
+</div>
+<div class="hc-actions"><button type="submit" class="btn btn-primary" id="szCalcBtn">용량·가동시간 계산하기</button><button type="button" class="btn btn-ghost btn-sm" id="szReset">초기화</button></div>
+</form>
+<p class="rc-hint" id="szHint" hidden></p>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 결과는 일반적인 환경 관리 참고 자료이며, 제품 표기 용량·조건은 상품 페이지에서 확인해 주세요.</p>
+</div>
+
+<div class="tool-result" id="szResult" hidden aria-live="polite" data-level="humid">
+<span class="eyebrow">계산 결과</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="szBadge">가습 필요</span><span class="tool-score">방 부피 <strong id="szVolume">36 ㎥</strong></span></div>
+<h2 id="szTitle" tabindex="-1">결과</h2>
+<p id="szDesc"></p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>하루 필요량</span><strong id="szM1">1.4 L/일</strong><small>물 무게 기준 (1L ≈ 1kg)</small></div>
+<div class="hc-metric"><span>권장 제품 표기 용량</span><strong id="szM2">200 mL/h</strong><small id="szM2Sub">가습기 표기 · 시간당 가습량</small></div>
+<div class="hc-metric"><span>하루 가동시간</span><strong id="szM3">7.1시간</strong><small id="szM3Sub">권장 용량 기준</small></div>
+<div class="hc-metric"><span>절대습도 차이</span><strong id="szM4">2.7 g/㎥</strong><small id="szM4Sub">30% → 45% · 21℃</small></div>
+</div>
+<p class="hc-detail" id="szDetail"></p>
+<h3 class="tool-sub">지금 바로 실천할 팁</h3>
+<ol class="tool-tips" id="szTips"></ol>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="szCopy">결과 복사하기</button>
+<a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기 →</a>
+<a class="btn btn-ghost btn-sm" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 →</a>
+</div>
+</div>
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">계산 결과에 맞춰 비교해 볼 수 있는 제품</p>
+<ul class="affiliate-list">
+<li id="affHumid"><a href="https://link.coupang.com/a/jLPQFFe4aW" target="_blank" rel="noopener sponsored">침실 가습기</a><span>가습 모드 — 제품 표기 시간당 가습량(mL/h)을 확인하세요.</span></li>
+<li id="affDehumid"><a href="https://link.coupang.com/a/jLPznahtCe" target="_blank" rel="noopener sponsored">가정용 제습기</a><span>제습 모드 — 제품 표기 하루 제습량(L/일)과 표준 조건을 확인하세요.</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다. 제품의 표기 용량·표준 조건·가동 조건은 상품 페이지에서 확인해 주세요.</p>
+</aside>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>침실 습도가 계속 안 잡히면, 현장에서 함께 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
+<div class="cta-assure-wrap"><p class="cta-assure-title">신청 전 안심 체크 2가지</p><ul class="cta-assure"><li><strong>무료 신청 · 비용 청구 없음</strong><span>무료 방문 점검 신청만으로 청구되는 비용이 없습니다.</span></li><li><strong>공간·상황별 대략적 점검 방향 안내</strong><span>집 공간과 수면 환경·침대 상태를 살펴보고 대략적인 점검 방향을 안내해 드립니다(실제 현장 상황에 맞춰 진행).</span></li></ul><p class="cta-region"><strong>방문 가능 지역</strong><span>의정부(민락·고산·용현·신곡 등) · 양주(옥정·고읍·만송 등) · 동두천 · 포천 · 연천(전곡·연천읍) · 철원(동송·갈말·철원읍) — 의정부·양주 중심으로 가까운 곳부터 빠르게 조율</span></p><p class="cta-region cta-region--remote"><strong>비대면 상담</strong><span>전국 가능 — 방문 가능 지역 외에도 침대·수면환경 상담 신청 가능</span></p></div>
+</div>
+<a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 방문 점검 신청하기 (30초)</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 계산합니다</h2>
+<div class="tool-formula">
+<p><strong>1) 절대습도(g/㎥):</strong> <code>AH = 216.7 × (RH ÷ 100) × e_s(T) ÷ (273.15 + T)</code>, <code>e_s(T) = 6.112 × exp(17.62T ÷ (243.12 + T))</code> — 실내 온도 T(℃)에서 공기 1㎥에 든 수증기 양을 마그누스 근사식으로 구합니다.</p>
+<p><strong>2) 방 부피(㎥):</strong> <code>면적(㎡) × 천장 높이(m)</code> — 1평 = 3.3058㎡.</p>
+<p><strong>3) 하루 필요량(L/일):</strong> <code>|AH목표 − AH현재| × 부피 × 공기 교체(회/h) × 24 × 1.2(여유) ÷ 1000</code> — 현재와 같은 습도를 유지하면서 목표까지 올리거나 내리는 데 하루 필요한 물의 양입니다.</p>
+<p><strong>4) 가습기 권장 용량(mL/h):</strong> 하루 필요량을 취침 8시간 기준으로 나눈 값 이상인 표준 단계(150·200·300·400·500·700·1000·1500 mL/h)에서 고르고, 하루 가동시간은 <code>하루 필요량(mL) ÷ 용량(mL/h)</code>으로 계산합니다.</p>
+<p><strong>5) 제습기 권장 용량(L/일):</strong> 제품 표기 제습량은 일반적으로 27℃·60% 표준 조건 기준이라 실내 온도가 낮으면 실제 제습량이 줄어듭니다. 22℃ 이하 ×1.8, 23~25℃ ×1.5, 26℃ 이상 ×1.0으로 보정한 값 이상인 표준 단계(5·10·12·16·20·25·30 L/일)에서 고르고, 하루 가동시간은 <code>24 × 하루 필요량 ÷ (표기 용량 ÷ 보정 계수)</code>로 계산합니다.</p>
+<p>※ 공기 교체 횟수는 문을 닫은 침실 기준 기본 0.5회/h로 가정했습니다. 실제 집의 기밀도·바깥 날씨·실내 빨래 같은 습기 원인에 따라 차이가 날 수 있으므로, 온습도계로 45~55%를 확인하며 조절하세요.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../humidity-calc/index.html"><strong>겨울 침실 적정 습도·환기 계산기</strong><span>실내·바깥 온도와 창 결로 여부로 목표 습도와 하루 환기 횟수를 계산해 보세요.</span></a>
+<a class="tool-guide-card" href="../movein-bed-checklist/index.html"><strong>이사·입주 D-day 침대 체크리스트</strong><span>입주 첫 2주 환기·습도 45~55% 루틴을 단계별 체크리스트로 챙겨 보세요.</span></a>
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 자가진단</strong><span>결로·곰팡이 징후가 있다면 6문항으로 위험 등급과 실천 팁을 먼저 확인하세요.</span></a>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>권장 용량과 가동시간은 어떻게 계산하나요?</summary><p>방 부피(면적 × 천장 높이)와 실내 온도에서 현재·목표 습도의 절대습도 차이를 마그누스 근사식으로 구합니다. 여기에 공기 교체 횟수(회/h)와 여유율 1.2배를 곱해 하루 필요 가습·제습량(L/일)을 내고, 가습기는 취침 8시간 기준의 시간당 가습량(mL/h)을, 제습기는 실내 온도 보정을 거친 제품 표기 용량(L/일)을 표준 용량 단계에서 고릅니다.</p></details><details><summary>평과 ㎡는 어떻게 바꾸나요?</summary><p>1평 = 3.3058㎡입니다. 계산기의 ㎡·평 버튼을 누르면 입력한 면적이 자동으로 환산됩니다. 예를 들어 15㎡는 약 4.5평입니다.</p></details><details><summary>제습기 표기 용량(L/일)과 계산 결과가 다른 이유는 무엇인가요?</summary><p>제품에 적힌 제습량은 일반적으로 27℃·60% 표준 조건에서 잰 값이라, 실내 온도가 낮으면 실제 제습량이 줄어듭니다. 계산기는 22℃ 이하 ×1.8, 23~25℃ ×1.5, 26℃ 이상 ×1.0으로 보정해 권장 표기 용량을 잡았습니다. 제품 방식(컴프레서·제습제)에 따라 차이가 크므로 상품 표기 조건을 함께 확인해 주세요.</p></details><details><summary>가습기 표기 mL/h는 무엇인가요?</summary><p>가습기가 한 시간에 내보내는 물의 양(시간당 가습량)입니다. 계산 결과의 &#x27;권장 제품 표기 용량&#x27; 이상인 제품을 고르면, 하루 권장 가동시간 안에 필요한 수분을 채울 수 있습니다.</p></details><details><summary>하루 가동시간은 어떻게 활용하나요?</summary><p>권장 용량의 제품으로 하루 필요량을 채우는 데 걸리는 시간입니다. 가습기는 취침 30~60분 전에 켜서 8시간 안팎, 제습기는 목표 습도까지 연속 가동한 뒤 자동 습도 조절로 50~55%에서 멈추도록 설정하는 것을 권장합니다. 온습도계로 실제 습도를 확인하며 조절하세요.</p></details><details><summary>입력한 값은 저장되거나 전송되나요?</summary><p>아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다.</p></details></div>
+</div>
+
+<div class="tool-cta-wrap"><section class="cta-banner" aria-label="무료 침대·침실 방문 점검"><div class="cta-inner"><div class="cta-copy"><span class="cta-eyebrow">무료 침대·침실 방문 점검</span><h2>경기 북부(의정부·양주·동두천·포천·연천·철원) 무료 침대·침실 방문 점검 신청</h2><p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p><div class="cta-assure-wrap"><p class="cta-assure-title">신청 전 안심 체크 2가지</p><ul class="cta-assure"><li><strong>무료 신청 · 비용 청구 없음</strong><span>무료 방문 점검 신청만으로 청구되는 비용이 없습니다.</span></li><li><strong>공간·상황별 대략적 점검 방향 안내</strong><span>집 공간과 수면 환경·침대 상태를 살펴보고 대략적인 점검 방향을 안내해 드립니다(실제 현장 상황에 맞춰 진행).</span></li></ul><p class="cta-region"><strong>방문 가능 지역</strong><span>의정부(민락·고산·용현·신곡 등) · 양주(옥정·고읍·만송 등) · 동두천 · 포천 · 연천(전곡·연천읍) · 철원(동송·갈말·철원읍) — 의정부·양주 중심으로 가까운 곳부터 빠르게 조율</span></p><p class="cta-region cta-region--remote"><strong>비대면 상담</strong><span>전국 가능 — 방문 가능 지역 외에도 침대·수면환경 상담 신청 가능</span></p></div><p class="cta-note">경기 북부(의정부·양주·동두천·포천·연천·철원) 무료 방문 점검 · 방문 지역 외 비대면 상담(전국 가능) · 구글폼으로 30초 만에 신청</p></div><div class="cta-action"><a class="btn btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 방문 점검 신청하기 (30초) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="cta-sub">새 창에서 신청서가 열립니다</span></div></div></section></div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid"><a class="post-card" href="../posts/winter-heating-dry-bedroom-humidity-40-50.html" data-tags="침실 공기|겨울 침실 습도|난방 건조|실내 습도 30%|가습기 없이 습도 올리기|적정 습도 40~50%|온습도계"><div class="post-card-visual" style="--pc-a:#35688a; --pc-b:#17364d; --fc-a:#35688a; --fc-b:#17364d; --fc-glow:rgba(140, 190, 230, .28);"><span class="cover-no">INSIGHT 09</span><span class="cover-word"><small>AIR QUALITY</small>겨울 난방 건조</span></div><div class="post-card-body"><div class="post-meta"><span>침실 공기</span><span class="dot"></span><span>2026-12-22</span><span class="dot"></span><span>9분 읽기</span></div><h3>겨울 난방 건조 — 침실 습도 30% 아래일 때 40~50%로 올리는 법</h3><p>겨울 난방을 켜면 침실 습도는 금세 30% 아래로 내려갑니다. 온습도계로 재는 위치부터 목표 습도 40~50%, 가습기 없이 습도를 올리는 방법, 환기와 가습의 순서를 정리했습니다.</p><div class="post-meta"><span># 겨울 침실 습도 · # 난방 건조</span></div></div></a><a class="post-card" href="../posts/bedroom-humidity-air-quality.html" data-tags="침실 공기|침실 습도|실내 공기질|집먼지진드기|TVOC|초미세먼지|아이 방"><div class="post-card-visual" style="--pc-a:#35688a; --pc-b:#17364d; --fc-a:#35688a; --fc-b:#17364d; --fc-glow:rgba(140, 190, 230, .28);"><span class="cover-no">INSIGHT 02</span><span class="cover-word"><small>AIR QUALITY</small>습도와 공기</span></div><div class="post-card-body"><div class="post-meta"><span>침실 공기</span><span class="dot"></span><span>2026-12-18</span><span class="dot"></span><span>11분 읽기</span></div><h3>아이 방 비염·아토피가 안 잡힌다면? 침실 습도 45~55% · 온도 20~22℃와 TVOC·미세먼지 관리법</h3><p>약을 바꿔도 아이의 아침 재채기와 밤 코막힘이 반복된다면, 아이 방의 공기를 숫자로 점검해 볼 차례입니다. 온도 20~22℃, 습도 45~55%, 이산화탄소 1,000ppm 이하, 초미세먼지 15µg/m³ 이하, TVOC 500µg/m³ 이하 — 다섯 가지 기준과 하루 5분 관리 루틴을 정리했습니다.</p><div class="post-meta"><span># 침실 습도 · # 실내 공기질</span></div></div></a><a class="post-card" href="../posts/uijeongbu-apartment-winter-condensation.html" data-tags="침실 공기|의정부|결로|곰팡이|침실 습도|아파트|환기"><div class="post-card-visual" style="--pc-a:#35688a; --pc-b:#17364d; --fc-a:#35688a; --fc-b:#17364d; --fc-glow:rgba(140, 190, 230, .28);"><span class="cover-no">INSIGHT 04</span><span class="cover-word"><small>AIR QUALITY</small>겨울 결로</span></div><div class="post-card-body"><div class="post-meta"><span>침실 공기</span><span class="dot"></span><span>2026-12-19</span><span class="dot"></span><span>7분 읽기</span></div><h3>의정부 아파트 겨울 결로·곰팡이 — 침실 습도 45~55% 맞추는 법과 30초 자가진단</h3><p>겨울마다 의정부 아파트 창틀에 물방울이 맺히고 벽지 가장자리가 검게 변한다면, 원인은 온도와 습도 사이의 이슬점입니다. 의정부 1월 평균 기온 -3.5℃와 국토교통부 결로 방지 설계기준을 바탕으로 침실 습도 45~55%를 맞추는 환기·제습·가습 루틴과 30초 자가진단을 정리했습니다.</p><div class="post-meta"><span># 의정부 · # 결로</span></div></div></a></div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("szForm");
+  var result = document.getElementById("szResult");
+  if (!form || !result) return;
+  var area = document.getElementById("szArea");
+  var areaUnit = document.getElementById("szAreaUnit");
+  var ceilH = document.getElementById("szCeil");
+  var tempIn = document.getElementById("szTemp");
+  var curIn = document.getElementById("szCur");
+  var tgtIn = document.getElementById("szTarget");
+  var achSel = document.getElementById("szAch");
+  var hint = document.getElementById("szHint");
+  var unitBtns = Array.prototype.slice.call(document.querySelectorAll(".sz-unit-btn"));
+  var affHumid = document.getElementById("affHumid");
+  var affDehumid = document.getElementById("affDehumid");
+  var PYEONG = 3.3058;
+  var HUM_TIERS = [150, 200, 300, 400, 500, 700, 1000, 1500];
+  var DEH_TIERS = [5, 10, 12, 16, 20, 25, 30];
+  var unit = "m2";
+  var last = null;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function ah(t, rh) { return 216.7 * (rh / 100) * es(t) / (273.15 + t); }
+  function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function trimNum(n) { return String(Math.round(n * 10) / 10); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+  function dehFactor(t) { if (t <= 22) return 1.8; if (t <= 25) return 1.5; return 1.0; }
+  function pickHumTier(need) {
+    for (var i = 0; i < HUM_TIERS.length; i++) { if (HUM_TIERS[i] >= need) return HUM_TIERS[i]; }
+    return Math.ceil(need / 100) * 100;
+  }
+  function pickDehTier(need) {
+    for (var i = 0; i < DEH_TIERS.length; i++) { if (DEH_TIERS[i] >= need) return DEH_TIERS[i]; }
+    return Math.ceil(need / 5) * 5;
+  }
+
+  unitBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("data-unit");
+      if (!next || next === unit) return;
+      var raw = parseFloat(area.value);
+      if (isFinite(raw)) {
+        var conv = next === "pyeong" ? raw / PYEONG : raw * PYEONG;
+        area.value = fmt(conv, 1);
+      }
+      unit = next;
+      areaUnit.textContent = unit === "pyeong" ? "평" : "㎡";
+      unitBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!result.hidden) compute(false);
+    });
+  });
+
+  function compute(scroll) {
+    var rawArea = clamp(num(area.value, unit === "pyeong" ? 4.5 : 15), 0.5, 400);
+    var areaM2 = clamp(unit === "pyeong" ? rawArea * PYEONG : rawArea, 1, 300);
+    var ceil = clamp(num(ceilH.value, 2.4), 2, 4);
+    var t = clamp(num(tempIn.value, 21), 5, 35);
+    var cur = clamp(Math.round(num(curIn.value, 30)), 10, 100);
+    var target = clamp(Math.round(num(tgtIn.value, 45)), 20, 80);
+    var ach = num(achSel.value, 0.5);
+    if (!(ach > 0)) ach = 0.5;
+    ceilH.value = trimNum(ceil); tempIn.value = trimNum(t); curIn.value = String(cur); tgtIn.value = String(target);
+
+    var mode = target > cur ? "humid" : (target < cur ? "dehumid" : "same");
+    var vol = areaM2 * ceil;
+    var ahCur = ah(t, cur), ahTgt = ah(t, target);
+    var diff = Math.abs(ahTgt - ahCur);
+
+    if (mode === "same" || diff < 0.05) {
+      result.hidden = true;
+      hint.hidden = false;
+      hint.textContent = "현재 습도와 목표 습도가 같아 계산할 가습·제습량이 없습니다. 목표 습도를 현재와 다르게 입력해 주세요.";
+      return;
+    }
+    hint.hidden = true;
+
+    var dailyL = diff * vol * ach * 24 * 1.2 / 1000;
+    var dailyMl = dailyL * 1000;
+    var pyeong = areaM2 / PYEONG;
+    var badge, title, desc, m2, m2sub, runTxt, tips, detail;
+
+    if (mode === "humid") {
+      var needHour = dailyMl / 8;
+      var humTier = pickHumTier(needHour);
+      var runHours = dailyMl / humTier;
+      badge = "가습 필요";
+      title = "가습 모드 — 하루 약 " + fmt(dailyL, 1) + " L를 보충하면 돼요";
+      desc = fmt(areaM2, 1) + "㎡(" + fmt(pyeong, 1) + "평) · 천장 " + fmt(ceil, 1) + "m · 실내 " + trimNum(t) + "℃ 기준으로 현재 " + cur + "%에서 목표 " + target + "%까지 올리는 데 하루 약 " + fmt(dailyL, 1) + " L의 수분이 필요합니다. 시간당 " + humTier + " mL/h 가습기라면 하루 약 " + fmt(Math.min(runHours, 24), 1) + "시간 가동으로 채울 수 있어요.";
+      m2 = humTier + " mL/h";
+      m2sub = "가습기 표기 · 시간당 가습량";
+      runTxt = fmt(Math.min(runHours, 24), 1) + "시간";
+      detail = "방 부피 " + fmt(vol, 1) + "㎥ · 절대습도 " + fmt(ahCur, 1) + " → " + fmt(ahTgt, 1) + " g/㎥ (차이 " + fmt(diff, 1) + " g/㎥) · 공기 교체 " + ach + "회/h · 여유율 1.2배 · 실내 " + trimNum(t) + "℃ · 1평=3.3058㎡ 가정.";
+      tips = [
+        { t: "가습기는 벽·가전에서 30cm, 코에서 2m 이상", b: "평평한 곳에 두고 미스트가 벽·가구·베개에 직접 닿지 않게 하세요. 바닥에서 1m 안팎 높이가 방 전체 습도를 고르게 합니다." },
+        { t: "물은 매일 갈고 물통은 주 1~2회 세척", b: "물통과 진동자는 이틀에 한 번 헹구고 주 1회 중성세제로 세척한 뒤 3회 이상 헹구세요. 살균제·방향제는 넣지 않습니다." },
+        { t: "45~55%를 넘기지 않게 자동 정지 활용", b: "습도가 55%를 넘으면 집먼지진드기·곰팡이가 번식하기 쉬워요. 온습도계로 확인하며 45~55%에서 멈추도록 설정하세요." }
+      ];
+      if (target > 55) tips.unshift({ t: "목표 습도 " + target + "%는 55%를 넘어요", b: "침실 습도는 45~55%를 권장합니다. 55%를 넘으면 집먼지진드기·곰팡이가 번식하기 쉬우니 목표를 50% 안팎으로 낮춰 보세요." });
+      result.setAttribute("data-level", "humid");
+    } else {
+      var factor = dehFactor(t);
+      var factorTxt = fmt(factor, 1);
+      var ratedNeed = dailyL * factor;
+      var dehTier = pickDehTier(ratedNeed);
+      var actualPerDay = dehTier / factor;
+      var runHoursD = 24 * dailyL / actualPerDay;
+      badge = "제습 필요";
+      title = "제습 모드 — 하루 약 " + fmt(dailyL, 1) + " L를 빼면 돼요";
+      desc = fmt(areaM2, 1) + "㎡(" + fmt(pyeong, 1) + "평) · 천장 " + fmt(ceil, 1) + "m · 실내 " + trimNum(t) + "℃ 기준으로 현재 " + cur + "%에서 목표 " + target + "%까지 낮추는 데 하루 약 " + fmt(dailyL, 1) + " L의 제습이 필요합니다. " + dehTier + " L/일 제품(실내 " + trimNum(t) + "℃ 보정 ×" + factorTxt + ")이라면 " + (runHoursD >= 23.5 ? "하루 종일(24시간) 연속 가동" : "하루 약 " + fmt(runHoursD, 1) + "시간 가동") + "이 기준이에요.";
+      m2 = dehTier + " L/일";
+      m2sub = "제품 표기 기준(27℃·60%) · 보정 ×" + factorTxt;
+      runTxt = runHoursD >= 23.5 ? "24시간 연속" : fmt(runHoursD, 1) + "시간";
+      detail = "방 부피 " + fmt(vol, 1) + "㎥ · 절대습도 " + fmt(ahCur, 1) + " → " + fmt(ahTgt, 1) + " g/㎥ (차이 " + fmt(diff, 1) + " g/㎥) · 공기 교체 " + ach + "회/h · 여유율 1.2배 · 실내 " + trimNum(t) + "℃ · 1평=3.3058㎡ 가정 · 제습기 온도 보정 ×" + factorTxt + ".";
+      tips = [
+        { t: "문 닫고 목표 습도까지 연속 가동", b: "창문과 방 문을 닫은 상태에서 돌리고, 자동 습도 조절을 50~55%로 맞춰 그 아래로 내려가면 멈추게 하세요." },
+        { t: "물통은 매일 비우고 필터는 2주에 한 번 물 세척", b: "물통을 비우지 않으면 냄새·세균이 생기기 쉬워요. 먼지 필터는 2주에 한 번 물로 씻어 완전히 말린 뒤 끼웁니다." },
+        { t: "실내 빨래·젖은 타월은 치우고 온도는 20~22℃로", b: "습기 원인을 줄이면 제습기 가동시간도 줄어요. 요리·샤워 뒤에는 5~10분 환기하고, 침실 온도는 20~22℃로 유지하세요." }
+      ];
+      if (cur > 60) tips.unshift({ t: "현재 습도 " + cur + "% — 60% 이상은 과습 구간", b: "습도가 60%를 넘으면 곰팡이·집먼지진드기가 번식하기 쉬워요. 먼저 55% 아래로 낮추고, 창틀 물기는 아침에 바로 닦아 주세요." });
+      result.setAttribute("data-level", "dehumid");
+    }
+
+    document.getElementById("szBadge").textContent = badge;
+    document.getElementById("szVolume").textContent = fmt(vol, 0) + " ㎥";
+    document.getElementById("szTitle").textContent = title;
+    document.getElementById("szDesc").textContent = desc;
+    document.getElementById("szM1").textContent = fmt(dailyL, 1) + " L/일";
+    document.getElementById("szM2").textContent = m2;
+    document.getElementById("szM2Sub").textContent = m2sub;
+    document.getElementById("szM3").textContent = runTxt;
+    document.getElementById("szM3Sub").textContent = m2 + " 기준";
+    document.getElementById("szM4").textContent = fmt(diff, 1) + " g/㎥";
+    document.getElementById("szM4Sub").textContent = cur + "% → " + target + "% · " + trimNum(t) + "℃";
+    document.getElementById("szDetail").textContent = detail;
+    document.getElementById("szTips").innerHTML = tips.map(function (tp) {
+      return "<li><strong>" + esc(tp.t) + "</strong><p>" + esc(tp.b) + "</p></li>";
+    }).join("");
+    if (affHumid) affHumid.classList.toggle("is-relevant", mode === "humid");
+    if (affDehumid) affDehumid.classList.toggle("is-relevant", mode === "dehumid");
+
+    last = { mode: mode, badge: badge, dailyL: dailyL, m2: m2, runTxt: runTxt, areaM2: areaM2, pyeong: pyeong, ceil: ceil, t: t, cur: cur, target: target };
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("szTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "humidifier_dehumidifier_size", level: mode }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  document.getElementById("szReset").addEventListener("click", function () {
+    form.reset();
+    unit = "m2";
+    areaUnit.textContent = "㎡";
+    unitBtns.forEach(function (b) {
+      var on = b.getAttribute("data-unit") === "m2";
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    hint.hidden = true; result.hidden = true; last = null;
+    if (affHumid) affHumid.classList.remove("is-relevant");
+    if (affDehumid) affDehumid.classList.remove("is-relevant");
+    document.getElementById("szCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("szCopy").addEventListener("click", function () {
+    if (!last) return;
+    var text = "방 크기별 가습기·제습기 용량 계산 결과\n· " + last.badge + " — 하루 " + fmt(last.dailyL, 1) + " L 필요\n· 권장 제품 표기 용량: " + last.m2 + "\n· 하루 가동시간: " + last.runTxt + "\n· 방 " + fmt(last.areaM2, 1) + "㎡(" + fmt(last.pyeong, 1) + "평) · 천장 " + fmt(last.ceil, 1) + "m · " + trimNum(last.t) + "℃ · " + last.cur + "% → " + last.target + "%\n직접 계산해 보기: " + window.location.href.split("?")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("계산 결과를 복사했습니다."); }, function () { showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  });
+})();
+</script>
+
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.4 3.6A8.7 8.7 0 1 0 20.3 14.6 6.8 6.8 0 0 1 15.4 3.6z" fill="currentColor"/><path d="M3.6 20.4h16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>박상면의 수면·공간환경 연구소</strong><small>매트리스·프레임 · 수면·침실환경 인사이트</small></span></a><p>현직 홈케어·침대(매트리스·프레임)·수면환경 전문가 박상면이 의정부·양주·동두천·포천·연천·철원 경기 북부에서 침대와 침실 환경을 진단해 온 경험으로 정리하는 인사이트. 매트리스 꺼짐·소음·경도·교체 시기, 프레임 하중·수평과 통기성, 침실 습도·공기질, 전자파와 배치까지 숫자와 기준으로 풀어냅니다.</p><p>의정부·양주·동두천·포천·연천·철원 (경기 북부)</p></div><div class="footer-col"><h3>연구소</h3><ul><li><a href="../index.html">홈</a></li><li><a href="../index.html#posts">인사이트</a></li><li><a href="../index.html#topics">주제별 글</a></li><li><a href="../movein-bed-checklist/index.html">이사·입주 D-day 침대 체크리스트</a></li><li><a href="../humidifier-dehumidifier-size/index.html">방 크기별 가습기·제습기 용량 계산기</a></li><li><a href="../diagnosis/index.html">30초 결로·곰팡이 자가진단</a></li><li><a href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기</a></li><li><a href="../replace-check/index.html">매트리스·프레임 교체 시기 체크</a></li><li><a href="../about.html">연구소 소개</a></li></ul></div><div class="footer-col"><h3>구독 · 문의</h3><ul><li><a href="../rss.xml">RSS 구독</a></li><li><a href="../feed.json">JSON Feed</a></li><li><a href="../sitemap.xml">사이트맵</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform" target="_blank" rel="noopener">경기 북부 무료 방문 점검 신청하기 (30초)</a></li><li><button type="button" class="linklike" data-cta-open="partner">광고·제휴 문의</button></li></ul></div></div><div class="container footer-bottom"><p>본 블로그의 내용은 일반적인 정보 제공과 교육 목적의 글이며, 의학적 진단·치료를 대신하지 않습니다. 측정값과 권장 기준은 제품·주거 환경·계절에 따라 달라질 수 있으므로 참고 자료로 활용하시기 바랍니다.</p><p class="copyright">© 2026 박상면의 수면·공간환경 연구소. All rights reserved.</p></div></footer>
+<dialog id="ctaDialog" class="cta-dialog"><div class="cta-dialog-inner"><button type="button" class="dialog-close" data-dialog-close aria-label="닫기">×</button><div data-dialog-panel="cta"><span class="eyebrow">준비 중</span><h2>경기 북부(의정부·양주·동두천·포천·연천·철원) 무료 침대·침실 방문 점검 신청</h2><p>무료 수면·공간 정밀진단 신청 페이지를 준비하고 있습니다. 곧 이 버튼이 구글폼(또는 카카오 채널) 신청서로 바로 연결됩니다.</p><p class="small">경기 북부(의정부·양주·동두천·포천·연천·철원) 무료 방문 점검 · 방문 지역 외 비대면 상담(전국 가능) · 구글폼으로 30초 만에 신청</p><p class="dialog-hint">관리 방법: config.json의 cta.url 값에 신청 링크를 넣고 python3 build.py 를 다시 실행하면 모든 글의 버튼이 한 번에 연결됩니다.</p></div><div data-dialog-panel="partner" hidden><span class="eyebrow">광고 · 제휴</span><h2>광고·제휴 문의</h2><p>광고·제휴 문의 채널을 준비하고 있습니다. 곧 이메일 또는 문의 폼이 연결됩니다.</p></div><div class="dialog-actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-close>확인</button></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="../assets/app.js" defer></script>
+
+</body>
+</html>

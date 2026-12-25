@@ -47,7 +47,12 @@ DIAGNOSIS_URL = SITE_URL + "/diagnosis/"
 DIAGNOSIS_UPDATED = "2026-12-19"
 HUMIDITY_URL = SITE_URL + "/humidity-calc/"
 REPLACE_URL = SITE_URL + "/replace-check/"
+MOVEIN_URL = SITE_URL + "/movein-bed-checklist/"
+SIZE_URL = SITE_URL + "/humidifier-dehumidifier-size/"
 TOOLS_UPDATED = "2026-12-19"
+MOVEIN_UPDATED = "2026-12-25"
+SIZE_UPDATED = "2026-12-25"
+TOOL_COUNT = 5
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
 CATEGORY_STYLE = {
@@ -523,6 +528,8 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html">홈</a></li>'
         '<li><a href="%sindex.html#posts">인사이트</a></li>'
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
+        '<li><a href="%smovein-bed-checklist/index.html">이사·입주 D-day 침대 체크리스트</a></li>'
+        '<li><a href="%shumidifier-dehumidifier-size/index.html">방 크기별 가습기·제습기 용량 계산기</a></li>'
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
         '<li><a href="%shumidity-calc/index.html">겨울 침실 습도·환기 계산기</a></li>'
         '<li><a href="%sreplace-check/index.html">매트리스·프레임 교체 시기 체크</a></li>'
@@ -543,7 +550,7 @@ def footer_html(root: str = "") -> str:
         % (
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
-            root, root, root, root, root, root, root,
+            root, root, root, root, root, root, root, root, root,
             root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
@@ -804,12 +811,24 @@ def summary_card_html(post, root: str = "../") -> str:
 
 
 def tools_section_html(root: str = "") -> str:
-    """홈(#tools)에서 무료 계산기 2종과 자가진단으로 잇는 섹션."""
+    """홈(#tools)에서 무료 도구 4종(체크리스트·용량 계산기·습도 계산기·교체 체크)으로 잇는 섹션."""
     html = (
         '<section class="section" id="tools"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">FREE TOOLS</span><h2>숫자로 바로 확인하는 무료 도구</h2>'
-        '<p>온습도계 숫자만 넣거나 몇 가지 질문에 답하면, 결로 기준에 맞는 목표 습도와 교체 시기를 바로 알려드립니다. 설치·회원가입 없이 휴대폰에서 무료로 사용하세요.</p></div></div>'
+        '<p>이사 날짜나 방 면적·습도만 넣으면 단계별 침대 체크리스트, 가습기·제습기 용량과 가동시간, 목표 습도와 교체 시기를 바로 알려드립니다. 설치·회원가입 없이 휴대폰에서 무료로 사용하세요.</p></div></div>'
         '<div class="tool-promo-grid">'
+        '<a class="tool-promo-card" href="{{ROOT}}movein-bed-checklist/index.html">'
+        '<span class="tool-promo-eyebrow">CHECKLIST · 저장형 4탄</span>'
+        '<h3>이사·입주 D-day 침대 체크리스트</h3>'
+        '<p>이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 보여드리고, 체크 상태를 브라우저에 자동 저장합니다.</p>'
+        '<div class="tool-promo-tags"><span>15개 항목</span><span>자동 저장</span><span>인쇄·PDF</span></div>'
+        '<span class="read-more">체크리스트 열기 {{ARROW}}</span></a>'
+        '<a class="tool-promo-card" href="{{ROOT}}humidifier-dehumidifier-size/index.html">'
+        '<span class="tool-promo-eyebrow">CALCULATOR · 계산기 5탄</span>'
+        '<h3>방 크기별 가습기·제습기 용량 계산기</h3>'
+        '<p>방 면적(평·㎡)·천장 높이·현재와 목표 습도를 넣으면 하루 필요 가습·제습량, 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 바로 계산합니다.</p>'
+        '<div class="tool-promo-tags"><span>평 ↔ ㎡</span><span>mL/h · L/일</span><span>가동시간</span></div>'
+        '<span class="read-more">용량 계산하기 {{ARROW}}</span></a>'
         '<a class="tool-promo-card" href="{{ROOT}}humidity-calc/index.html">'
         '<span class="tool-promo-eyebrow">CALCULATOR · 계산기 2탄</span>'
         '<h3>겨울 침실 적정 습도·환기 계산기</h3>'
@@ -1156,7 +1175,7 @@ def build_index(posts):
         '</div></section>'
         % (
             esc(SITE["description"]), ICON_ARROW, hero_cta,
-            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 자가점검 3종 · 무료 방문 점검" % len(posts),
+            ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 도구 %d종 · 무료 방문 점검" % (len(posts), TOOL_COUNT),
         )
     )
 
@@ -2463,6 +2482,921 @@ def build_replace_check(posts):
     (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 4탄 — 이사·입주 D-day 침대 체크리스트 (/movein-bed-checklist/)
+# ---------------------------------------------------------------------------
+MOVEIN_FAQS = [
+    {"q": "이사 날짜를 바꾸면 체크한 내용은 어떻게 되나요?",
+     "a": "날짜와 체크 상태는 지금 보는 브라우저의 저장 공간(localStorage)에만 저장됩니다. 날짜를 바꾸면 D-day 표시와 지금 확인하면 좋은 단계만 새 날짜에 맞춰 바뀌고, 이미 체크한 항목은 그대로 남습니다."},
+    {"q": "체크한 내용이 서버로 전송되거나 다른 기기와 공유되나요?",
+     "a": "아니요. 입력한 이사 날짜와 체크 상태는 어느 서버로도 전송되지 않고 지금 보는 브라우저에만 저장됩니다. 다른 기기·브라우저와는 공유되지 않으며, 브라우저 저장 공간을 비우거나 비공개 모드에서 창을 닫으면 사라집니다."},
+    {"q": "D-7, D-1, 입주 후 2주 단계는 어떤 기준인가요?",
+     "a": "D-7은 이사 일주일 전 새 침실 실측과 프레임·매트리스 상태 점검, D-1은 하루 전 부품 정리와 새 집 환경 준비, 입주 후 2주는 프레임 조립 수평과 침실 환기·습도 루틴을 확인하는 단계입니다."},
+    {"q": "프레임과 벽 사이 간격은 왜 5cm 이상 두는 게 좋나요?",
+     "a": "벽과 침대 사이에 공기가 지나갈 틈을 두면 침대 하부 통풍이 좋아지고, 벽지와 매트리스가 맞닿아 생길 수 있는 습기·결로·곰팡이를 줄이는 데 도움이 됩니다."},
+    {"q": "인쇄하거나 PDF로 저장할 수 있나요?",
+     "a": "네. '인쇄·PDF 저장' 버튼을 누르면 메뉴와 안내 문구를 빼고 체크리스트만 깔끔하게 인쇄할 수 있습니다. 체크한 항목의 표시와 이사 날짜, 진행률이 함께 인쇄됩니다."},
+    {"q": "입주 후 2주가 지나도 계속 쓸 수 있나요?",
+     "a": "네. 날짜와 관계없이 15개 항목은 항상 화면에 표시됩니다. D-day 표시만 입주 후 경과일로 바뀌므로, 마지막 단계 항목을 천천히 확인해 보세요."},
+]
+
+MOVEIN_PHASES = [
+    {
+        "id": "d7",
+        "badge": "D-7",
+        "title": "이사 1주 전 · 새 집 실측과 침대 준비",
+        "sub": "새 침실에 침대가 들어갈 자리를 먼저 재고, 옮길 침대의 상태를 점검해요.",
+        "items": [
+            ("d7-1", "안방·침실 실측 — 침대 폭 + 양옆 통로 50cm, 벽과 5cm 이상 여유", "프레임 외곽 크기에 양옆 최소 50cm, 벽과 5cm 이상 간격을 더해 도면이나 줄자로 확인해 두면 배치가 흔들리지 않아요."),
+            ("d7-2", "프레임 볼트·나사 조임 상태 확인, 이사 날 풀 나사 목록 적어 두기", "흔들리거나 삐걱거리는 프레임은 이사 전에 조여 두고, 분해할 볼트와 필요한 공구(육각·십자)를 미리 적어 둡니다."),
+            ("d7-3", "갈빗대(슬랫) 갈라짐·처짐 확인, 1.8m 이상은 중앙 지지대·다리 확인", "갈빗대 간격 5~7cm, 가운데 지지대가 없거나 처졌다면 이사 후 조립 전에 보강 부품을 준비해 두세요."),
+            ("d7-4", "매트리스 밑면·옆면 습기·곰팡이·냄새 점검 후 세워서 통풍", "이사 며칠 전부터 매트리스를 세워 두면 밑면의 습기와 냄새를 미리 날릴 수 있어요. 얼룩이 넓거나 냄새가 남으면 교체 신호를 함께 확인해 보세요."),
+            ("d7-5", "이사 당일 운반 동선·엘리베이터 폭 확인, 매트리스 커버 씌우기", "엘리베이터 문 폭과 계단 회전 폭을 미리 확인하고, 매트리스에는 먼지·긁힘 방지 커버를 씌워 두면 이동 중 오염을 줄일 수 있습니다."),
+        ],
+    },
+    {
+        "id": "d1",
+        "badge": "D-1",
+        "title": "이사 하루 전 · 부품 정리와 새 집 환경 준비",
+        "sub": "조립에 필요한 부품을 한곳에 모으고, 새 침실의 환기·습도 측정 자리를 정해요.",
+        "items": [
+            ("d1-1", "프레임 볼트·부품·공구를 한 봉투에 모아 라벨링(여분 나사 포함)", "분해한 나사는 길이별로 나눠 봉투에 넣고 '침대 프레임'이라고 적어 두면 조립할 때 헤매지 않습니다."),
+            ("d1-2", "진드기 차단 방수 커버 씌우고 테이프로 먼지 막기", "매트리스 전체를 덮는 방수 커버를 씌우면 운반 중 먼지·습기 유입을 줄일 수 있어요. 커버가 없다면 마른 천으로 덮어 둡니다."),
+            ("d1-3", "새 침실 온습도계·수평계, 가습기·제습기 둘 자리 정하기", "온습도계는 침대 머리맡 1m 안팎, 가습기·제습기는 벽과 가전에서 30cm 이상 띄운 평평한 곳이 좋습니다."),
+            ("d1-4", "창문 2개 맞통풍 가능 여부와 창틀 배수구 막힘 확인", "맞바람이 통하는 창문 두 개를 함께 열 수 있어야 환기가 쉬워요. 창틀 배수구가 막혀 있으면 결로수가 고일 수 있으니 미리 뚫어 둡니다."),
+        ],
+    },
+    {
+        "id": "d14",
+        "badge": "입주 후 2주",
+        "title": "입주 후 2주 · 조립 수평과 습도·환기 루틴",
+        "sub": "침대를 조립한 뒤 처음 2주 동안 수평·간격을 잡고, 환기와 습도 루틴을 몸에 익혀요.",
+        "items": [
+            ("d14-1", "프레임 조립 후 수평계로 네 모서리·가운데 확인(0.5° 이내)", "매트리스를 올리기 전에 단단한 프레임 위에서 수평을 재고, 1°를 넘으면 다리 높낮이 조절이나 단단한 받침으로 먼저 맞춥니다."),
+            ("d14-2", "프레임과 벽 사이 5cm 이상 간격 두기", "벽과 침대 사이에 5cm 이상 공기 길을 두면 하부 통풍과 결로·곰팡이 예방에 도움이 됩니다."),
+            ("d14-3", "매트리스가 밀리지 않게 고정, 갈빗대 간격 5~7cm 재확인", "폼·라텍스 매트리스는 갈빗대 간격이 넓으면 처질 수 있어 5~7cm 이하인지 조립 후 한 번 더 확인하세요."),
+            ("d14-4", "입주 첫 2주 매일 환기 — 아침 이불 걷고 5분, 하루 2~3회 5~10분 맞통풍", "새 집은 공사 잔여 습기와 냄새가 남아 있기 쉬워요. 아침 기상 직후 이불을 걷고 창문을 5분, 낮에는 두 창문을 함께 열어 맞통풍합니다."),
+            ("d14-5", "온습도계로 침실 습도 45~55% 확인, 60% 넘으면 제습기·에어컨 50% 설정", "습도가 60%를 넘으면 곰팡이·집먼지진드기가 번식하기 쉬워요. 방 크기에 맞는 제습기 용량은 용량 계산기로 확인해 보세요."),
+            ("d14-6", "매트리스 1~2주에 한 번 세워 밑면 통풍, 침구 55℃ 이상 세탁", "매트리스를 세워 하루 정도 밑면에 공기를 쐬고, 침구는 주 1회 55℃ 이상으로 세탁·건조하면 위생 관리에 좋습니다."),
+        ],
+    },
+]
+
+
+def build_movein_checklist(posts):
+    """이사·입주 D-day 침대 체크리스트 페이지 (/movein-bed-checklist/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    faqs = MOVEIN_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in (
+        "hoeryong-parkview-january-movein-condensation-checklist",
+        "bed-frame-level-breathability",
+        "uijeongbu-apartment-winter-condensation",
+    ) if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    phases_html = []
+    total_items = 0
+    for ph in MOVEIN_PHASES:
+        items_html = []
+        for iid, title, desc in ph["items"]:
+            total_items += 1
+            items_html.append(
+                '<li class="mc-item"><label class="mc-label" for="mc-%s">'
+                '<input type="checkbox" id="mc-%s" data-item="%s" data-phase="%s">'
+                '<span class="mc-box" aria-hidden="true"></span>'
+                '<span class="mc-text"><span class="mc-item-title">%s</span>'
+                '<span class="mc-item-desc">%s</span></span></label></li>'
+                % (iid, iid, iid, ph["id"], esc(title), esc(desc))
+            )
+        phases_html.append(
+            '<section class="mc-phase" data-phase="%s" aria-labelledby="mcH-%s">'
+            '<div class="mc-phase-head"><span class="mc-phase-badge">%s</span>'
+            '<div class="mc-phase-copy"><h3 id="mcH-%s">%s</h3><p>%s</p></div>'
+            '<span class="mc-phase-count" id="mcCount-%s">0/%d</span></div>'
+            '<ul class="mc-list">%s</ul></section>'
+            % (ph["id"], ph["id"], esc(ph["badge"]), ph["id"], esc(ph["title"]), esc(ph["sub"]),
+               ph["id"], len(ph["items"]), "".join(items_html))
+        )
+    phases = "\n".join(phases_html)
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">이사·입주 D-day 침대 체크리스트</li></ol>
+</nav>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 저장형 체크리스트</span>
+<h1>이사·입주 D-day<br>침대 체크리스트</h1>
+<p class="lead">이사 날짜를 넣으면 <strong>D-7 · D-1 · 입주 후 2주</strong> 단계별 침대 점검 항목 <strong>15개</strong>를 날짜에 맞춰 보여드려요. 체크한 항목은 이 브라우저에 자동 저장돼 다시 열어도 이어서 볼 수 있습니다.</p>
+<ul class="tool-facts"><li>15개 항목 · 3단계</li><li>체크 자동 저장</li><li>인쇄·PDF 저장용 레이아웃</li></ul>
+<a class="btn btn-gold" href="#mcCard">체크리스트 시작하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="벽과 5cm 간격을 둔 침대 프레임과 D-7·D-1·입주 후 2주 단계를 표현한 일러스트">
+<title>이사·입주 D-day 침대 체크리스트 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="20" y="34" width="14" height="190" rx="4" fill="var(--ig-soft)" opacity=".55"/>
+<line x1="34" y1="120" x2="62" y2="120" stroke="var(--ig-warm)" stroke-width="2"/>
+<text x="48" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ig-warm)">5cm+</text>
+<rect x="64" y="108" width="176" height="30" rx="10" fill="var(--ig-accent-soft)" stroke="var(--ig-accent)" stroke-width="2"/>
+<text x="152" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ig-accent)">매트리스</text>
+<rect x="64" y="138" width="176" height="10" rx="4" fill="var(--ig-accent)"/>
+<g fill="var(--ig-accent)">
+<rect x="80" y="138" width="14" height="6" rx="2"/><rect x="112" y="138" width="14" height="6" rx="2"/>
+<rect x="144" y="138" width="14" height="6" rx="2"/><rect x="176" y="138" width="14" height="6" rx="2"/>
+<rect x="208" y="138" width="14" height="6" rx="2"/>
+</g>
+<rect x="74" y="148" width="8" height="36" rx="2" fill="var(--ig-accent)"/>
+<rect x="222" y="148" width="8" height="36" rx="2" fill="var(--ig-accent)"/>
+<rect x="148" y="148" width="8" height="36" rx="2" fill="var(--ig-gold)"/>
+<line x1="60" y1="186" x2="244" y2="186" stroke="var(--ig-soft)" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="252" y="30" width="88" height="206" rx="16" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="296" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">이사 D-day</text>
+<rect x="262" y="62" width="68" height="28" rx="9" fill="var(--ig-accent-soft)"/>
+<text x="296" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ig-accent)">D-7</text>
+<rect x="262" y="96" width="68" height="28" rx="9" fill="var(--ig-gold-soft)"/>
+<text x="296" y="115" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink-2)">D-1</text>
+<rect x="262" y="130" width="68" height="28" rx="9" fill="var(--ig-blue-soft)"/>
+<text x="296" y="149" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink-2)">입주 후 2주</text>
+<rect x="262" y="170" width="68" height="10" rx="5" fill="var(--bg-2)"/>
+<rect x="262" y="170" width="40" height="10" rx="5" fill="var(--ig-accent)"/>
+<text x="296" y="196" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">15개 항목 저장</text>
+<text x="296" y="212" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">자동 진행률</text>
+<rect x="20" y="232" width="320" height="30" rx="10" fill="var(--ig-accent-soft)"/>
+<text x="180" y="251" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ig-accent)">이사 날짜 입력 → 단계별 체크 → 자동 저장·인쇄</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="check">
+<div class="container container--narrow">
+
+<div class="tool-card" id="mcCard">
+<div class="tool-card-top"><h2>이사·입주일 입력</h2><span>MOVE-IN D-DAY</span></div>
+<div class="mc-top">
+<div class="mc-date-field">
+<label for="mcDate">이사·입주 날짜</label>
+<input type="date" id="mcDate" name="mcDate">
+</div>
+<div class="mc-dday-box">
+<span class="mc-dday-label">D-day</span>
+<strong class="mc-dday" id="mcDday" aria-live="polite">날짜를 입력해 주세요</strong>
+</div>
+</div>
+<p class="mc-phase-hint" id="mcPhaseHint">이사 날짜를 넣으면 지금 확인하면 좋은 단계를 표시해 드려요.</p>
+<div class="mc-progress-wrap">
+<div class="mc-progress-head"><span>전체 진행률</span><strong id="mcProgressText">0 / {{TOTAL}} 완료 (0%)</strong></div>
+<div class="mc-progress" id="mcProgress" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mc-progress-fill" id="mcProgressFill"></span></div>
+</div>
+<div class="mc-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="mcPrint">인쇄·PDF 저장</button>
+<button type="button" class="btn btn-ghost btn-sm" id="mcReset">진행 초기화</button>
+<span class="mc-saved" id="mcSaved">체크 상태는 이 브라우저에만 저장됩니다</span>
+</div>
+</div>
+
+<div class="mc-print-head">
+<strong>이사·입주 D-day 침대 체크리스트</strong>
+<span id="mcPrintMeta">이사일: — · 진행률: 0 / {{TOTAL}}</span>
+</div>
+
+{{PHASES}}
+
+<div class="tool-result tool-result--cta" aria-label="무료 침대·침실 방문 점검 안내">
+<div>
+<span class="cta-eyebrow">무료 침대·침실 방문 점검</span>
+<h3>이사 전에 현장에서 한 번 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>이사 날짜별로 이렇게 활용하세요</h2>
+<div class="tool-guide-grid">
+<div class="tool-guide-card"><strong>D-7 · 실측과 준비</strong><span>새 침실에 침대가 들어갈 자리(양옆 50cm, 벽과 5cm)를 재고, 프레임 볼트·갈빗대·매트리스 습기를 미리 점검합니다.</span></div>
+<div class="tool-guide-card"><strong>D-1 · 부품 정리</strong><span>볼트·부품을 한 봉투에 모아 라벨링하고, 매트리스 커버와 온습도계·수평계 자리를 정합니다.</span></div>
+<div class="tool-guide-card"><strong>입주 후 2주 · 수평과 환기</strong><span>프레임 수평 0.5° 이내와 벽 간격 5cm를 확인하고, 하루 2~3회 환기와 침실 습도 45~55% 루틴을 잡습니다.</span></div>
+</div>
+<div class="tool-guide-grid" style="margin-top:12px">
+<a class="tool-guide-card" href="../humidifier-dehumidifier-size/index.html"><strong>방 크기별 가습기·제습기 용량 계산기</strong><span>입주 후 습도 관리에 필요한 하루 용량과 가동시간을 방 면적으로 계산해 보세요.</span></a>
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 자가진단</strong><span>이사 간 집에 결로·곰팡이 징후가 있다면 6문항으로 위험 등급을 먼저 확인하세요.</span></a>
+<a class="tool-guide-card" href="../replace-check/index.html"><strong>매트리스·프레임 교체 시기 1분 체크</strong><span>옮길 침대의 교체 신호가 궁금하다면 6문항 체크로 먼저 확인해 보세요.</span></a>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "ssl_movein_bed_checklist_v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".mc-item input[type=checkbox]"));
+  var dateInput = document.getElementById("mcDate");
+  var ddayEl = document.getElementById("mcDday");
+  var hintEl = document.getElementById("mcPhaseHint");
+  var fillEl = document.getElementById("mcProgressFill");
+  var barEl = document.getElementById("mcProgress");
+  var textEl = document.getElementById("mcProgressText");
+  var savedEl = document.getElementById("mcSaved");
+  var printMeta = document.getElementById("mcPrintMeta");
+  var phases = Array.prototype.slice.call(document.querySelectorAll(".mc-phase"));
+  if (!dateInput || !boxes.length) return;
+  var TOTAL = boxes.length;
+  var state = { date: "", checked: {} };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (data && typeof data === "object") {
+        if (typeof data.date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(data.date)) state.date = data.date;
+        if (data.checked && typeof data.checked === "object") state.checked = data.checked;
+      }
+    } catch (e) {}
+  }
+  function save(stamp) {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    var d = new Date();
+    var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2);
+    savedEl.textContent = (stamp ? "저장됨 " : "자동 저장 ") + hh + ":" + mm + " · 이 브라우저에만 저장";
+  }
+  function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function parseDate(s) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return null;
+    var p = s.split("-");
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    d.setHours(0, 0, 0, 0);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function updateDday() {
+    var md = parseDate(state.date);
+    phases.forEach(function (ph) { ph.classList.remove("is-current"); });
+    if (!md) {
+      ddayEl.textContent = "날짜를 입력해 주세요";
+      ddayEl.className = "mc-dday";
+      hintEl.textContent = "이사 날짜를 넣으면 지금 확인하면 좋은 단계를 표시해 드려요.";
+      return;
+    }
+    var days = Math.round((md - today0()) / 86400000);
+    var label, cur, hint;
+    if (days > 1) {
+      label = "D-" + days; cur = "d7";
+      hint = "이사까지 " + days + "일 남았어요. 지금은 D-7 준비 단계를 차례로 점검해 보세요.";
+    } else if (days === 1) {
+      label = "D-1"; cur = "d1";
+      hint = "내일이 이사날이에요. D-1 단계의 부품 정리와 새 집 환경 준비를 확인해 보세요.";
+    } else if (days === 0) {
+      label = "D-DAY"; cur = "d1";
+      hint = "오늘이 이사·입주일이에요. D-1 단계를 마무리하고 입주 후 2주 항목을 이어서 확인하세요.";
+    } else if (days >= -14) {
+      label = "D+" + Math.abs(days); cur = "d14";
+      hint = "입주 후 " + Math.abs(days) + "일째예요. 지금은 입주 후 2주 단계를 확인해 보세요.";
+    } else {
+      label = "입주 후 " + Math.abs(days) + "일"; cur = "d14";
+      hint = "입주 후 2주가 지났어요. 마지막 단계 항목을 천천히 확인해 보세요.";
+    }
+    ddayEl.textContent = label;
+    ddayEl.className = "mc-dday is-set" + (days < 0 ? " is-after" : "");
+    hintEl.textContent = hint;
+    phases.forEach(function (ph) { if (ph.getAttribute("data-phase") === cur) ph.classList.add("is-current"); });
+  }
+  function updateProgress() {
+    var done = 0;
+    var byPhase = {};
+    boxes.forEach(function (cb) {
+      var ph = cb.getAttribute("data-phase") || "";
+      if (!byPhase[ph]) byPhase[ph] = { done: 0, total: 0 };
+      byPhase[ph].total += 1;
+      var checked = !!state.checked[cb.getAttribute("data-item")];
+      cb.checked = checked;
+      var item = cb.closest ? cb.closest(".mc-item") : null;
+      if (item) item.classList.toggle("is-done", checked);
+      if (checked) { done += 1; byPhase[ph].done += 1; }
+    });
+    var pct = TOTAL ? Math.round(done / TOTAL * 100) : 0;
+    fillEl.style.width = pct + "%";
+    barEl.setAttribute("aria-valuenow", String(pct));
+    textEl.textContent = done + " / " + TOTAL + " 완료 (" + pct + "%)";
+    phases.forEach(function (ph) {
+      var id = ph.getAttribute("data-phase");
+      var el = document.getElementById("mcCount-" + id);
+      var b = byPhase[id] || { done: 0, total: 0 };
+      if (el) el.textContent = b.done + "/" + b.total;
+    });
+    if (printMeta) printMeta.textContent = "이사일: " + (state.date || "—") + " · 진행률: " + done + " / " + TOTAL;
+  }
+
+  dateInput.addEventListener("change", function () {
+    state.date = dateInput.value || "";
+    save(true);
+    updateDday();
+    updateProgress();
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_checklist", { tool_name: "movein_bed_checklist", action: "date_set" }); } catch (e) {}
+  });
+  boxes.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      var k = cb.getAttribute("data-item");
+      if (cb.checked) state.checked[k] = true; else delete state.checked[k];
+      save(false);
+      updateProgress();
+      try { if (typeof window.gtag === "function" && cb.checked) window.gtag("event", "tool_checklist", { tool_name: "movein_bed_checklist", action: "check_item", item: k }); } catch (e) {}
+    });
+  });
+  document.getElementById("mcPrint").addEventListener("click", function () { updateProgress(); window.print(); });
+  document.getElementById("mcReset").addEventListener("click", function () {
+    if (!window.confirm("저장된 이사 날짜와 체크 상태를 모두 지울까요?")) return;
+    state = { date: "", checked: {} };
+    dateInput.value = "";
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    savedEl.textContent = "체크 상태는 이 브라우저에만 저장됩니다";
+    updateDday();
+    updateProgress();
+    document.getElementById("mcCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  window.addEventListener("beforeprint", updateProgress);
+
+  load();
+  dateInput.value = state.date;
+  updateDday();
+  updateProgress();
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{TOTAL}}", str(total_items))
+            .replace("{{PHASES}}", phases)
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+
+    description = (
+        "이사·입주 D-day 침대 체크리스트. 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별로 "
+        "프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽과 5cm 이상 간격, 환기·습도 등 15개 항목을 보여주고 "
+        "체크 상태를 브라우저에 자동 저장합니다. 인쇄·PDF 저장용 레이아웃과 무료 방문 점검 신청을 함께 제공합니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=MOVEIN_URL,
+        name="이사·입주 D-day 침대 체크리스트",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="이사·입주 D-day 침대 체크리스트",
+    )
+    html_doc = page_shell(
+        title="이사·입주 D-day 침대 체크리스트 | " + SITE_TITLE,
+        description=description,
+        canonical=MOVEIN_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="이사·입주 D-day 침대 체크리스트">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-movein-checklist",
+    )
+    out_dir = ROOT / "movein-bed-checklist"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 5탄 — 방 크기별 가습기·제습기 용량·가동시간 계산기 (/humidifier-dehumidifier-size/)
+# ---------------------------------------------------------------------------
+SIZE_FAQS = [
+    {"q": "권장 용량과 가동시간은 어떻게 계산하나요?",
+     "a": "방 부피(면적 × 천장 높이)와 실내 온도에서 현재·목표 습도의 절대습도 차이를 마그누스 근사식으로 구합니다. 여기에 공기 교체 횟수(회/h)와 여유율 1.2배를 곱해 하루 필요 가습·제습량(L/일)을 내고, 가습기는 취침 8시간 기준의 시간당 가습량(mL/h)을, 제습기는 실내 온도 보정을 거친 제품 표기 용량(L/일)을 표준 용량 단계에서 고릅니다."},
+    {"q": "평과 ㎡는 어떻게 바꾸나요?",
+     "a": "1평 = 3.3058㎡입니다. 계산기의 ㎡·평 버튼을 누르면 입력한 면적이 자동으로 환산됩니다. 예를 들어 15㎡는 약 4.5평입니다."},
+    {"q": "제습기 표기 용량(L/일)과 계산 결과가 다른 이유는 무엇인가요?",
+     "a": "제품에 적힌 제습량은 일반적으로 27℃·60% 표준 조건에서 잰 값이라, 실내 온도가 낮으면 실제 제습량이 줄어듭니다. 계산기는 22℃ 이하 ×1.8, 23~25℃ ×1.5, 26℃ 이상 ×1.0으로 보정해 권장 표기 용량을 잡았습니다. 제품 방식(컴프레서·제습제)에 따라 차이가 크므로 상품 표기 조건을 함께 확인해 주세요."},
+    {"q": "가습기 표기 mL/h는 무엇인가요?",
+     "a": "가습기가 한 시간에 내보내는 물의 양(시간당 가습량)입니다. 계산 결과의 '권장 제품 표기 용량' 이상인 제품을 고르면, 하루 권장 가동시간 안에 필요한 수분을 채울 수 있습니다."},
+    {"q": "하루 가동시간은 어떻게 활용하나요?",
+     "a": "권장 용량의 제품으로 하루 필요량을 채우는 데 걸리는 시간입니다. 가습기는 취침 30~60분 전에 켜서 8시간 안팎, 제습기는 목표 습도까지 연속 가동한 뒤 자동 습도 조절로 50~55%에서 멈추도록 설정하는 것을 권장합니다. 온습도계로 실제 습도를 확인하며 조절하세요."},
+    {"q": "입력한 값은 저장되거나 전송되나요?",
+     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. 브라우저를 닫으면 사라집니다."},
+]
+
+
+def build_size_calculator(posts):
+    """방 크기별 가습기·제습기 용량·가동시간 계산기 (/humidifier-dehumidifier-size/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    faqs = SIZE_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in (
+        "winter-heating-dry-bedroom-humidity-40-50",
+        "bedroom-humidity-air-quality",
+        "uijeongbu-apartment-winter-condensation",
+    ) if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    disclosure = CTA.get("affiliate_disclosure", "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.")
+    humid_link = CTA.get("coupang_humidifier_url", "https://link.coupang.com/a/jLPQFFe4aW")
+    dehumid_link = CTA.get("coupang_dehumidifier_url", "https://link.coupang.com/a/jLPznahtCe")
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">방 크기별 가습기·제습기 용량 계산기</li></ol>
+</nav>
+
+<div class="container tool-disclosure-wrap"><p class="affiliate-disclosure">{{DISCLOSURE}}</p></div>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 4탄</span>
+<h1>방 크기별<br>가습기·제습기 용량 계산기</h1>
+<p class="lead">방 면적(평·㎡), 천장 높이, 실내 온도, 현재·목표 습도를 넣으면 <strong>하루 필요 가습·제습량(L/일)</strong>과 <strong>권장 제품 용량(mL/h · L/일)</strong>, <strong>하루 가동시간</strong>을 바로 계산해요.</p>
+<ul class="tool-facts"><li>6개 입력 · 약 20초</li><li>평 ↔ ㎡ 전환</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#szCard">바로 계산하기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="방 면적과 습도 게이지, 가습 방울과 제습 표시를 표현한 일러스트">
+<title>방 크기별 가습기·제습기 용량 계산기 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="24" y="34" width="180" height="150" rx="14" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2"/>
+<line x1="84" y1="34" x2="84" y2="184" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="144" y1="34" x2="144" y2="184" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="24" y1="84" x2="204" y2="84" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<line x1="24" y1="134" x2="204" y2="134" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".5"/>
+<text x="114" y="116" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ig-blue)">15㎡</text>
+<text x="114" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">≈ 4.5평 · 천장 2.4m</text>
+<text x="114" y="162" text-anchor="middle" font-size="10" fill="var(--ink-3)">바닥 면적 × 천장 높이 = 방 부피</text>
+<rect x="224" y="34" width="112" height="150" rx="16" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+<text x="280" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">목표 습도 45~55%</text>
+<rect x="240" y="68" width="80" height="16" rx="8" fill="var(--bg-2)"/>
+<rect x="240" y="68" width="36" height="16" rx="8" fill="var(--ig-blue)"/>
+<rect x="276" y="68" width="20" height="16" rx="4" fill="var(--ig-accent)"/>
+<text x="258" y="102" text-anchor="middle" font-size="10" fill="var(--ink-3)">지금 30%</text>
+<text x="300" y="102" text-anchor="middle" font-size="10" fill="var(--ink-3)">목표 45%</text>
+<g fill="var(--ig-blue)">
+<path d="M252 122c0-7 5.5-13 5.5-13s5.5 6 5.5 13a5.5 5.5 0 0 1-11 0z"/>
+<path d="M276 128c0-5 4-9 4-9s4 4 4 9a4 4 0 0 1-8 0z"/>
+</g>
+<text x="266" y="160" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">가습 mL/h</text>
+<text x="300" y="160" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">제습 L/일</text>
+<rect x="24" y="200" width="312" height="44" rx="12" fill="var(--ig-accent-soft)"/>
+<text x="180" y="219" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ig-accent)">면적 · 천장고 · 현재/목표 습도 → 권장 용량</text>
+<text x="180" y="236" text-anchor="middle" font-size="10" fill="var(--ink-2)">하루 필요량(L/일) · 하루 가동시간(시간)</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<div class="tool-card" id="szCard">
+<div class="tool-card-top"><h2>우리 방 조건 입력</h2><span>ROOM SIZE · 20초</span></div>
+<form id="szForm" class="hc-form" novalidate>
+<div class="hc-field">
+<label for="szArea">방 면적</label>
+<div class="sz-area-row">
+<div class="hc-input-wrap"><input id="szArea" name="szArea" type="number" inputmode="decimal" min="0.5" max="400" step="0.1" value="15"><span id="szAreaUnit">㎡</span></div>
+<div class="sz-unit-toggle" role="group" aria-label="면적 단위">
+<button type="button" class="sz-unit-btn is-active" data-unit="m2" aria-pressed="true">㎡</button>
+<button type="button" class="sz-unit-btn" data-unit="pyeong" aria-pressed="false">평</button>
+</div>
+</div>
+</div>
+<div class="hc-field">
+<label for="szCeil">천장 높이</label>
+<div class="hc-input-wrap"><input id="szCeil" name="szCeil" type="number" inputmode="decimal" min="2" max="4" step="0.1" value="2.4"><span>m</span></div>
+</div>
+<div class="hc-field">
+<label for="szTemp">실내 온도</label>
+<div class="hc-input-wrap"><input id="szTemp" name="szTemp" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="21"><span>℃</span></div>
+</div>
+<div class="hc-field">
+<label for="szCur">현재 습도</label>
+<div class="hc-input-wrap"><input id="szCur" name="szCur" type="number" inputmode="numeric" min="10" max="100" step="1" value="30"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="szTarget">목표 습도</label>
+<div class="hc-input-wrap"><input id="szTarget" name="szTarget" type="number" inputmode="numeric" min="20" max="80" step="1" value="45"><span>%</span></div>
+</div>
+<div class="hc-field">
+<label for="szAch">공기 교체(틈새·환기)</label>
+<select id="szAch" name="szAch"><option value="0.3">낮음 — 문 닫힘, 틈새 적음 (0.3회/h)</option><option value="0.5" selected>보통 — 일반 침실 (0.5회/h)</option><option value="0.8">잦음 — 환기 자주 (0.8회/h)</option></select>
+</div>
+<div class="hc-actions"><button type="submit" class="btn btn-primary" id="szCalcBtn">용량·가동시간 계산하기</button><button type="button" class="btn btn-ghost btn-sm" id="szReset">초기화</button></div>
+</form>
+<p class="rc-hint" id="szHint" hidden></p>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 결과는 일반적인 환경 관리 참고 자료이며, 제품 표기 용량·조건은 상품 페이지에서 확인해 주세요.</p>
+</div>
+
+<div class="tool-result" id="szResult" hidden aria-live="polite" data-level="humid">
+<span class="eyebrow">계산 결과</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="szBadge">가습 필요</span><span class="tool-score">방 부피 <strong id="szVolume">36 ㎥</strong></span></div>
+<h2 id="szTitle" tabindex="-1">결과</h2>
+<p id="szDesc"></p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>하루 필요량</span><strong id="szM1">1.4 L/일</strong><small>물 무게 기준 (1L ≈ 1kg)</small></div>
+<div class="hc-metric"><span>권장 제품 표기 용량</span><strong id="szM2">200 mL/h</strong><small id="szM2Sub">가습기 표기 · 시간당 가습량</small></div>
+<div class="hc-metric"><span>하루 가동시간</span><strong id="szM3">7.1시간</strong><small id="szM3Sub">권장 용량 기준</small></div>
+<div class="hc-metric"><span>절대습도 차이</span><strong id="szM4">2.7 g/㎥</strong><small id="szM4Sub">30% → 45% · 21℃</small></div>
+</div>
+<p class="hc-detail" id="szDetail"></p>
+<h3 class="tool-sub">지금 바로 실천할 팁</h3>
+<ol class="tool-tips" id="szTips"></ol>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-ghost btn-sm" id="szCopy">결과 복사하기</button>
+<a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기 →</a>
+<a class="btn btn-ghost btn-sm" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 →</a>
+</div>
+</div>
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">계산 결과에 맞춰 비교해 볼 수 있는 제품</p>
+<ul class="affiliate-list">
+<li id="affHumid"><a href="{{HUMID_LINK}}" target="_blank" rel="noopener sponsored">침실 가습기</a><span>가습 모드 — 제품 표기 시간당 가습량(mL/h)을 확인하세요.</span></li>
+<li id="affDehumid"><a href="{{DEHUMID_LINK}}" target="_blank" rel="noopener sponsored">가정용 제습기</a><span>제습 모드 — 제품 표기 하루 제습량(L/일)과 표준 조건을 확인하세요.</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다. 제품의 표기 용량·표준 조건·가동 조건은 상품 페이지에서 확인해 주세요.</p>
+</aside>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>침실 습도가 계속 안 잡히면, 현장에서 함께 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 계산합니다</h2>
+<div class="tool-formula">
+<p><strong>1) 절대습도(g/㎥):</strong> <code>AH = 216.7 × (RH ÷ 100) × e_s(T) ÷ (273.15 + T)</code>, <code>e_s(T) = 6.112 × exp(17.62T ÷ (243.12 + T))</code> — 실내 온도 T(℃)에서 공기 1㎥에 든 수증기 양을 마그누스 근사식으로 구합니다.</p>
+<p><strong>2) 방 부피(㎥):</strong> <code>면적(㎡) × 천장 높이(m)</code> — 1평 = 3.3058㎡.</p>
+<p><strong>3) 하루 필요량(L/일):</strong> <code>|AH목표 − AH현재| × 부피 × 공기 교체(회/h) × 24 × 1.2(여유) ÷ 1000</code> — 현재와 같은 습도를 유지하면서 목표까지 올리거나 내리는 데 하루 필요한 물의 양입니다.</p>
+<p><strong>4) 가습기 권장 용량(mL/h):</strong> 하루 필요량을 취침 8시간 기준으로 나눈 값 이상인 표준 단계(150·200·300·400·500·700·1000·1500 mL/h)에서 고르고, 하루 가동시간은 <code>하루 필요량(mL) ÷ 용량(mL/h)</code>으로 계산합니다.</p>
+<p><strong>5) 제습기 권장 용량(L/일):</strong> 제품 표기 제습량은 일반적으로 27℃·60% 표준 조건 기준이라 실내 온도가 낮으면 실제 제습량이 줄어듭니다. 22℃ 이하 ×1.8, 23~25℃ ×1.5, 26℃ 이상 ×1.0으로 보정한 값 이상인 표준 단계(5·10·12·16·20·25·30 L/일)에서 고르고, 하루 가동시간은 <code>24 × 하루 필요량 ÷ (표기 용량 ÷ 보정 계수)</code>로 계산합니다.</p>
+<p>※ 공기 교체 횟수는 문을 닫은 침실 기준 기본 0.5회/h로 가정했습니다. 실제 집의 기밀도·바깥 날씨·실내 빨래 같은 습기 원인에 따라 차이가 날 수 있으므로, 온습도계로 45~55%를 확인하며 조절하세요.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../humidity-calc/index.html"><strong>겨울 침실 적정 습도·환기 계산기</strong><span>실내·바깥 온도와 창 결로 여부로 목표 습도와 하루 환기 횟수를 계산해 보세요.</span></a>
+<a class="tool-guide-card" href="../movein-bed-checklist/index.html"><strong>이사·입주 D-day 침대 체크리스트</strong><span>입주 첫 2주 환기·습도 45~55% 루틴을 단계별 체크리스트로 챙겨 보세요.</span></a>
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 자가진단</strong><span>결로·곰팡이 징후가 있다면 6문항으로 위험 등급과 실천 팁을 먼저 확인하세요.</span></a>
+</div>
+</div>
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("szForm");
+  var result = document.getElementById("szResult");
+  if (!form || !result) return;
+  var area = document.getElementById("szArea");
+  var areaUnit = document.getElementById("szAreaUnit");
+  var ceilH = document.getElementById("szCeil");
+  var tempIn = document.getElementById("szTemp");
+  var curIn = document.getElementById("szCur");
+  var tgtIn = document.getElementById("szTarget");
+  var achSel = document.getElementById("szAch");
+  var hint = document.getElementById("szHint");
+  var unitBtns = Array.prototype.slice.call(document.querySelectorAll(".sz-unit-btn"));
+  var affHumid = document.getElementById("affHumid");
+  var affDehumid = document.getElementById("affDehumid");
+  var PYEONG = 3.3058;
+  var HUM_TIERS = [150, 200, 300, 400, 500, 700, 1000, 1500];
+  var DEH_TIERS = [5, 10, 12, 16, 20, 25, 30];
+  var unit = "m2";
+  var last = null;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function ah(t, rh) { return 216.7 * (rh / 100) * es(t) / (273.15 + t); }
+  function fmt(n, d) { return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function trimNum(n) { return String(Math.round(n * 10) / 10); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+  function dehFactor(t) { if (t <= 22) return 1.8; if (t <= 25) return 1.5; return 1.0; }
+  function pickHumTier(need) {
+    for (var i = 0; i < HUM_TIERS.length; i++) { if (HUM_TIERS[i] >= need) return HUM_TIERS[i]; }
+    return Math.ceil(need / 100) * 100;
+  }
+  function pickDehTier(need) {
+    for (var i = 0; i < DEH_TIERS.length; i++) { if (DEH_TIERS[i] >= need) return DEH_TIERS[i]; }
+    return Math.ceil(need / 5) * 5;
+  }
+
+  unitBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("data-unit");
+      if (!next || next === unit) return;
+      var raw = parseFloat(area.value);
+      if (isFinite(raw)) {
+        var conv = next === "pyeong" ? raw / PYEONG : raw * PYEONG;
+        area.value = fmt(conv, 1);
+      }
+      unit = next;
+      areaUnit.textContent = unit === "pyeong" ? "평" : "㎡";
+      unitBtns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!result.hidden) compute(false);
+    });
+  });
+
+  function compute(scroll) {
+    var rawArea = clamp(num(area.value, unit === "pyeong" ? 4.5 : 15), 0.5, 400);
+    var areaM2 = clamp(unit === "pyeong" ? rawArea * PYEONG : rawArea, 1, 300);
+    var ceil = clamp(num(ceilH.value, 2.4), 2, 4);
+    var t = clamp(num(tempIn.value, 21), 5, 35);
+    var cur = clamp(Math.round(num(curIn.value, 30)), 10, 100);
+    var target = clamp(Math.round(num(tgtIn.value, 45)), 20, 80);
+    var ach = num(achSel.value, 0.5);
+    if (!(ach > 0)) ach = 0.5;
+    ceilH.value = trimNum(ceil); tempIn.value = trimNum(t); curIn.value = String(cur); tgtIn.value = String(target);
+
+    var mode = target > cur ? "humid" : (target < cur ? "dehumid" : "same");
+    var vol = areaM2 * ceil;
+    var ahCur = ah(t, cur), ahTgt = ah(t, target);
+    var diff = Math.abs(ahTgt - ahCur);
+
+    if (mode === "same" || diff < 0.05) {
+      result.hidden = true;
+      hint.hidden = false;
+      hint.textContent = "현재 습도와 목표 습도가 같아 계산할 가습·제습량이 없습니다. 목표 습도를 현재와 다르게 입력해 주세요.";
+      return;
+    }
+    hint.hidden = true;
+
+    var dailyL = diff * vol * ach * 24 * 1.2 / 1000;
+    var dailyMl = dailyL * 1000;
+    var pyeong = areaM2 / PYEONG;
+    var badge, title, desc, m2, m2sub, runTxt, tips, detail;
+
+    if (mode === "humid") {
+      var needHour = dailyMl / 8;
+      var humTier = pickHumTier(needHour);
+      var runHours = dailyMl / humTier;
+      badge = "가습 필요";
+      title = "가습 모드 — 하루 약 " + fmt(dailyL, 1) + " L를 보충하면 돼요";
+      desc = fmt(areaM2, 1) + "㎡(" + fmt(pyeong, 1) + "평) · 천장 " + fmt(ceil, 1) + "m · 실내 " + trimNum(t) + "℃ 기준으로 현재 " + cur + "%에서 목표 " + target + "%까지 올리는 데 하루 약 " + fmt(dailyL, 1) + " L의 수분이 필요합니다. 시간당 " + humTier + " mL/h 가습기라면 하루 약 " + fmt(Math.min(runHours, 24), 1) + "시간 가동으로 채울 수 있어요.";
+      m2 = humTier + " mL/h";
+      m2sub = "가습기 표기 · 시간당 가습량";
+      runTxt = fmt(Math.min(runHours, 24), 1) + "시간";
+      detail = "방 부피 " + fmt(vol, 1) + "㎥ · 절대습도 " + fmt(ahCur, 1) + " → " + fmt(ahTgt, 1) + " g/㎥ (차이 " + fmt(diff, 1) + " g/㎥) · 공기 교체 " + ach + "회/h · 여유율 1.2배 · 실내 " + trimNum(t) + "℃ · 1평=3.3058㎡ 가정.";
+      tips = [
+        { t: "가습기는 벽·가전에서 30cm, 코에서 2m 이상", b: "평평한 곳에 두고 미스트가 벽·가구·베개에 직접 닿지 않게 하세요. 바닥에서 1m 안팎 높이가 방 전체 습도를 고르게 합니다." },
+        { t: "물은 매일 갈고 물통은 주 1~2회 세척", b: "물통과 진동자는 이틀에 한 번 헹구고 주 1회 중성세제로 세척한 뒤 3회 이상 헹구세요. 살균제·방향제는 넣지 않습니다." },
+        { t: "45~55%를 넘기지 않게 자동 정지 활용", b: "습도가 55%를 넘으면 집먼지진드기·곰팡이가 번식하기 쉬워요. 온습도계로 확인하며 45~55%에서 멈추도록 설정하세요." }
+      ];
+      if (target > 55) tips.unshift({ t: "목표 습도 " + target + "%는 55%를 넘어요", b: "침실 습도는 45~55%를 권장합니다. 55%를 넘으면 집먼지진드기·곰팡이가 번식하기 쉬우니 목표를 50% 안팎으로 낮춰 보세요." });
+      result.setAttribute("data-level", "humid");
+    } else {
+      var factor = dehFactor(t);
+      var factorTxt = fmt(factor, 1);
+      var ratedNeed = dailyL * factor;
+      var dehTier = pickDehTier(ratedNeed);
+      var actualPerDay = dehTier / factor;
+      var runHoursD = 24 * dailyL / actualPerDay;
+      badge = "제습 필요";
+      title = "제습 모드 — 하루 약 " + fmt(dailyL, 1) + " L를 빼면 돼요";
+      desc = fmt(areaM2, 1) + "㎡(" + fmt(pyeong, 1) + "평) · 천장 " + fmt(ceil, 1) + "m · 실내 " + trimNum(t) + "℃ 기준으로 현재 " + cur + "%에서 목표 " + target + "%까지 낮추는 데 하루 약 " + fmt(dailyL, 1) + " L의 제습이 필요합니다. " + dehTier + " L/일 제품(실내 " + trimNum(t) + "℃ 보정 ×" + factorTxt + ")이라면 " + (runHoursD >= 23.5 ? "하루 종일(24시간) 연속 가동" : "하루 약 " + fmt(runHoursD, 1) + "시간 가동") + "이 기준이에요.";
+      m2 = dehTier + " L/일";
+      m2sub = "제품 표기 기준(27℃·60%) · 보정 ×" + factorTxt;
+      runTxt = runHoursD >= 23.5 ? "24시간 연속" : fmt(runHoursD, 1) + "시간";
+      detail = "방 부피 " + fmt(vol, 1) + "㎥ · 절대습도 " + fmt(ahCur, 1) + " → " + fmt(ahTgt, 1) + " g/㎥ (차이 " + fmt(diff, 1) + " g/㎥) · 공기 교체 " + ach + "회/h · 여유율 1.2배 · 실내 " + trimNum(t) + "℃ · 1평=3.3058㎡ 가정 · 제습기 온도 보정 ×" + factorTxt + ".";
+      tips = [
+        { t: "문 닫고 목표 습도까지 연속 가동", b: "창문과 방 문을 닫은 상태에서 돌리고, 자동 습도 조절을 50~55%로 맞춰 그 아래로 내려가면 멈추게 하세요." },
+        { t: "물통은 매일 비우고 필터는 2주에 한 번 물 세척", b: "물통을 비우지 않으면 냄새·세균이 생기기 쉬워요. 먼지 필터는 2주에 한 번 물로 씻어 완전히 말린 뒤 끼웁니다." },
+        { t: "실내 빨래·젖은 타월은 치우고 온도는 20~22℃로", b: "습기 원인을 줄이면 제습기 가동시간도 줄어요. 요리·샤워 뒤에는 5~10분 환기하고, 침실 온도는 20~22℃로 유지하세요." }
+      ];
+      if (cur > 60) tips.unshift({ t: "현재 습도 " + cur + "% — 60% 이상은 과습 구간", b: "습도가 60%를 넘으면 곰팡이·집먼지진드기가 번식하기 쉬워요. 먼저 55% 아래로 낮추고, 창틀 물기는 아침에 바로 닦아 주세요." });
+      result.setAttribute("data-level", "dehumid");
+    }
+
+    document.getElementById("szBadge").textContent = badge;
+    document.getElementById("szVolume").textContent = fmt(vol, 0) + " ㎥";
+    document.getElementById("szTitle").textContent = title;
+    document.getElementById("szDesc").textContent = desc;
+    document.getElementById("szM1").textContent = fmt(dailyL, 1) + " L/일";
+    document.getElementById("szM2").textContent = m2;
+    document.getElementById("szM2Sub").textContent = m2sub;
+    document.getElementById("szM3").textContent = runTxt;
+    document.getElementById("szM3Sub").textContent = m2 + " 기준";
+    document.getElementById("szM4").textContent = fmt(diff, 1) + " g/㎥";
+    document.getElementById("szM4Sub").textContent = cur + "% → " + target + "% · " + trimNum(t) + "℃";
+    document.getElementById("szDetail").textContent = detail;
+    document.getElementById("szTips").innerHTML = tips.map(function (tp) {
+      return "<li><strong>" + esc(tp.t) + "</strong><p>" + esc(tp.b) + "</p></li>";
+    }).join("");
+    if (affHumid) affHumid.classList.toggle("is-relevant", mode === "humid");
+    if (affDehumid) affDehumid.classList.toggle("is-relevant", mode === "dehumid");
+
+    last = { mode: mode, badge: badge, dailyL: dailyL, m2: m2, runTxt: runTxt, areaM2: areaM2, pyeong: pyeong, ceil: ceil, t: t, cur: cur, target: target };
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("szTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "humidifier_dehumidifier_size", level: mode }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  document.getElementById("szReset").addEventListener("click", function () {
+    form.reset();
+    unit = "m2";
+    areaUnit.textContent = "㎡";
+    unitBtns.forEach(function (b) {
+      var on = b.getAttribute("data-unit") === "m2";
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    hint.hidden = true; result.hidden = true; last = null;
+    if (affHumid) affHumid.classList.remove("is-relevant");
+    if (affDehumid) affDehumid.classList.remove("is-relevant");
+    document.getElementById("szCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("szCopy").addEventListener("click", function () {
+    if (!last) return;
+    var text = "방 크기별 가습기·제습기 용량 계산 결과\\n· " + last.badge + " — 하루 " + fmt(last.dailyL, 1) + " L 필요\\n· 권장 제품 표기 용량: " + last.m2 + "\\n· 하루 가동시간: " + last.runTxt + "\\n· 방 " + fmt(last.areaM2, 1) + "㎡(" + fmt(last.pyeong, 1) + "평) · 천장 " + fmt(last.ceil, 1) + "m · " + trimNum(last.t) + "℃ · " + last.cur + "% → " + last.target + "%\\n직접 계산해 보기: " + window.location.href.split("?")[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("계산 결과를 복사했습니다."); }, function () { showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("결과 복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  });
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{DISCLOSURE}}", esc(disclosure))
+            .replace("{{HUMID_LINK}}", esc(humid_link))
+            .replace("{{DEHUMID_LINK}}", esc(dehumid_link))
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+
+    description = (
+        "방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 "
+        "하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일), 하루 가동시간을 계산합니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=SIZE_URL,
+        name="방 크기별 가습기·제습기 용량 계산기",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="방 크기별 가습기·제습기 용량 계산기",
+    )
+    html_doc = page_shell(
+        title="방 크기별 가습기·제습기 용량 계산기 | " + SITE_TITLE,
+        description=description,
+        canonical=SIZE_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="방 크기별 가습기·제습기 용량 계산기">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-humidifier-size",
+    )
+    out_dir = ROOT / "humidifier-dehumidifier-size"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
+def run_checks():
+    """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0."""
+    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "templates" not in p.parts)
+    link_re = re.compile(r'''(?:href|src)\s*=\s*"([^"]+)"''', flags=re.I)
+    forbidden = re.compile(r"코웨이|BEREX|베렉스|비렉스|렌탈|의료기기", flags=re.I)
+    errs = []
+    links_checked = 0
+    forbidden_hits = 0
+    script_re = re.compile(r"<script([^>]*)>(.*?)</script>", flags=re.S | re.I)
+    js_blocks = 0
+    js_errors = 0
+    try:
+        import quickjs  # type: ignore
+        js_ctx = quickjs.Context()
+    except Exception:
+        js_ctx = None
+    for path in html_files:
+        text = path.read_text(encoding="utf-8")
+        rel = path.relative_to(ROOT)
+        for m in forbidden.finditer(text):
+            forbidden_hits += 1
+            errs.append("금지어 '%s' — %s" % (m.group(0), rel))
+        for url in link_re.findall(text):
+            url = url.strip()
+            if not url or url.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "#", "//")):
+                continue
+            target = url.split("#", 1)[0].split("?", 1)[0]
+            if not target:
+                continue
+            dest = (ROOT / target.lstrip("/")) if target.startswith("/") else (path.parent / target)
+            dest = dest.resolve()
+            try:
+                dest.relative_to(ROOT.resolve())
+            except ValueError:
+                errs.append("사이트 밖 링크 '%s' — %s" % (url, rel))
+                continue
+            if dest.is_dir():
+                dest = dest / "index.html"
+            links_checked += 1
+            if not dest.exists():
+                errs.append("깨진 링크 '%s' — %s" % (url, rel))
+        if js_ctx is not None:
+            for attrs, script_body in script_re.findall(text):
+                if "src=" in attrs or not script_body.strip():
+                    continue
+                type_m = re.search(r'type\s*=\s*"([^"]+)"', attrs, flags=re.I)
+                if type_m and "javascript" not in type_m.group(1).lower():
+                    continue
+                js_blocks += 1
+                try:
+                    js_ctx.eval("(function(){\n" + script_body + "\n})")
+                except Exception as exc:
+                    js_errors += 1
+                    errs.append("JS 문법 오류 — %s: %s" % (rel, str(exc)[:200]))
+    print("[check] html files: %d" % len(html_files))
+    print("[check] internal links checked: %d — broken %d" % (links_checked, sum(1 for e in errs if "깨진 링크" in e or "사이트 밖" in e)))
+    print("[check] forbidden strings: %d" % forbidden_hits)
+    if js_ctx is not None:
+        print("[check] inline JS blocks: %d — syntax errors %d" % (js_blocks, js_errors))
+    else:
+        print("[check] inline JS blocks: skipped (quickjs 없음)")
+    if errs:
+        for e in errs[:40]:
+            print("  - " + e)
+        if len(errs) > 40:
+            print("  ... 외 %d건" % (len(errs) - 40))
+        print("CHECK FAIL (%d건)" % len(errs))
+        return 1
+    print("CHECK PASS")
+    return 0
+
+
 def build_404():
     body = (
         '<section class="error-page"><div class="container">'
@@ -2495,6 +3429,8 @@ def build_feeds(posts):
         "Allow: /diagnosis/",
         "Allow: /humidity-calc/",
         "Allow: /replace-check/",
+        "Allow: /movein-bed-checklist/",
+        "Allow: /humidifier-dehumidifier-size/",
         "",
     ]
     for agent in ai_agents:
@@ -2526,6 +3462,8 @@ def build_feeds(posts):
         "- [30초 침실 결로·곰팡이 위험도 자가진단](%s/diagnosis/): 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·벽면 곰팡이·침구 눅눅함 6개 문항으로 위험 등급(안심·주의·위험)과 맞춤 실천 팁 3가지를 알려줍니다." % SITE_URL,
         "- [겨울 침실 적정 습도·환기 계산기](%s/humidity-calc/): 실내 온도·현재 상대습도·바깥 기온·창 결로 여부를 넣으면 목표 습도 범위, 이슬점, 하루 권장 환기 횟수·시간을 계산합니다." % SITE_URL,
         "- [매트리스·프레임 교체 시기 1분 체크](%s/replace-check/): 사용 기간·꺼짐·프레임 삐걱·곰팡이·세탁 주기·습도·환기 6문항으로 교체 신호 점수(0~100점)와 먼저 바꿔야 할 쪽(프레임·매트리스·습도 환경)을 알려줍니다." % SITE_URL,
+        "- [이사·입주 D-day 침대 체크리스트](%s/movein-bed-checklist/): 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 보여주고 체크 상태를 브라우저에 저장합니다." % SITE_URL,
+        "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
         "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
         "",
@@ -2545,13 +3483,15 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/diagnosis/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, DIAGNOSIS_UPDATED),
         '<url><loc>%s/humidity-calc/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
         '<url><loc>%s/replace-check/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
+        '<url><loc>%s/movein-bed-checklist/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, MOVEIN_UPDATED),
+        '<url><loc>%s/humidifier-dehumidifier-size/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, SIZE_UPDATED),
     ]
     for p in posts:
         urls.append(
@@ -2649,12 +3589,16 @@ def main():
     build_diagnosis(posts)
     build_humidity_calc(posts)
     build_replace_check(posts)
+    build_movein_checklist(posts)
+    build_size_calculator(posts)
     build_404()
     build_feeds(posts)
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+    if "--check" in sys.argv[1:]:
+        sys.exit(run_checks())
 
 
 if __name__ == "__main__":

@@ -150,6 +150,104 @@
 .tool-related h2 { font-family: var(--font-serif); font-weight: 800; font-size: clamp(1.3rem, 2.6vw, 1.55rem); letter-spacing: -.02em; margin: 0 0 16px; }
 .tool-cta-wrap { margin-top: 34px; }
 
+/* ==========================================================================
+   이사·입주 D-day 침대 체크리스트 (/movein-bed-checklist/)
+   ========================================================================== */
+.mc-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; margin-top: 20px; }
+.mc-date-field { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mc-date-field label { font-size: .86rem; font-weight: 700; color: var(--ink-2); }
+.mc-date-field input { width: 100%; padding: 13px 15px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; }
+.mc-date-field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.mc-dday-box { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); min-width: 132px; }
+.mc-dday-label { font-size: .7rem; font-weight: 800; letter-spacing: .08em; color: var(--ink-3); }
+.mc-dday { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 900; color: var(--ink-3); letter-spacing: -.01em; }
+.mc-dday.is-set { color: var(--accent); }
+.mc-dday.is-after { color: var(--gold); }
+.mc-phase-hint { margin: 12px 0 0; font-size: .84rem; color: var(--ink-2); line-height: 1.65; }
+.mc-progress-wrap { margin-top: 16px; }
+.mc-progress-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; font-size: .82rem; font-weight: 700; color: var(--ink-2); }
+.mc-progress-head strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.mc-progress { height: 14px; margin-top: 6px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
+.mc-progress-fill { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .35s ease; }
+.mc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; }
+.mc-saved { font-size: .76rem; color: var(--ink-3); line-height: 1.5; }
+.mc-print-head { display: none; }
+
+.mc-phase { margin-top: 22px; padding: 18px 22px 16px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--line); box-shadow: var(--shadow-sm); scroll-margin-top: 92px; }
+.mc-phase.is-current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-sm); }
+.mc-phase-head { display: flex; align-items: flex-start; gap: 12px; }
+.mc-phase-badge { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.mc-phase.is-current .mc-phase-badge { background: var(--accent); color: var(--accent-ink); }
+[data-theme="dark"] .mc-phase.is-current .mc-phase-badge { color: #0d1a17; }
+.mc-phase-copy { flex: 1 1 auto; min-width: 0; }
+.mc-phase-copy h3 { margin: 0 0 4px; font-family: var(--font-serif); font-size: 1.05rem; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
+.mc-phase-copy p { margin: 0; font-size: .82rem; line-height: 1.65; color: var(--ink-2); }
+.mc-phase-count { flex-shrink: 0; font-size: .8rem; font-weight: 800; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mc-phase.is-current .mc-phase-count { color: var(--accent); }
+.mc-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.mc-item { margin: 0; }
+.mc-label { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1.5px solid var(--line); cursor: pointer; transition: border-color .15s, background-color .15s; }
+.mc-label:hover { border-color: var(--accent); }
+.mc-label input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.mc-box { flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 2px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; transition: background-color .15s, border-color .15s; }
+.mc-box::after { content: ""; width: 10px; height: 5px; border-left: 2.5px solid var(--accent-ink); border-bottom: 2.5px solid var(--accent-ink); transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .15s ease; }
+[data-theme="dark"] .mc-box::after { border-color: #0d1a17; }
+.mc-label input:checked + .mc-box { background: var(--accent); border-color: var(--accent); }
+.mc-label input:checked + .mc-box::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+.mc-label input:focus-visible + .mc-box { outline: 3px solid var(--accent); outline-offset: 3px; }
+.mc-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mc-item-title { font-size: .92rem; font-weight: 700; line-height: 1.55; color: var(--ink); }
+.mc-item-desc { font-size: .8rem; line-height: 1.65; color: var(--ink-3); }
+.mc-item.is-done .mc-label { background: var(--accent-soft); border-color: var(--accent); }
+.mc-item.is-done .mc-item-title { text-decoration: line-through; color: var(--ink-2); }
+
+@media print {
+  .page-movein-checklist .site-header, .page-movein-checklist .site-footer,
+  .page-movein-checklist .tool-breadcrumb, .page-movein-checklist .tool-hero,
+  .page-movein-checklist .mc-actions, .page-movein-checklist .tool-guide,
+  .page-movein-checklist .tool-faq, .page-movein-checklist .tool-cta-wrap, .page-movein-checklist .tool-related,
+  .page-movein-checklist .tool-result--cta, .page-movein-checklist .skip-link,
+  .page-movein-checklist #ctaDialog, .page-movein-checklist .toast { display: none !important; }
+  .page-movein-checklist .tool-section { padding: 0 !important; }
+  .page-movein-checklist .tool-card { box-shadow: none; border: 0; padding: 0; }
+  .page-movein-checklist .mc-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid #222; font-size: 12pt; }
+  .page-movein-checklist .mc-print-head span { font-size: 10pt; font-weight: 700; }
+  .page-movein-checklist .mc-phase { break-inside: avoid; page-break-inside: avoid; border: 1px solid #999; box-shadow: none; margin-top: 12px; padding: 10px 12px; }
+  .page-movein-checklist .mc-phase.is-current { box-shadow: none; }
+  .page-movein-checklist .mc-list { gap: 4px; }
+  .page-movein-checklist .mc-label { break-inside: avoid; page-break-inside: avoid; padding: 6px 8px; }
+  .page-movein-checklist .mc-box, .page-movein-checklist .mc-phase-badge, .page-movein-checklist .mc-progress-fill, .page-movein-checklist .mc-item.is-done .mc-label { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-movein-checklist .mc-item-desc { display: none; }
+}
+
+/* ==========================================================================
+   방 크기별 가습기·제습기 용량 계산기 (/humidifier-dehumidifier-size/)
+   ========================================================================== */
+.tool-result[data-level="humid"] { --level: #3c6e9f; --level-soft: #d9e6f2; --level-ink: #2f5c86; }
+[data-theme="dark"] .tool-result[data-level="humid"] { --level: #86add6; --level-soft: #22323f; --level-ink: #a9c6e6; }
+.tool-result[data-level="dehumid"] { --level: var(--gold); --level-soft: var(--gold-soft); --level-ink: #8a641e; }
+[data-theme="dark"] .tool-result[data-level="dehumid"] { --level-ink: #e3bd78; }
+.sz-area-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.sz-area-row .hc-input-wrap { flex: 1 1 120px; min-width: 0; }
+.sz-unit-toggle { display: inline-flex; flex-shrink: 0; padding: 3px; border-radius: 14px; background: var(--surface-2); border: 1.5px solid var(--line-strong); }
+.sz-unit-btn { min-width: 44px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: inherit; font-size: .86rem; font-weight: 800; cursor: pointer; }
+.sz-unit-btn.is-active { background: var(--accent); color: var(--accent-ink); }
+[data-theme="dark"] .sz-unit-btn.is-active { color: #0d1a17; }
+.sz-unit-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Coupang partners disclosure / box inside tool pages ---------- */
+.tool-disclosure-wrap { padding-top: 4px; }
+.tool-page .affiliate-disclosure { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-3); font-size: .8rem; line-height: 1.6; }
+.tool-page .affiliate-box { margin: 22px 0 0; padding: 20px 22px 16px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.tool-page .affiliate-box-title { margin: 0 0 10px; font-family: var(--font-serif); font-weight: 800; font-size: 1.02rem; line-height: 1.45; color: var(--ink); letter-spacing: -.01em; }
+.tool-page ul.affiliate-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.tool-page ul.affiliate-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; padding: 11px 14px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--line); font-size: .93rem; line-height: 1.6; }
+.tool-page ul.affiliate-list li.is-relevant { border-color: var(--accent); background: var(--accent-soft); }
+.tool-page ul.affiliate-list a { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tool-page ul.affiliate-list li.is-relevant a::after { content: " · 이번 계산 결과에 맞는 쪽"; font-size: .78rem; font-weight: 700; color: var(--accent); }
+.tool-page ul.affiliate-list span { color: var(--ink-3); font-size: .83rem; }
+.tool-page .affiliate-box-note { margin: 0; font-size: .76rem; line-height: 1.55; color: var(--ink-3); }
+
 @media (max-width: 760px) {
   .tool-hero-grid { grid-template-columns: 1fr; gap: 24px; }
   .tool-hero-art { max-width: 360px; margin-inline: auto; }
@@ -160,6 +258,10 @@
   .tool-card, .tool-result { padding: 22px 18px 20px; border-radius: 20px; }
   .rc-bar-row { grid-template-columns: 78px 1fr 42px; }
   .rc-priority { flex-direction: column; gap: 8px; padding: 16px; }
+  .mc-phase { padding: 16px 14px 14px; border-radius: 18px; }
+  .mc-phase-head { flex-wrap: wrap; }
+  .mc-phase-count { margin-left: auto; }
+  .tool-page .affiliate-box { padding: 16px 16px 13px; border-radius: 18px; }
 }
 @media (max-width: 420px) {
   .hc-metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
