@@ -501,8 +501,11 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 760px) {
   .container, .container--narrow { width: min(100% - 32px, 1120px); }
   .header-inner { min-height: 64px; gap: 10px; }
-  .brand-text strong { font-size: .92rem; }
+  .brand { flex-shrink: 1; min-width: 0; }
+  .brand-text { min-width: 0; }
+  .brand-text strong { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-text small { display: none; }
+  .header-actions { flex-shrink: 0; }
   .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
   .site-nav { position: fixed; left: 0; right: 0; top: 64px; flex-direction: column; align-items: stretch; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; gap: 2px; box-shadow: var(--shadow-md); display: none; margin-left: 0; }
   .site-header.nav-open .site-nav { display: flex; }
@@ -518,6 +521,7 @@ button { font: inherit; cursor: pointer; }
   .about-preview { grid-template-columns: 1fr; gap: 22px; }
   .cta-inner { grid-template-columns: 1fr; gap: 18px; }
   .cta-banner { padding: 26px 22px; border-radius: 22px; }
+  .cta-banner .btn-cta { white-space: normal; text-align: center; }
   .cta-action { align-items: flex-start; }
   .post-title { letter-spacing: -.02em; }
   .prose { font-size: 1.02rem; line-height: 1.85; }
