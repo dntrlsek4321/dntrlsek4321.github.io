@@ -10,6 +10,8 @@ cover_word: "수평과 통기성"
 order: 3
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 이 글에서 다루는 것
 > 매트리스를 바꿔도 아침이 개운하지 않을 때 먼저 확인해야 할 **프레임의 수평**, **통기성**, **구조**를 순서대로 짚어 봅니다. 맨 아래에는 집에서 10분이면 끝나는 자가 점검 7단계를 정리했습니다.
 
@@ -222,6 +224,16 @@ order: 3
 **매트리스는 프레임 위에서 삽니다.** 프레임이 수평이고 숨 쉴 수 있을 때, 좋은 매트리스도 비로소 제 역할을 합니다.
 
 프레임 수평과 갈빗대를 점검한 뒤에도 꺼짐이 남는다면 [매트리스·프레임 교체 시기 1분 체크](../replace-check/index.html)로 교체 신호를 확인해 보세요.
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPC9hEZ9o" target="_blank" rel="noopener sponsored">침구 청소기</a><span>매트리스 틈 먼지·집먼지진드기 관리용</span></li>
+<li><a href="https://link.coupang.com/a/jLPAAvHjpY" target="_blank" rel="noopener sponsored">알러지케어 방수 매트리스 커버</a><span>땀·습기로부터 매트리스를 덮는 방수 커버</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 참고 안내
 > 이 글의 수치(1°당 3.5cm, 0.5°당 1.7cm)는 2m 침대 기준 삼각함수로 계산한 기하학적 값이며, 슬랫 간격 5~7cm는 폼·라텍스 매트리스 제조사들이 일반적으로 권장하는 범위입니다. 프레임별 실제 처짐과 소음은 제품과 설치 상태에 따라 달라질 수 있습니다.

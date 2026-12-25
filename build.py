@@ -389,7 +389,10 @@ def load_posts():
         if isinstance(tags, str):
             tags = [t.strip() for t in re.split(r"[,/]", tags) if t.strip()]
         html_body, toc = render_markdown(body)
-        text_only = plain_text(body)
+        # 쿠팡 파트너스 대가성 문구·제휴 소품 박스는 본문 글자 수(읽기 시간·wordCount)에서 제외
+        body_for_count = re.sub(r'<p class="affiliate-disclosure">.*?</p>', ' ', body, flags=re.S)
+        body_for_count = re.sub(r'<aside class="affiliate-box".*?</aside>\s*', ' ', body_for_count, flags=re.S)
+        text_only = plain_text(body_for_count)
         chars = len(re.sub(r"\s+", "", text_only))
         reading_time = max(1, math.ceil(chars / 450))
         category = str(meta.get("category") or "수면 노트")

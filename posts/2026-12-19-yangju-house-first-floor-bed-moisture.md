@@ -10,6 +10,8 @@ cover_word: "1층 습기"
 order: 5
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > 양주 1층 침실의 눅눅함은 **땅에서 올라오는 습기**, **찬 바닥 결로**, **침대 하단에 갇힌 수분**이 겹쳐서 생깁니다. 마루 기울기는 1m 수평자 틈으로 어림하고, 프레임은 **수평 ±0.5° 이내 · 중앙 지지대 · 갈빗대 5~7cm**를 확인한 뒤 매트리스를 세워 공기를 통하게 해 주세요.
 
@@ -138,6 +140,16 @@ order: 5
 - **국토교통부** 「공동주택 결로 방지를 위한 설계기준」 — 실내 25℃·상대습도 50%, 지역별 실외온도 기준
 - **질병관리청** 「겨울철 한파대비 건강수칙」 — 실내 18~20℃, 습도 40~50%, 하루 3회 10~30분 환기
 - **기상청** 기상자료개방포털 기후평년값(1991~2020) — 양주 1월 평균기온 -4.8℃
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPznahtCe" target="_blank" rel="noopener sponsored">가정용 제습기</a><span>비 오는 날·장마철 1층 침실 습기 관리</span></li>
+<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침대 밑·바닥 주변 습도 확인용</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 꼭 기억하세요
 > 이 글은 일반적인 환경 점검 정보이며, 허리·관절 통증이 계속되거나 곰팡이로 호흡기 증상이 있을 때는 의료진과 상담하세요.

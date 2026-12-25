@@ -10,6 +10,8 @@ cover_word: "전자파와 배치"
 order: 1
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > '전자파'와 '방사능(라돈)'은 다른 문제입니다. 국내 전자파 인체보호기준은 60Hz에서 전기장 4,166 V/m, 자기장 83.3µT(833mG)이고, 침실 가전은 대부분 기준의 10% 안팎 이하에서 측정됩니다. 불안을 키우는 대신 **기준과의 거리**, 그리고 **전원을 쓰는 기능이 있는지·어떤 광물을 넣었는지**를 확인하세요.
 
@@ -196,6 +198,16 @@ order: 1
 - **과학기술정보통신부** 「전자파인체보호기준」(과기정통부고시 제2019-4호), 전파법 제47조의2 — 60Hz 일반인 기준 전기장 4,166 V/m, 자기장 83.3µT(833mG)
 - **국립전파연구원** 「생활 속 전자파」 침실·매트 측정값 및 가전제품 전자파 안전 사용 가이드라인
 - **원자력안전위원회·국무조정실** 2018년 라돈 검출 침대 조사 결과(2018.5.10, 5.25 보도자료)
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPNsav0Cq" target="_blank" rel="noopener sponsored">온수매트</a><span>온수 순환식 온열매트 — 조절기는 머리맡에서 멀리</span></li>
+<li><a href="https://link.coupang.com/a/jLPODGhT0m" target="_blank" rel="noopener sponsored">워셔블 전기장판</a><span>전기장판 — 취침(저온) 모드로 쓰고 담요를 3~5cm 덮을 때</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 안내
 > 이 글은 일반적인 정보 제공 목적이며, 의학적 진단이나 치료를 대신하지 않습니다. 건강에 대한 걱정이 지속되면 의료진과 상담하세요.

@@ -10,6 +10,8 @@ cover_word: "1월 입주 결로"
 order: 11
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > 1월 겨울 신축 입주는 **건물 잔류 습기 + 실내외 온도차 + 짧아진 환기**가 겹칠 수 있습니다. 실내 21℃ 기준 의정부 권장 습도 상한은 약 53.8%이므로 침실은 **40~50%**를 목표로 관리하고, 기존 침대·프레임은 **이사 전 체결·수평·꺼짐 점검 → 입주 후 2주 통기·습기 확인** 순서로 살펴볼 만합니다.
 
@@ -135,6 +137,16 @@ order: 11
 - **환경부·국립환경과학원** 「주택 실내공기질 관리를 위한 매뉴얼」 — 실내 18~22℃·습도 40~60%
 - **박상면의 수면·공간환경 연구소** 「2026년 12월 경기 북부 겨울 결로·습도 지수」 — 의정부 권장 습도 상한 53.8%(실내 21℃·표준 창호 가정), 환기 적기 13~16시
 - **주택 공급 공고(APPLYHOME) 및 공개 단지 자료** — 회룡역파크뷰 입주 예정월(2027년 1월), 세대 구성, 전용면적, 위치·교통 조건 (2026-12-21 확인 기준)
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>입주 후 침실 습도 40~50% 확인용</span></li>
+<li><a href="https://link.coupang.com/a/jLPPAbaxeC" target="_blank" rel="noopener sponsored">결로 방지 시트</a><span>신축 겨울 창문 결로 보강용</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 꼭 기억하세요
 > 이 글은 일반적인 환경·제품 관리 정보이며, 의학적 진단이나 치료를 대신하지 않습니다. 결로·곰팡이로 피부나 호흡기 증상이 계속되면 의료진과 상담하세요.

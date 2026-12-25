@@ -10,6 +10,8 @@ cover_word: "아이 방 습도"
 order: 6
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > 포천·동두천 아이 방은 **온도 20~22℃ · 습도 45~55% · 하루 2~3회 짧은 맞통풍**이 기본입니다. 가습기는 **벽·가전에서 30cm, 아이 코에서 2m** 이상 떨어뜨리고 물은 매일 갈아 주며, 제습기는 문을 닫고 습도 50~55%에서 멈추게 두세요.
 
@@ -139,6 +141,16 @@ order: 6
 - **보건복지부·질병관리본부** 가습기 세척요령(2011) — 물 매일 교환, 물통·진동자 2일마다 닦기, 주 1회 중성세제 세척 후 3회 이상 헹굼, 살균제 금지
 - **한국소비자원** 「비교공감 제2025-18호 가습기」(2025), 「가습기 안전 사용 주의사항」 및 2005년 가습기 미생물 조사 — 기화식·초음파식·가열식 특성, 세척 시 미생물 98.8% 감소
 - **기상청** 기상자료개방포털 기후평년값(1991~2020) — 포천 1월 평균기온 -4.5℃, 동두천 -3.8℃
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPQFFe4aW" target="_blank" rel="noopener sponsored">침실 가습기</a><span>아이 방 습도 45~55% 유지용</span></li>
+<li><a href="https://link.coupang.com/a/jLPznahtCe" target="_blank" rel="noopener sponsored">가정용 제습기</a><span>빨래·샤워 후 습도가 60%를 넘을 때</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 꼭 기억하세요
 > 이 글은 일반적인 환경 관리 정보이며, 아이의 증상을 진단하거나 치료를 대신하지 않습니다. 증상이 계속되면 의료진과 상담하세요.

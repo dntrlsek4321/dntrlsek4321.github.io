@@ -10,6 +10,8 @@ cover_word: "겨울 결로"
 order: 4
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > 겨울 결로는 **실내 공기의 이슬점이 창·벽 표면 온도보다 높아질 때** 생깁니다. 의정부 아파트 침실은 **온도 20~22℃ · 습도 45~55% · 하루 2~3회 5~10분 맞통풍**을 기준으로 관리하고, 아침에 창틀 물기를 바로 닦아 주세요.
 
@@ -114,6 +116,16 @@ order: 4
 - **질병관리청** 「겨울철 한파대비 건강수칙」 — 적정 실내온도 18~20℃, 습도 40~50%, 하루 2~3시간 간격 3회 10~30분 환기
 - **환경부·국립환경과학원** 「주택 실내공기질 관리를 위한 매뉴얼」 — 실내 18~22℃·습도 40~60%, 겨울 18~21℃·40%, 하루 3회 이상 환기
 - **기상청** 기상자료개방포털 기후평년값(1991~2020) — 의정부 1월 평균기온 -3.5℃
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침실 습도 45~55% 측정용</span></li>
+<li><a href="https://link.coupang.com/a/jLPPAbaxeC" target="_blank" rel="noopener sponsored">결로 방지 시트</a><span>창틀·외벽 모서리 결로 보강용</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 꼭 기억하세요
 > 이 글은 일반적인 환경 관리 정보이며, 의학적 진단이나 치료를 대신하지 않습니다. 결로·곰팡이로 피부나 호흡기 증상이 계속되면 의료진과 상담하세요.

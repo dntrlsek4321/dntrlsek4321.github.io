@@ -10,6 +10,8 @@ cover_word: "습도와 공기"
 order: 2
 ---
 
+<p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
 > [!NOTE] 한 줄 요약
 > 아이 방의 밤은 다섯 개의 숫자로 바뀝니다. **온도 20~22℃ · 습도 45~55% · 이산화탄소 1,000ppm 이하 · 초미세먼지 15µg/m³ 이하 · TVOC 500µg/m³ 이하.** 이 글은 각 숫자의 근거와 집에서 확인하는 방법, 하루 5분 관리 루틴을 순서대로 안내합니다.
 
@@ -164,6 +166,16 @@ TVOC는 **총휘발성 유기화합물**의 합계입니다. 포름알데하이�
 - [WHO Global Air Quality Guidelines (2021)](https://www.who.int/publications/i/item/9789240034228) — PM2.5 24시간 권고 15µg/m³
 - [경기도북부 아토피·천식 교육정보센터](https://www.allergyeducenter.org/) — 실내 온도 18~21℃, 상대습도 40~60%, 집먼지진드기 25~30℃·습도 55~80%에서 번식, 침구 55℃ 이상 세탁 안내
 - 국내 의료기관 가정의학과 권고(2025) — 겨울철 숙면을 위한 실내 온도 18~22℃, 습도 40~60%
+
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
+<ul class="affiliate-list">
+<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침실 습도 45~55%를 숫자로 확인할 때</span></li>
+<li><a href="https://link.coupang.com/a/jLPAAvHjpY" target="_blank" rel="noopener sponsored">알러지케어 방수 매트리스 커버</a><span>집먼지진드기·비염 아이 방 침구 관리</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
+</aside>
 
 > [!NOTE] 꼭 기억하세요
 > 이 글은 일반적인 환경 관리 정보이며, 아이의 증상을 진단하거나 치료를 대신하지 않습니다. 아이 방의 숫자를 점검하는 것은 병원 진료와 함께할 때 가장 효과적입니다.
