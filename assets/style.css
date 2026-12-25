@@ -578,6 +578,14 @@ button { font: inherit; cursor: pointer; }
 .lead-magnet-btn { white-space: nowrap; }
 .lead-magnet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+/* ---------- 무료 체크리스트 PDF 1줄 다운로드 링크 (2026-12-25) ---------- */
+.pdf-download-line { margin: 16px 0 0; }
+.pdf-download-line a { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 14px; background: var(--surface); border: 1.5px dashed var(--line-strong); color: var(--accent); font-size: .88rem; font-weight: 700; line-height: 1.55; text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+.pdf-download-line a:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pdf-download-line svg { width: 16px; height: 16px; flex-shrink: 0; }
+.tool-page .pdf-download-line { margin: 22px 0 0; }
+.tool-guide .pdf-download-line { margin-top: 16px; }
+
 @media (max-width: 760px) {
   .diag-promo { padding: 22px 0; }
   .diag-promo-action { width: 100%; align-items: stretch; }

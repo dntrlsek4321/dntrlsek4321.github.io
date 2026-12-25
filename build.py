@@ -788,6 +788,16 @@ def lead_magnet_html(post, root: str = "../") -> str:
     )
 
 
+def pdf_download_line_html(root: str = "../", label: str = "겨울철 침실 셀프 체크리스트 PDF") -> str:
+    """0원·무가입·연락처 입력 없는 체크리스트 PDF 1줄 다운로드 링크."""
+    return (
+        '<p class="pdf-download-line">'
+        '<a href="%sassets/downloads/sleep-space-checklist.pdf" target="_blank" rel="noopener" download="수면·공간환경-셀프-체크리스트.pdf">'
+        '%s — 0원 · 회원가입 없음 · 연락처 입력 없음 · 바로 받기 %s</a></p>'
+        % (root, esc(label), ICON_ARROW)
+    )
+
+
 def summary_card_html(post, root: str = "../") -> str:
     """글 하단에 1080×1080 요약 카드뉴스 PNG와 저장 안내를 넣는다."""
     slug = post["slug"]
@@ -1389,6 +1399,7 @@ def build_post(post, posts):
     related = related_posts_html(post, posts, root)
     lead_magnet = lead_magnet_html(post, root)
     summary_card = summary_card_html(post, root)
+    pdf_line = pdf_download_line_html(root)
 
     breadcrumb = (
         '<nav aria-label="breadcrumb"><ol class="breadcrumb">'
@@ -1410,7 +1421,7 @@ def build_post(post, posts):
         '<div class="prose" data-article-body>%s</div>'
         '<div class="post-end"><div class="tag-list">%s</div>%s</div>'
         '</article>'
-        '%s%s%s%s%s%s%s'
+        '%s%s%s%s%s%s%s%s'
         '</div>'
         '<aside class="toc-aside">%s</aside>'
         '</div></div></div>'
@@ -1420,6 +1431,7 @@ def build_post(post, posts):
             share_row,
             summary_card,
             lead_magnet,
+            pdf_line,
             cta_banner_html(root),
             ad_slot("below_post"),
             author_box,
@@ -2667,6 +2679,8 @@ def build_movein_checklist(posts):
 
 {{PHASES}}
 
+{{PDF_LINE}}
+
 <div class="tool-result tool-result--cta" aria-label="무료 침대·침실 방문 점검 안내">
 <div>
 <span class="cta-eyebrow">무료 침대·침실 방문 점검</span>
@@ -2852,6 +2866,7 @@ def build_movein_checklist(posts):
     body = (body
             .replace("{{TOTAL}}", str(total_items))
             .replace("{{PHASES}}", phases)
+            .replace("{{PDF_LINE}}", pdf_download_line_html("../", "이사·입주 때 함께 보는 겨울철 침실 셀프 체크리스트 PDF"))
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
@@ -3077,6 +3092,8 @@ def build_size_calculator(posts):
 </div>
 </div>
 
+{{PDF_LINE}}
+
 <div class="tool-faq">
 <h2>자주 묻는 질문</h2>
 {{FAQ_HTML}}
@@ -3289,6 +3306,7 @@ def build_size_calculator(posts):
             .replace("{{DISCLOSURE}}", esc(disclosure))
             .replace("{{HUMID_LINK}}", esc(humid_link))
             .replace("{{DEHUMID_LINK}}", esc(dehumid_link))
+            .replace("{{PDF_LINE}}", pdf_download_line_html("../", "함께 받아 두면 좋은 겨울철 침실 셀프 체크리스트 PDF"))
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
@@ -3383,7 +3401,16 @@ def run_checks():
                 except Exception as exc:
                     js_errors += 1
                     errs.append("JS 문법 오류 — %s: %s" % (rel, str(exc)[:200]))
+    pdf_rel = "assets/downloads/sleep-space-checklist.pdf"
+    pdf_path = ROOT / pdf_rel
+    pdf_pages = 0
+    for path in html_files:
+        if pdf_rel in path.read_text(encoding="utf-8"):
+            pdf_pages += 1
+    if not pdf_path.exists():
+        errs.append("체크리스트 PDF 없음 — %s" % pdf_rel)
     print("[check] html files: %d" % len(html_files))
+    print("[check] checklist PDF: %s (%d bytes) — linked on %d html pages" % (pdf_rel, pdf_path.stat().st_size if pdf_path.exists() else 0, pdf_pages))
     print("[check] internal links checked: %d — broken %d" % (links_checked, sum(1 for e in errs if "깨진 링크" in e or "사이트 밖" in e)))
     print("[check] forbidden strings: %d" % forbidden_hits)
     if js_ctx is not None:
