@@ -357,6 +357,16 @@ button { font: inherit; cursor: pointer; }
 .callout--check::before { background: var(--gold); content: "✓"; }
 .callout p:last-child { margin-bottom: 0; }
 
+/* 2줄 핵심 답 — 모바일 3초 요약 박스 (새 글 공통 상단 고정) */
+.quick-answer { margin: 1.5em 0 1.8em; padding: 16px 20px 17px 22px; border-radius: 16px; background: var(--gold-soft); border: 1px solid var(--gold); border-left: 6px solid var(--gold); }
+.quick-answer-label { display: inline-block; margin: 0 0 6px; padding: 3px 10px; border-radius: 999px; background: var(--gold); color: #241b0b; font-size: .72rem; font-weight: 800; letter-spacing: .06em; line-height: 1.4; }
+.quick-answer-line { margin: 0; font-family: var(--font-serif); font-size: 1.03rem; font-weight: 700; line-height: 1.6; color: var(--ink); letter-spacing: -.01em; }
+.quick-answer-line + .quick-answer-line { margin-top: 4px; }
+@media (max-width: 760px) {
+  .quick-answer { margin: 1.2em 0 1.5em; padding: 14px 16px 15px 18px; border-radius: 14px; }
+  .quick-answer-line { font-size: 1.02rem; line-height: 1.58; }
+}
+
 /* Checklist lists inside prose */
 .checklist { list-style: none; padding-left: 0 !important; display: grid; gap: 8px; }
 .checklist li { position: relative; padding: 11px 14px 11px 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 !important; font-size: .94rem; line-height: 1.65; }
