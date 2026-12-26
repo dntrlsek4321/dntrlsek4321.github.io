@@ -643,3 +643,16 @@ button { font: inherit; cursor: pointer; }
   .prose .affiliate-box { padding: 16px 16px 13px; border-radius: 16px; }
   .prose .affiliate-box-title { font-size: .98rem; }
 }
+
+/* ==========================================================================
+   본문 속 관련 무료 도구 카드 — 2026-12-26 (bedroom-emf-layout 내부 링크 강화)
+   ========================================================================== */
+.prose .post-tools { margin: 2em 0 1.8em; padding: 18px 20px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.prose .post-tools-title { margin: 0 0 12px; font-family: var(--font-serif); font-weight: 800; font-size: 1.02rem; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
+.prose .post-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.prose .post-tool-card { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 13px 15px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .15s ease, background-color .15s ease; }
+.prose .post-tool-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.prose .post-tool-card strong { display: block; color: var(--accent); font-family: var(--font-serif); font-size: .97rem; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; }
+.prose .post-tool-card span { display: block; color: var(--ink-2); font-size: .83rem; line-height: 1.62; overflow-wrap: anywhere; }
+.prose .post-tool-card .post-tool-more { margin-top: auto; padding-top: 2px; color: var(--accent); font-size: .8rem; font-weight: 700; }
+@media (max-width: 760px) { .prose .post-tools { padding: 15px 14px 13px; border-radius: 16px; } }

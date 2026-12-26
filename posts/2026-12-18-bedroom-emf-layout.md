@@ -149,7 +149,7 @@ order: 1
 <tr><td>스마트워치 · 무선이어폰</td><td>충전은 침실 밖에서, 충전 중 착용하지 않기</td><td>전자파보다 배터리 발열과 수면 방해가 먼저 고려할 점입니다</td></tr>
 </tbody></table></div>
 
-전기장판·전열기기를 켜 둔 채 자는 날에는 건조와 결로도 함께 관리해야 합니다. 지역별 환기 적기와 권장 습도는 [2026년 12월 경기 북부 겨울 결로·습도 지수](northern-gyeonggi-condensation-index-202612.html)에서 확인할 수 있습니다.
+전기장판·전열기기를 켜 둔 채 자는 날에는 건조와 결로도 함께 관리해야 합니다. 지역별 환기 적기와 권장 습도는 [2026년 12월 경기 북부 겨울 결로·습도 지수](northern-gyeonggi-condensation-index-202612.html)에서 확인할 수 있습니다. 가습기·공기청정기를 침대에서 1m 이상 띄워 둘 때 방 크기에 맞는 용량이 궁금하면 [방 크기별 가습기·제습기 용량 계산기](../humidifier-dehumidifier-size/index.html)에서 방 면적으로 바로 확인할 수 있습니다.
 
 <!--AD_SLOT:in_article-->
 
@@ -178,6 +178,14 @@ order: 1
 3. [ ] **전기장판은 취침 모드로 낮추고 담요·이불을 3~5cm 깔며**, 온도조절기는 머리 반대쪽에 둡니다.
 4. [ ] **침대 밑·머리맡 멀티탭의 전원 스위치를 끕니다.** 쓰지 않는 충전기는 뽑아 둡니다.
 5. [ ] **무선충전기와 스마트워치 충전대는 침실 밖으로** 옮깁니다.
+
+<div class="post-tools" aria-label="함께 쓰면 좋은 무료 도구">
+<p class="post-tools-title">함께 쓰면 좋은 무료 도구</p>
+<div class="post-tools-grid">
+<a class="post-tool-card" href="../movein-bed-checklist/index.html"><strong>이사·입주 D-day 침대 체크리스트</strong><span>이사 날짜를 넣으면 D-7 · D-1 · 입주 후 2주 단계별 침대 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 날짜에 맞춰 보여 드리고, 체크한 항목은 이 브라우저에 자동 저장합니다.</span><span class="post-tool-more">체크리스트 열기 →</span></a>
+<a class="post-tool-card" href="../humidifier-dehumidifier-size/index.html"><strong>방 크기별 가습기·제습기 용량 계산기</strong><span>방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량, 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 바로 계산합니다.</span><span class="post-tool-more">용량 계산하기 →</span></a>
+</div>
+</div>
 
 ## 7. 자주 묻는 질문
 
