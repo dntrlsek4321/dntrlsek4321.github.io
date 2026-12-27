@@ -695,6 +695,13 @@ button { font: inherit; cursor: pointer; }
 .prose .post-tool-card .post-tool-more { margin-top: auto; padding-top: 2px; color: var(--accent); font-size: .8rem; font-weight: 700; }
 @media (max-width: 760px) { .prose .post-tools { padding: 15px 14px 13px; border-radius: 16px; } }
 
+/* 홈 무료 도구 허브 — 경기 북부 밤 환기·결로 지수 1줄 링크 (2026-12-27) */
+.tools-air-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 18px 0 0; }
+.tools-air-tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .02em; line-height: 1.5; }
+.tools-air-line a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .9rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+.tools-air-line a:hover { text-decoration: underline; text-underline-offset: 3px; color: var(--accent-2); }
+.tools-air-line svg { width: 15px; height: 15px; flex: none; }
+
 /* ==========================================================================
    터치 타겟 ≥44px — 모바일·터치 기기 (2026-12-27 2차 검수)
    데스크톱 마우스 환경의 기존 모양은 그대로 둔다.

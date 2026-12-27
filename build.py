@@ -58,11 +58,13 @@ MOVEIN_URL = SITE_URL + "/movein-bed-checklist/"
 SIZE_URL = SITE_URL + "/humidifier-dehumidifier-size/"
 PILLOW_URL = SITE_URL + "/pillow-height/"
 KIT_URL = SITE_URL + "/condensation-kit/"
+AIR_URL = SITE_URL + "/north-gyeonggi-air/"
 TOOLS_UPDATED = "2026-12-19"
 MOVEIN_UPDATED = "2026-12-25"
 SIZE_UPDATED = "2026-12-25"
 PILLOW_UPDATED = "2026-12-27"
 KIT_UPDATED = "2026-12-27"
+AIR_UPDATED = "2026-12-27"
 CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
 CHECKLIST_KR_UPDATED = "2026-12-27"
 POLICY_UPDATED = "2026-12-27"
@@ -550,6 +552,7 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
         '<li><a href="%spillow-height/index.html">베개 높이 찾기 (3문항)</a></li>'
         '<li><a href="%scondensation-kit/index.html">결로 방지용품 재단표 계산기</a></li>'
+        '<li><a href="%snorth-gyeonggi-air/index.html">양주·의정부·철원 오늘 밤 환기·결로 지수</a></li>'
         '<li><a href="%smovein-bed-checklist/index.html">이사·입주 D-day 침대 체크리스트</a></li>'
         '<li><a href="%shumidifier-dehumidifier-size/index.html">방 크기별 가습기·제습기 용량 계산기</a></li>'
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
@@ -574,7 +577,7 @@ def footer_html(root: str = "") -> str:
         % (
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
-            root, root, root, root, root, root, root, root,
+            root, root, root, root, root, root, root, root, root,
             root, root, root, CHECKLIST_KR_REL, root, root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
@@ -916,6 +919,8 @@ def tools_section_html(root: str = "") -> str:
         '<div class="tool-promo-tags"><span>0~100점</span><span>프레임 vs 매트리스</span><span>3단계 등급</span></div>'
         '<span class="read-more">1분 체크하기 {{ARROW}}</span></a>'
         '</div>'
+        '<p class="tools-air-line"><span class="tools-air-tag">오늘 밤 · 매일 20:00 갱신</span>'
+        '<a href="{{ROOT}}north-gyeonggi-air/index.html">양주·의정부·철원 침실 환기·결로 지수 보기 {{ARROW}}</a></p>'
         '<div class="tools-pdf-cta">'
         '<div class="tools-pdf-cta-copy"><span class="tool-promo-eyebrow">FREE PDF · 인쇄용</span>'
         '<h3>주간 침실 환경 14체크 · 3분 점검표 PDF</h3>'
@@ -3921,7 +3926,9 @@ def build_pillow_height(posts):
 <button type="button" class="btn btn-primary btn-sm" id="phCopyCard">요약 카드 복사</button>
 <button type="button" class="btn btn-ghost btn-sm" id="phCopyLink">공유 링크 복사</button>
 <button type="button" class="btn btn-ghost btn-sm" id="phShare" hidden>공유하기</button>
+<button type="button" class="btn btn-gold btn-sm btn-card-share" id="phShareCard">진단 카드 이미지로 저장·공유</button>
 </div>
+<p class="tool-note">‘진단 카드 이미지로 저장·공유’를 누르면 지금 결과를 1080×1080 정사각형 카드 PNG 1장으로 만들어 저장하거나 공유해요.</p>
 <p class="tool-note">공유 링크에는 고른 답 3개만 주소에 담겨, 받는 분이 링크를 열면 같은 결과가 바로 보여요.</p>
 </div>
 
@@ -3985,6 +3992,7 @@ def build_pillow_height(posts):
 </section>
 </div>
 
+<script src="../assets/share-card.js"></script>
 <script>
 (function () {
   "use strict";
@@ -4202,6 +4210,18 @@ def build_pillow_height(posts):
       } catch (e) {}
     });
   }
+  var phShareCardBtn = document.getElementById("phShareCard");
+  if (phShareCardBtn) {
+    phShareCardBtn.addEventListener("click", function () {
+      if (!last) return;
+      if (!window.ShareCard || typeof window.ShareCard.share !== "function") { showToast("카드 기능을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
+      try {
+        window.ShareCard.share("pillow", { position: last.posKey, shoulder: last.shKey, mattress: last.matKey, range: last.rangeTxt }, { lang: "ko" }).then(function (res) {
+          try { if (typeof window.gtag === "function") window.gtag("event", "tool_share_card", { tool_name: "pillow_height", method: (res && res.method) || "unknown" }); } catch (e) {}
+        }, function () { showToast("카드 저장·공유를 열지 못했어요. 잠시 후 다시 시도해 주세요."); });
+      } catch (e) { showToast("카드 저장·공유를 열지 못했어요. 잠시 후 다시 시도해 주세요."); }
+    });
+  }
 
   try {
     var q = String(window.location.search || "").replace(/^\\?/, "").split("&");
@@ -4401,7 +4421,9 @@ def build_condensation_kit(posts):
 <button type="button" class="btn btn-primary btn-sm" id="ckCopyCheck">세트 체크리스트 복사</button>
 <button type="button" class="btn btn-ghost btn-sm" id="ckCopyPlan">재단표 복사</button>
 <button type="button" class="btn btn-ghost btn-sm" id="ckCopyLink">조건 링크 복사</button>
+<button type="button" class="btn btn-gold btn-sm btn-card-share" id="ckShareCard">진단 카드 이미지로 저장·공유</button>
 </div>
+<p class="tool-note">‘진단 카드 이미지로 저장·공유’를 누르면 지금 재단표를 1080×1080 정사각형 카드 PNG 1장으로 만들어 저장하거나 공유해요.</p>
 
 <div class="tool-result-actions">
 <a class="btn btn-ghost btn-sm" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단으로 결로 위험 먼저 보기 →</a>
@@ -4464,6 +4486,7 @@ def build_condensation_kit(posts):
 </section>
 </div>
 
+<script src="../assets/share-card.js"></script>
 <script>
 (function () {
   "use strict";
@@ -4665,6 +4688,18 @@ def build_condensation_kit(posts):
     copyText(last.shareUrl, "조건 링크를 복사했습니다.");
     try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "condensation_kit", kind: "link" }); } catch (e) {}
   });
+  var ckShareCardBtn = document.getElementById("ckShareCard");
+  if (ckShareCardBtn) {
+    ckShareCardBtn.addEventListener("click", function () {
+      if (!last) return;
+      if (!window.ShareCard || typeof window.ShareCard.share !== "function") { showToast("카드 기능을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."); return; }
+      try {
+        window.ShareCard.share("condensation", last, { lang: "ko" }).then(function (res) {
+          try { if (typeof window.gtag === "function") window.gtag("event", "tool_share_card", { tool_name: "condensation_kit", method: (res && res.method) || "unknown" }); } catch (e) {}
+        }, function () { showToast("카드 저장·공유를 열지 못했어요. 잠시 후 다시 시도해 주세요."); });
+      } catch (e) { showToast("카드 저장·공유를 열지 못했어요. 잠시 후 다시 시도해 주세요."); }
+    });
+  }
 
   try {
     var q = String(window.location.search || "").replace(/^\\?/, "").split("&");
@@ -4961,6 +4996,7 @@ def build_feeds(posts):
         "Allow: /humidifier-dehumidifier-size/",
         "Allow: /pillow-height/",
         "Allow: /condensation-kit/",
+        "Allow: /north-gyeonggi-air/",
         # 내부 빌드·운영 파일은 색인하지 않는다 (공개 HTML·도구·이미지·PDF는 그대로 허용)
         "Disallow: /scripts/",
         "Disallow: /templates/",
@@ -5008,6 +5044,7 @@ def build_feeds(posts):
         "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
         "- [베개 높이 찾기 (3문항)](%s/pillow-height/): 주로 자는 자세·어깨 넓이·매트리스 경도 3문항으로 시작 높이 범위(눌린 높이 cm)와 수건 1겹 1주 조절법, 부모님·가족 선물용 요약 카드(복사·공유 링크)를 제공합니다." % SITE_URL,
         "- [결로 방지용품 재단표 계산기](%s/condensation-kit/): 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 창문별 예상 크기와 뽁뽁이·결로 방지 시트·문풍지 롤 수 재단표, 총 필요량, 세트 체크리스트(복사)를 만듭니다." % SITE_URL,
+        "- [양주·의정부·철원 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 양주시·의정부시·철원군 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
@@ -5028,7 +5065,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
@@ -5042,6 +5079,7 @@ def build_feeds(posts):
         '<url><loc>%s/humidifier-dehumidifier-size/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, SIZE_UPDATED),
         '<url><loc>%s/pillow-height/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, PILLOW_UPDATED),
         '<url><loc>%s/condensation-kit/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, KIT_UPDATED),
+        '<url><loc>%s/north-gyeonggi-air/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>' % (SITE_URL, AIR_UPDATED),
     ]
     for p in posts:
         urls.append(

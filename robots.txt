@@ -7,6 +7,7 @@ Allow: /movein-bed-checklist/
 Allow: /humidifier-dehumidifier-size/
 Allow: /pillow-height/
 Allow: /condensation-kit/
+Allow: /north-gyeonggi-air/
 Disallow: /scripts/
 Disallow: /templates/
 Disallow: /data/

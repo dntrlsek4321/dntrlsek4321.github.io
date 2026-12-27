@@ -328,6 +328,9 @@
 .ck-row-grid dd { margin: 0; font-size: .86rem; font-weight: 700; color: var(--ink); line-height: 1.5; }
 .ck-checklist { margin: 10px 0 0; padding: 16px 16px; border-radius: 16px; background: var(--surface-2); border: 1px dashed var(--line-strong); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: inherit; font-size: .86rem; line-height: 1.8; color: var(--ink); }
 
+/* 진단 카드 저장·공유 버튼(ShareCard Kit) — 터치 타겟 ≥44px */
+.btn-card-share { min-height: 44px; padding-top: 11px; padding-bottom: 11px; }
+
 @media (max-width: 760px) {
   .ph-signals { grid-template-columns: 1fr; }
   .ck-row-grid, .ck-measure-row { grid-template-columns: 1fr; }
