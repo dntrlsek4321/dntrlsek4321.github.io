@@ -3877,7 +3877,7 @@ KIT_FAQS = [
     {"q": "뽁뽁이와 결로 방지 시트는 어떻게 다른가요?",
      "a": "뽁뽁이(기포 단열시트)는 창 유리 전체에 붙여 찬 공기가 닿는 면을 줄이는 용도이고, 결로 방지 시트(물 흡수 시트지)는 창 아래·창틀에 붙여 맺힌 물기를 흡수하는 용도입니다. 열선반사유리·진공·그물 유리 등 특수한 유리에는 붙이지 말고, 제품별 사용법은 상품 안내를 확인해 주세요."},
     {"q": "입력한 값은 저장되거나 전송되나요?",
-     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다."},
+     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다. '조건 링크 복사'를 누르면 선택한 조건만 주소에 담겨, 그 링크를 연 사람이 같은 재단표를 바로 볼 수 있습니다."},
 ]
 
 
@@ -3994,6 +3994,7 @@ def build_condensation_kit(posts):
 <div class="tool-result-actions">
 <button type="button" class="btn btn-primary btn-sm" id="ckCopyCheck">세트 체크리스트 복사</button>
 <button type="button" class="btn btn-ghost btn-sm" id="ckCopyPlan">재단표 복사</button>
+<button type="button" class="btn btn-ghost btn-sm" id="ckCopyLink">조건 링크 복사</button>
 </div>
 
 <div class="tool-result-actions">
@@ -4197,11 +4198,12 @@ def build_condensation_kit(posts):
     document.getElementById("ckRows").innerHTML = rowsHtml;
 
     last = {
-      typeLabel: b.label, pyeong: pyeong, count: count, measured: measured,
+      typeLabel: b.label, typeKey: typeKey, pyeong: pyeong, count: count, measured: measured,
       W: W, H: H, pieceW: plan.pieceW, pieceH: plan.pieceH, pieces: pieces,
       sheetsPerWin: plan.sheets, sheetTotal: sheetTotal,
       stripsPerWin: stripsPerWin, stripTotal: stripTotal, rolls: rolls,
-      perimPerWin: perimPerWin, mouldTotal: mouldTotal
+      perimPerWin: perimPerWin, mouldTotal: mouldTotal,
+      shareUrl: String(window.location.href).split("#")[0].split("?")[0] + "?py=" + encodeURIComponent(trim(pyeong)) + "&t=" + encodeURIComponent(typeKey) + "&c=" + encodeURIComponent(String(count)) + (measured ? ("&w=" + encodeURIComponent(String(W)) + "&h=" + encodeURIComponent(String(H))) : "")
     };
     document.getElementById("ckCheck").textContent = checklistText();
     result.hidden = false;
@@ -4231,6 +4233,27 @@ def build_condensation_kit(posts):
     copyText(planText(), "재단표를 복사했습니다.");
     try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "condensation_kit", kind: "plan" }); } catch (e) {}
   });
+  document.getElementById("ckCopyLink").addEventListener("click", function () {
+    if (!last) return;
+    copyText(last.shareUrl, "조건 링크를 복사했습니다.");
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "condensation_kit", kind: "link" }); } catch (e) {}
+  });
+
+  try {
+    var q = String(window.location.search || "").replace(/^\\?/, "").split("&");
+    var kv = {};
+    for (var i = 0; i < q.length; i++) {
+      var parts = q[i].split("=");
+      if (parts[0]) kv[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1] || "");
+    }
+    if (kv.py && isFinite(parseFloat(kv.py))) {
+      pyeongIn.value = kv.py;
+      if (BASE[kv.t]) typeSel.value = kv.t;
+      if (kv.c && isFinite(parseFloat(kv.c))) countIn.value = kv.c;
+      if (kv.w && kv.h) { wIn.value = kv.w; hIn.value = kv.h; }
+      compute(false);
+    }
+  } catch (e) {}
 })();
 </script>
 '''
