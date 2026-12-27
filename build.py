@@ -49,12 +49,16 @@ HUMIDITY_URL = SITE_URL + "/humidity-calc/"
 REPLACE_URL = SITE_URL + "/replace-check/"
 MOVEIN_URL = SITE_URL + "/movein-bed-checklist/"
 SIZE_URL = SITE_URL + "/humidifier-dehumidifier-size/"
+PILLOW_URL = SITE_URL + "/pillow-height/"
+KIT_URL = SITE_URL + "/condensation-kit/"
 TOOLS_UPDATED = "2026-12-19"
 MOVEIN_UPDATED = "2026-12-25"
 SIZE_UPDATED = "2026-12-25"
+PILLOW_UPDATED = "2026-12-27"
+KIT_UPDATED = "2026-12-27"
 CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
 CHECKLIST_KR_UPDATED = "2026-12-27"
-TOOL_COUNT = 5
+TOOL_COUNT = 7
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
 CATEGORY_STYLE = {
@@ -530,6 +534,8 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html">홈</a></li>'
         '<li><a href="%sindex.html#posts">인사이트</a></li>'
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
+        '<li><a href="%spillow-height/index.html">베개 높이 찾기 (3문항)</a></li>'
+        '<li><a href="%scondensation-kit/index.html">결로 방지용품 재단표 계산기</a></li>'
         '<li><a href="%smovein-bed-checklist/index.html">이사·입주 D-day 침대 체크리스트</a></li>'
         '<li><a href="%shumidifier-dehumidifier-size/index.html">방 크기별 가습기·제습기 용량 계산기</a></li>'
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
@@ -554,7 +560,7 @@ def footer_html(root: str = "") -> str:
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
             root, root, root, root, root, root, root, root,
-            root, CHECKLIST_KR_REL, root, root, root, root,
+            root, root, root, CHECKLIST_KR_REL, root, root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
             esc(FOOTER.get("disclaimer", "")), year, esc(FOOTER.get("copyright", SITE_TITLE)),
@@ -841,8 +847,20 @@ def tools_section_html(root: str = "") -> str:
     html = (
         '<section class="section" id="tools"><div class="container">'
         '<div class="section-head"><div><span class="eyebrow">FREE TOOLS</span><h2>숫자로 바로 확인하는 무료 도구</h2>'
-        '<p>이사 날짜나 방 면적·습도만 넣으면 단계별 침대 체크리스트, 가습기·제습기 용량과 가동시간, 목표 습도와 교체 시기를 바로 알려드립니다. 설치·회원가입 없이 휴대폰에서 무료로 사용하세요.</p></div></div>'
+        '<p>자는 자세로 베개 높이를 찾거나, 방 평수·창문 유형으로 결로 방지용품 재단표를 만들거나, 이사 날짜·방 면적·습도만 넣어 단계별 침대 체크리스트·가습기·제습기 용량·목표 습도·교체 시기를 바로 알려드립니다. 설치·회원가입 없이 휴대폰에서 무료로 사용하세요.</p></div></div>'
         '<div class="tool-promo-grid">'
+        '<a class="tool-promo-card" href="{{ROOT}}pillow-height/index.html">'
+        '<span class="tool-promo-eyebrow">QUIZ · 도구 6탄</span>'
+        '<h3>베개 높이 찾기 (3문항)</h3>'
+        '<p>자는 자세·어깨 넓이·매트리스 경도만 고르면 시작 높이 범위(cm)와 수건 1겹으로 1주 만에 맞추는 순서, 부모님·가족께 보낼 요약 카드를 만들어 드립니다.</p>'
+        '<div class="tool-promo-tags"><span>3문항</span><span>시작 높이 cm</span><span>선물용 카드</span></div>'
+        '<span class="read-more">높이 찾기 {{ARROW}}</span></a>'
+        '<a class="tool-promo-card" href="{{ROOT}}condensation-kit/index.html">'
+        '<span class="tool-promo-eyebrow">CALCULATOR · 계산기 7탄</span>'
+        '<h3>결로 방지용품 재단표 계산기</h3>'
+        '<p>방 평수·창문 유형·창 개수만 고르면 창문별 예상 가로×세로와 뽁뽁이·결로 방지 시트·문풍지 필요량, 세트 체크리스트를 한 번에 만들어 드립니다.</p>'
+        '<div class="tool-promo-tags"><span>창문별 재단표</span><span>뽁뽁이·문풍지</span><span>체크리스트 복사</span></div>'
+        '<span class="read-more">재단표 만들기 {{ARROW}}</span></a>'
         '<a class="tool-promo-card" href="{{ROOT}}movein-bed-checklist/index.html">'
         '<span class="tool-promo-eyebrow">CHECKLIST · 저장형 4탄</span>'
         '<h3>이사·입주 D-day 침대 체크리스트</h3>'
@@ -3370,6 +3388,898 @@ def build_size_calculator(posts):
     (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 6탄 — 베개 높이 찾기 (/pillow-height/)
+# ---------------------------------------------------------------------------
+PILLOW_FAQS = [
+    {"q": "베개 높이는 어떤 기준으로 계산하나요?",
+     "a": "주로 자는 자세에 따른 기본 범위(바로 누움 6~8cm, 뒤척임 8~10cm, 옆으로 누움 10~12cm)에 어깨 넓이(옆으로·뒤척임만 좁음 -1cm, 넓음 +1cm)와 매트리스 경도(푹신 -1cm, 단단 +1cm)를 더해 시작 높이 범위를 잡습니다. 자세별 상한(바로 누움 9cm, 뒤척임 12cm, 옆으로 15cm)과 최소 4cm로 제한해 극단적인 조합에서도 과도한 높이가 나오지 않게 했습니다. 연구마다 권장 높이 결론이 다르므로 절대적인 정답이 아닌 출발점으로만 써 주세요."},
+    {"q": "높이는 베개가 눌린 높이인가요, 베개 자체 높이인가요?",
+     "a": "머리를 올렸을 때 베개가 눌린 상태의 높이(손으로 눌렀을 때의 높이) 기준입니다. 상품에 적힌 베개 높이는 누르기 전 두께인 경우가 많아 실제로 누웠을 때보다 높게 느껴질 수 있습니다. 새 베개를 고를 때도 같은 기준으로 비교해 보세요."},
+    {"q": "수건으로 높이를 어떻게 맞추나요?",
+     "a": "큰 수건을 접어 1겹(약 1cm)으로 만들고, 베개 커버 안이나 베개 밑에 넣어 높이를 조절합니다. 1~2일차에는 시작 높이로 자 보고, 3~4일차에 높으면 1겹 빼고 낮으면 1겹 더합니다. 5~7일차에 같은 높이로 이틀 연속 편안하면 그 높이를 '내 베개 높이'로 확정하세요. 한 번에 1겹씩만 바꾸는 것이 중요합니다."},
+    {"q": "부모님께 보내는 공유 링크에는 무엇이 담기나요?",
+     "a": "선택한 자세·어깨 넓이·매트리스 경도 3개만 주소에 담겨, 받는 분이 링크를 열면 같은 결과 화면이 바로 보입니다. 받는 분 호칭은 카드 문구에만 쓰이고 저장·전송되지 않으며, 이름·연락처 같은 개인정보는 수집하지 않습니다."},
+    {"q": "이 결과는 의학적 조언인가요?",
+     "a": "아니요. 이 도구는 일반적인 참고 정보이며 의학적 조언·진단·치료를 대신하지 않습니다. 통증 완화나 치료를 목적으로 하지 않으며, 목·어깨 불편이 계속되면 의료진과 상담하시길 권합니다."},
+    {"q": "입력한 내용은 저장되나요?",
+     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다."},
+]
+
+
+def build_pillow_height(posts):
+    """베개 높이 찾기 (/pillow-height/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    faqs = PILLOW_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in (
+        "back-knee-scoliosis-mattress-frame-combination",
+        "center-support-slats-sagging-check-reinforce",
+        "wood-vs-steel-vs-fabric-bed-frame-comparison",
+    ) if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    disclosure = CTA.get("affiliate_disclosure", "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.")
+    pillow_link = CTA.get("coupang_cervical_pillow_url", "https://link.coupang.com/a/jLPBYeoNxc")
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">베개 높이 찾기</li></ol>
+</nav>
+
+<div class="container tool-disclosure-wrap"><p class="affiliate-disclosure">{{DISCLOSURE}}</p></div>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 도구 6탄</span>
+<h1>베개 높이<br>찾기 (3문항)</h1>
+<p class="lead">주로 자는 자세, 어깨 넓이, 매트리스 경도만 고르면 <strong>시작 높이 범위(cm)</strong>와 수건 1겹으로 1주 만에 맞추는 순서를 알려드려요. 부모님·가족께 보낼 <strong>요약 카드</strong>로 복사·공유할 수 있어요.</p>
+<ul class="tool-facts"><li>3문항 · 약 20초</li><li>수건 1겹 ≈ 1cm</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#phCard">바로 찾기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="베개와 높이 눈금, 눌린 높이 범위를 표현한 일러스트">
+<title>베개 높이 찾기 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="34" y="170" width="292" height="16" rx="8" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2"/>
+<text x="180" y="200" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-3)">매트리스 윗면</text>
+<path d="M70 170c8-36 34-52 110-52s102 16 110 52z" fill="var(--ig-accent-soft)" stroke="var(--ig-accent)" stroke-width="2.5"/>
+<text x="180" y="146" text-anchor="middle" font-size="13" font-weight="900" fill="var(--ig-accent)">베개 (눌린 높이)</text>
+<line x1="318" y1="118" x2="318" y2="170" stroke="var(--warm)" stroke-width="3"/>
+<line x1="310" y1="118" x2="326" y2="118" stroke="var(--warm)" stroke-width="3"/>
+<line x1="310" y1="170" x2="326" y2="170" stroke="var(--warm)" stroke-width="3"/>
+<text x="318" y="108" text-anchor="middle" font-size="12" font-weight="900" fill="var(--warm)">6~12cm</text>
+<rect x="34" y="224" width="140" height="34" rx="10" fill="var(--ig-blue-soft)"/>
+<text x="104" y="245" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ig-blue)">바로 누움 6~8cm</text>
+<rect x="186" y="224" width="140" height="34" rx="10" fill="var(--ig-accent-soft)"/>
+<text x="256" y="245" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ig-accent)">옆으로 10~12cm</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<p class="ph-disclaimer" id="phTopDisclaimer"><strong>의학적 조언이 아닌 일반 참고 정보입니다.</strong> 연구마다 권장 높이 결론이 다르고 사람·베개·매트리스마다 달라요. 통증 완화·치료를 목적으로 하지 않습니다.</p>
+
+<div class="tool-card" id="phCard">
+<div class="tool-card-top"><h2>3문항으로 시작 높이 찾기</h2><span>PILLOW HEIGHT · 20초</span></div>
+<form id="phForm" novalidate>
+<fieldset class="rc-q" data-q="0" id="phQ0">
+<legend><span class="rc-no">Q1</span>주로 자는 자세는?</legend>
+<p class="ph-help">잠들 때와 아침에 깨어났을 때 가장 많은 자세를 고르세요.</p>
+<div class="rc-options">
+<label class="rc-option" for="phPosBack"><input type="radio" id="phPosBack" name="phPos" value="back"><span class="rc-mark" aria-hidden="true"></span><span>바로 누움 — 등 대고</span></label>
+<label class="rc-option" for="phPosSide"><input type="radio" id="phPosSide" name="phPos" value="side"><span class="rc-mark" aria-hidden="true"></span><span>옆으로 누움</span></label>
+<label class="rc-option" for="phPosCombo"><input type="radio" id="phPosCombo" name="phPos" value="combo"><span class="rc-mark" aria-hidden="true"></span><span>뒤척임이 많음 — 두 자세가 섞여요</span></label>
+</div>
+</fieldset>
+<fieldset class="rc-q" data-q="1" id="phQ1">
+<legend><span class="rc-no">Q2</span>어깨 넓이는?</legend>
+<p class="ph-help">옆으로 누웠을 때 머리와 매트리스 사이 빈틈을 가늠하는 항목이에요. 잘 모르겠으면 '보통'을 고르세요.</p>
+<div class="rc-options">
+<label class="rc-option" for="phShNarrow"><input type="radio" id="phShNarrow" name="phSh" value="narrow"><span class="rc-mark" aria-hidden="true"></span><span>좁음</span></label>
+<label class="rc-option is-selected" for="phShMid"><input type="radio" id="phShMid" name="phSh" value="mid" checked><span class="rc-mark" aria-hidden="true"></span><span>보통</span></label>
+<label class="rc-option" for="phShWide"><input type="radio" id="phShWide" name="phSh" value="wide"><span class="rc-mark" aria-hidden="true"></span><span>넓음</span></label>
+</div>
+</fieldset>
+<fieldset class="rc-q" data-q="2" id="phQ2">
+<legend><span class="rc-no">Q3</span>매트리스는 어느 쪽인가요?</legend>
+<p class="ph-help">손으로 눌렀을 때 푹 들어가면 '푹신', 거의 안 들어가면 '단단'이에요.</p>
+<div class="rc-options">
+<label class="rc-option" for="phMatSoft"><input type="radio" id="phMatSoft" name="phMat" value="soft"><span class="rc-mark" aria-hidden="true"></span><span>푹신한 편</span></label>
+<label class="rc-option is-selected" for="phMatMid"><input type="radio" id="phMatMid" name="phMat" value="mid" checked><span class="rc-mark" aria-hidden="true"></span><span>보통</span></label>
+<label class="rc-option" for="phMatFirm"><input type="radio" id="phMatFirm" name="phMat" value="firm"><span class="rc-mark" aria-hidden="true"></span><span>단단한 편</span></label>
+</div>
+</fieldset>
+<div class="rc-actions"><button type="submit" class="btn btn-primary" id="phCalcBtn">시작 높이 찾기</button><button type="button" class="btn btn-ghost btn-sm" id="phReset">초기화</button></div>
+</form>
+<p class="rc-hint" id="phHint" hidden></p>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 결과는 머리를 올렸을 때 베개가 눌린 상태의 높이 기준이며, 일반적인 참고 정보입니다.</p>
+</div>
+
+<div class="tool-result" id="phResult" hidden aria-live="polite" data-level="pillow">
+<span class="eyebrow">찾은 시작 높이</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="phBadge">시작 높이</span><span class="tool-score">추천 높이 <strong id="phRange">7~9cm</strong></span></div>
+<h2 id="phTitle" tabindex="-1">결과</h2>
+<p id="phDesc"></p>
+<p class="ph-disclaimer ph-disclaimer--result"><strong>의학적 조언이 아닌 일반 참고 정보입니다.</strong> 통증 완화·치료를 목적으로 하지 않으며, 연구마다 권장 높이 결론이 다릅니다.</p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>시작 높이 (눌린 높이)</span><strong id="phM1">7~9cm</strong><small>머리를 올렸을 때 베개가 눌린 높이</small></div>
+<div class="hc-metric"><span>수건 1겹</span><strong id="phM2">약 1cm</strong><small>한 번에 1겹씩만 더하고 빼요</small></div>
+<div class="hc-metric"><span>조절 기간</span><strong id="phM3">1주</strong><small>1~2일 시작 → 5~7일 확정</small></div>
+<div class="hc-metric"><span>이번 보정</span><strong id="phM4">±0cm</strong><small id="phM4Sub">어깨 보통 · 매트리스 보통</small></div>
+</div>
+<p class="hc-detail" id="phDetail"></p>
+<h3 class="tool-sub">수건 1겹으로 1주 만에 맞추는 순서</h3>
+<ol class="tool-tips">
+<li><strong>1~2일차 — 시작 높이로 자고 아침 느낌 적어 두기</strong><p>지금 베개 높이와 시작 높이가 다르면 수건을 접어 베개 밑이나 커버 안에 넣어 맞춰 보세요. 수건 1겹은 약 1cm입니다.</p></li>
+<li><strong>3~4일차 — 높거나 낮으면 수건 1겹만 더하기·빼기</strong><p>턱이 가슴 쪽으로 당겨지면 1겹 빼고, 턱이 위로 들리면 1겹 더합니다. 한 번에 1겹씩만 바꾸세요.</p></li>
+<li><strong>5~6일차 — 같은 높이로 이틀 더 자 보기</strong><p>느낌이 확실해질 때까지 같은 높이를 유지합니다. 베개 솜이 눌려 낮아지면 수건 1겹으로 보정하세요.</p></li>
+<li><strong>7일차 — 이틀 연속 편안한 높이를 '내 베개 높이'로 확정</strong><p>확정한 높이는 머리를 올렸을 때 눌린 높이(cm)로 적어 두고, 새 베개를 고를 때 같은 기준으로 비교하세요.</p></li>
+</ol>
+<h3 class="tool-sub">아침에 느끼는 높음·낮음 신호</h3>
+<div class="ph-signals">
+<div class="ph-signal ph-signal--hi"><strong>높을 때</strong><p>턱이 가슴 쪽으로 당겨지고 목이 앞으로 꺾인 느낌 · 베개가 머리를 밀어 올리는 느낌</p></div>
+<div class="ph-signal ph-signal--lo"><strong>낮을 때</strong><p>턱이 위로 들리고 목 뒤가 빈 느낌 · 머리가 뒤로 젖혀지는 느낌</p></div>
+<div class="ph-signal ph-signal--ok"><strong>잘 맞을 때</strong><p>이마·턱·가슴이 대략 한 줄 · 아침에 목·어깨가 개운한 느낌</p></div>
+</div>
+
+<div class="gift-card" id="phGift" aria-label="부모님·가족 선물용 요약 카드">
+<div class="gift-card-head"><span class="eyebrow">GIFT CARD · 선물용 요약 카드</span><h3>부모님·가족께 보낼 베개 높이 카드</h3></div>
+<div class="gift-card-field"><label for="phTo">받는 분 호칭 (선택)</label><input id="phTo" type="text" maxlength="12" placeholder="예: 엄마, 아빠, 남편" autocomplete="off"><span class="ph-help">비워 두면 '부모님·가족'으로 적혀요. 이름·연락처는 저장하지 않아요.</span></div>
+<div class="gift-card-body" id="phGiftBody" aria-live="polite"></div>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-primary btn-sm" id="phCopyCard">요약 카드 복사</button>
+<button type="button" class="btn btn-ghost btn-sm" id="phCopyLink">공유 링크 복사</button>
+<button type="button" class="btn btn-ghost btn-sm" id="phShare" hidden>공유하기</button>
+</div>
+<p class="tool-note">공유 링크에는 고른 답 3개만 주소에 담겨, 받는 분이 링크를 열면 같은 결과가 바로 보여요.</p>
+</div>
+
+<div class="tool-result-actions">
+<a class="btn btn-ghost btn-sm" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 →</a>
+<a class="btn btn-ghost btn-sm" href="../replace-check/index.html">매트리스·프레임 교체 시기 체크 →</a>
+</div>
+</div>
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">높이를 정했다면, 같은 기준으로 비교해 볼 수 있는 제품</p>
+<ul class="affiliate-list">
+<li><a href="{{PILLOW_LINK}}" target="_blank" rel="noopener sponsored">경추 베개</a><span>높이 조절형·경추 지지형 등 형태별로 머리를 올렸을 때 눌린 높이를 확인해 보세요.</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다. 제품의 높이·재질·사용법은 상품 페이지에서 확인해 주세요.</p>
+</aside>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>베개를 바꿔도 아침이 뻐근하면, 침대와 침실 환경을 함께 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 고릅니다</h2>
+<div class="tool-formula">
+<p><strong>1) 기본 범위(눌린 높이 기준):</strong> <code>바로 누움 6~8cm · 뒤척임 8~10cm · 옆으로 누움 10~12cm</code> — 수면 자세에 따라 머리와 매트리스 사이 빈틈이 달라지는 만큼 기본 폭을 달리 잡습니다.</p>
+<p><strong>2) 어깨 넓이 보정:</strong> <code>옆으로·뒤척임: 좁음 -1cm · 보통 0 · 넓음 +1cm</code> — 바로 누울 때는 어깨 폭이 높이에 거의 영향을 주지 않아 보정하지 않습니다.</p>
+<p><strong>3) 매트리스 경도 보정:</strong> <code>푹신 -1cm · 보통 0 · 단단 +1cm</code> — 단단한 매트리스는 어깨가 덜 가라앉아 빈틈이 조금 커집니다.</p>
+<p><strong>4) 안전 범위:</strong> 자세별 상한(바로 누움 9cm · 뒤척임 12cm · 옆으로 15cm)과 최소 4cm로 제한해 극단적인 조합에서도 과도한 높이가 나오지 않게 했습니다.</p>
+<p>※ 연구마다 권장 높이 결론이 다르고 사람·베개·매트리스마다 다릅니다. 이 결과는 절대적인 정답이 아닌 '조절을 시작할 출발점'으로만 써 주세요. 의학적 조언이 아닌 일반 참고 정보입니다.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../replace-check/index.html"><strong>매트리스·프레임 교체 시기 1분 체크</strong><span>베개를 바꿔도 아침이 뻐근하다면 매트리스·프레임 상태를 먼저 점검해 보세요.</span></a>
+<a class="tool-guide-card" href="../movein-bed-checklist/index.html"><strong>이사·입주 D-day 침대 체크리스트</strong><span>새 침대를 들이고 첫 2주 동안 환기·습도·수평을 챙기는 체크리스트입니다.</span></a>
+<a class="tool-guide-card" href="../humidity-calc/index.html"><strong>겨울 침실 적정 습도·환기 계산기</strong><span>실내·바깥 온도와 창 결로 여부로 목표 습도와 하루 환기 횟수를 계산해 보세요.</span></a>
+</div>
+</div>
+
+{{PDF_LINE}}
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("phForm");
+  var result = document.getElementById("phResult");
+  if (!form || !result) return;
+  var hint = document.getElementById("phHint");
+  var toInput = document.getElementById("phTo");
+  var shareBtn = document.getElementById("phShare");
+  var last = null;
+
+  var POS = {
+    back: { label: "바로 누움", lo: 6, hi: 8, cap: 9,
+      desc: "바로 누우면 턱이 가슴 쪽으로 당겨지지 않고 목 뒤가 자연스럽게 받쳐지는 높이가 출발점이에요." },
+    side: { label: "옆으로 누움", lo: 10, hi: 12, cap: 15,
+      desc: "옆으로 누우면 어깨 높이만큼 머리와 매트리스 사이에 빈틈이 생겨요. 그 빈틈을 채워 주는 높이가 출발점이에요." },
+    combo: { label: "뒤척임이 많음", lo: 8, hi: 10, cap: 12,
+      desc: "뒤척임이 많으면 바로 누움과 옆으로 누움의 중간 높이가 무난해요. 두 자세 모두 편해야 하니까요." }
+  };
+  var SH = { narrow: { label: "좁음", d: -1 }, mid: { label: "보통", d: 0 }, wide: { label: "넓음", d: 1 } };
+  var MAT = { soft: { label: "푹신한 편", d: -1 }, mid: { label: "보통", d: 0 }, firm: { label: "단단한 편", d: 1 } };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+  function radioVal(name) {
+    var els = form.elements[name];
+    if (!els) return "";
+    if (els.length === undefined) return els.checked ? els.value : "";
+    for (var k = 0; k < els.length; k++) { if (els[k].checked) return els[k].value; }
+    return "";
+  }
+  function setRadio(name, value) {
+    var els = form.elements[name];
+    if (!els) return;
+    if (els.length === undefined) { els.checked = (els.value === value); return; }
+    for (var k = 0; k < els.length; k++) { els[k].checked = (els[k].value === value); }
+  }
+  function syncSelected() {
+    var groups = ["phPos", "phSh", "phMat"];
+    for (var g = 0; g < groups.length; g++) {
+      var els = form.elements[groups[g]];
+      if (!els) continue;
+      if (els.length === undefined) continue;
+      for (var k = 0; k < els.length; k++) {
+        var label = els[k].closest ? els[k].closest(".rc-option") : null;
+        if (label) label.classList.toggle("is-selected", !!els[k].checked);
+      }
+    }
+  }
+  function fmtSign(d) { return (d > 0 ? "+" : (d < 0 ? "-" : "±")) + Math.abs(d) + "cm"; }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  }
+  function shareUrlOf(posKey, shKey, matKey) {
+    var base = String(window.location.href).split("#")[0].split("?")[0];
+    return base + "?p=" + encodeURIComponent(posKey) + "&s=" + encodeURIComponent(shKey) + "&m=" + encodeURIComponent(matKey);
+  }
+  function recipient() {
+    var v = toInput && toInput.value ? toInput.value.replace(/\\s+/g, " ").trim() : "";
+    if (v.length > 12) v = v.slice(0, 12);
+    return v;
+  }
+  function renderGift() {
+    if (!last) return;
+    var to = recipient();
+    var head = to ? (to + "께 드리는 베개 높이 카드") : "부모님·가족께 드리는 베개 높이 카드";
+    var body = document.getElementById("phGiftBody");
+    if (!body) return;
+    body.innerHTML = '<p class="gift-card-title">' + esc(head) + '</p>' +
+      '<dl class="gift-card-list">' +
+      '<div><dt>자는 자세</dt><dd>' + esc(last.posLabel) + '</dd></div>' +
+      '<div><dt>어깨 넓이</dt><dd>' + esc(last.shLabel) + '</dd></div>' +
+      '<div><dt>매트리스 경도</dt><dd>' + esc(last.matLabel) + '</dd></div>' +
+      '<div class="is-key"><dt>시작 높이</dt><dd>' + esc(last.rangeTxt) + '</dd></div>' +
+      '<div><dt>맞추는 법</dt><dd>수건 1겹(약 1cm)씩 1주에 걸쳐 조절</dd></div>' +
+      '</dl>' +
+      '<p class="gift-card-foot">머리를 올렸을 때 눌린 높이 기준 · 의학적 조언이 아닌 일반 참고 정보입니다 · sleepspacelab.kr/pillow-height</p>';
+  }
+  function cardText() {
+    if (!last) return "";
+    var to = recipient();
+    var lines = [];
+    lines.push(to ? "[" + to + "께 — 베개 높이 추천 카드]" : "[베개 높이 추천 카드]");
+    lines.push("· 자는 자세: " + last.posLabel);
+    lines.push("· 어깨 넓이: " + last.shLabel);
+    lines.push("· 매트리스 경도: " + last.matLabel);
+    lines.push("· 시작 높이: " + last.rangeTxt + " (머리를 올렸을 때 눌린 높이)");
+    lines.push("· 맞추는 법: 수건 1겹(약 1cm)씩 1주에 걸쳐 조절");
+    lines.push("· 의학적 조언이 아닌 일반 참고 정보입니다.");
+    lines.push("같은 결과 보기: " + last.shareUrl);
+    return lines.join("\\n");
+  }
+
+  function compute(scroll) {
+    var posKey = radioVal("phPos");
+    var shKey = radioVal("phSh");
+    var matKey = radioVal("phMat");
+    var q0 = document.getElementById("phQ0");
+    if (!POS[posKey]) {
+      if (hint) { hint.hidden = false; hint.textContent = "Q1. 주로 자는 자세를 먼저 하나 골라 주세요."; }
+      if (q0) q0.classList.add("is-missing");
+      return;
+    }
+    if (hint) hint.hidden = true;
+    if (q0) q0.classList.remove("is-missing");
+    var shKey2 = SH[shKey] ? shKey : "mid";
+    var matKey2 = MAT[matKey] ? matKey : "mid";
+    var p = POS[posKey], s = SH[shKey2], m = MAT[matKey2];
+    var shoulderD = (posKey === "back") ? 0 : s.d;
+    var adj = shoulderD + m.d;
+    var lo = p.lo + adj, hi = p.hi + adj;
+    if (hi > p.cap) hi = p.cap;
+    if (lo > hi) lo = hi;
+    if (lo < 4) lo = 4;
+    if (hi > 15) hi = 15;
+    if (hi < lo + 1) hi = Math.min(15, lo + 1);
+    if (lo > hi) lo = hi;
+    var rangeTxt = lo + "~" + hi + "cm";
+    var adjTxt = (posKey === "back" ? "어깨 보정 없음" : "어깨 " + s.label + " " + fmtSign(s.d)) + " · 매트리스 " + m.label + " " + fmtSign(m.d);
+    var title = p.label + " · 어깨 " + s.label + " · 매트리스 " + m.label + " → 시작 높이 " + rangeTxt;
+    var desc = p.desc + " 어깨 " + s.label + ", 매트리스 " + m.label + " 기준으로 시작 높이는 " + rangeTxt + "예요. 머리를 올렸을 때 베개가 눌린 높이 기준입니다.";
+    var detail = "기본 " + p.lo + "~" + p.hi + "cm(" + p.label + ")" +
+      (posKey === "back" ? " · 어깨 보정 없음(바로 누움)" : " + 어깨 " + s.label + " " + fmtSign(s.d)) +
+      " + 매트리스 " + m.label + " " + fmtSign(m.d) + " = " + rangeTxt +
+      " · 자세별 상한 " + p.cap + "cm 이내 · 최소 4cm · 머리를 올렸을 때 눌린 높이 기준.";
+
+    document.getElementById("phRange").textContent = rangeTxt;
+    document.getElementById("phTitle").textContent = title;
+    document.getElementById("phDesc").textContent = desc;
+    document.getElementById("phM1").textContent = rangeTxt;
+    document.getElementById("phM2").textContent = "약 1cm";
+    document.getElementById("phM3").textContent = "1주";
+    document.getElementById("phM4").textContent = fmtSign(adj);
+    document.getElementById("phM4Sub").textContent = adjTxt;
+    document.getElementById("phDetail").textContent = detail;
+
+    last = {
+      posKey: posKey, shKey: shKey2, matKey: matKey2,
+      posLabel: p.label, shLabel: s.label, matLabel: m.label,
+      rangeTxt: rangeTxt, adj: adj, adjTxt: adjTxt,
+      shareUrl: shareUrlOf(posKey, shKey2, matKey2)
+    };
+    renderGift();
+    if (shareBtn) { try { shareBtn.hidden = !(navigator.share); } catch (e) { shareBtn.hidden = true; } }
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("phTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "pillow_height", level: posKey }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("change", function (e) {
+    var input = e.target;
+    if (!input || !input.matches || !input.matches("input[type=radio]")) return;
+    syncSelected();
+    if (radioVal("phPos")) compute(false);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  if (toInput) toInput.addEventListener("input", function () { renderGift(); });
+  document.getElementById("phReset").addEventListener("click", function () {
+    form.reset();
+    syncSelected();
+    if (hint) hint.hidden = true;
+    var q0 = document.getElementById("phQ0");
+    if (q0) q0.classList.remove("is-missing");
+    result.hidden = true; last = null;
+    var card = document.getElementById("phCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("phCopyCard").addEventListener("click", function () {
+    if (!last) return;
+    copyText(cardText(), "요약 카드를 복사했습니다.");
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "pillow_height", kind: "card" }); } catch (e) {}
+  });
+  document.getElementById("phCopyLink").addEventListener("click", function () {
+    if (!last) return;
+    copyText(last.shareUrl, "공유 링크를 복사했습니다.");
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "pillow_height", kind: "link" }); } catch (e) {}
+  });
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
+      if (!last || !navigator.share) return;
+      try {
+        navigator.share({ title: "베개 높이 추천 카드", text: cardText(), url: last.shareUrl });
+      } catch (e) {}
+    });
+  }
+
+  try {
+    var q = String(window.location.search || "").replace(/^\\?/, "").split("&");
+    var kv = {};
+    for (var i = 0; i < q.length; i++) {
+      var parts = q[i].split("=");
+      if (parts[0]) kv[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1] || "");
+    }
+    if (POS[kv.p]) {
+      setRadio("phPos", kv.p);
+      if (SH[kv.s]) setRadio("phSh", kv.s);
+      if (MAT[kv.m]) setRadio("phMat", kv.m);
+      syncSelected();
+      compute(false);
+    }
+  } catch (e) {}
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{DISCLOSURE}}", esc(disclosure))
+            .replace("{{PILLOW_LINK}}", esc(pillow_link))
+            .replace("{{PDF_LINE}}", pdf_download_line_html("../", "함께 받아 두면 좋은 겨울철 침실 셀프 체크리스트 PDF"))
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+
+    description = (
+        "베개 높이 찾기 3문항 도구. 주로 자는 자세(바로·옆으로·뒤척임), 어깨 넓이, 매트리스 경도만 고르면 "
+        "머리를 올렸을 때 눌린 시작 높이 범위(cm)와 수건 1겹 1주 조절법, 부모님·가족 선물용 요약 카드(복사·공유 링크)를 알려줍니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=PILLOW_URL,
+        name="베개 높이 찾기 (3문항)",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="베개 높이 찾기",
+    )
+    html_doc = page_shell(
+        title="베개 높이 찾기 — 자세·어깨 넓이·매트리스 경도 3문항 | " + SITE_TITLE,
+        description=description,
+        canonical=PILLOW_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="베개 높이 찾기 (3문항)">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-pillow-height",
+    )
+    out_dir = ROOT / "pillow-height"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 무료 미니 도구 7탄 — 결로 방지용품 재단표 계산기 (/condensation-kit/)
+# ---------------------------------------------------------------------------
+KIT_FAQS = [
+    {"q": "창 크기는 어떻게 추정하나요?",
+     "a": "창문 유형별 기준 크기(작은방 5평 150×150cm, 거실 10평 300×200cm, 베란다 4평 250×210cm)에 방 평수의 제곱근 비율(위아래 0.85~1.2배로 제한)을 곱해 10cm 단위로 반올림합니다. 실측 가로·세로(cm)를 입력하면 추정 대신 그 값을 그대로 씁니다."},
+    {"q": "뽁뽁이(단열시트) 장 수는 어떻게 계산하나요?",
+     "a": "1장 100×180cm 기준으로 가로 100 방향과 회전(가로 180) 방향 중 장 수가 적은 쪽을 고릅니다. 창을 조각 수만큼 균등한 폭으로 나눠 재단합니다. 예를 들어 150×150cm 창은 75×150cm 2조각(2장), 300×200cm 창은 시트를 눕혀 150×100cm 4조각(4장)이 됩니다. 실제로는 창틀 안쪽에 맞춰 1~2cm 크게 재단하면 붙이기 쉽습니다."},
+    {"q": "결로 방지 시트 롤 수는 어떻게 계산하나요?",
+     "a": "1롤(100cm×2m)을 폭 10cm 띠로 재단하면 2m 띠 10장이 나옵니다. 창 아래 가로 길이에 양쪽 코너 10cm씩을 더한 길이를 2m 띠로 나눠 창당 필요한 띠 장수를 구하고, 전체 띠 장수를 10으로 나눠 롤 수를 올림합니다. 제품 규격이 다르면 상품 페이지의 규격으로 다시 계산해 주세요."},
+    {"q": "문풍지는 얼마나 필요한가요?",
+     "a": "창 둘레 2×(가로+세로)에 창 개수를 곱하고 여유 10%를 더한 길이입니다. 문풍지는 창틀 틈새에 붙이는 용도라 창틀 둘레를 줄자로 재서 같은 방식으로 계산하면 더 정확합니다."},
+    {"q": "같은 평수인데 왜 창 크기가 다르다고 하나요?",
+     "a": "같은 평형이라도 창틀(샤시) 구조·벽 두께·리모델링 이력에 따라 창 크기가 20~30% 차이 날 수 있습니다. 이 계산기는 표준 가정 추정치이므로 주문 전 줄자로 실측해 가로·세로를 입력해 주세요."},
+    {"q": "뽁뽁이와 결로 방지 시트는 어떻게 다른가요?",
+     "a": "뽁뽁이(기포 단열시트)는 창 유리 전체에 붙여 찬 공기가 닿는 면을 줄이는 용도이고, 결로 방지 시트(물 흡수 시트지)는 창 아래·창틀에 붙여 맺힌 물기를 흡수하는 용도입니다. 열선반사유리·진공·그물 유리 등 특수한 유리에는 붙이지 말고, 제품별 사용법은 상품 안내를 확인해 주세요."},
+    {"q": "입력한 값은 저장되거나 전송되나요?",
+     "a": "아니요. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 입력값과 결과는 어느 서버로도 전송·저장되지 않습니다."},
+]
+
+
+def build_condensation_kit(posts):
+    """결로 방지용품 재단표 계산기 (/condensation-kit/index.html)."""
+    cta_url = CTA.get("url", "") or "#"
+    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    faqs = KIT_FAQS
+    by_slug = {p["slug"]: p for p in posts}
+    picks = [by_slug[s] for s in (
+        "hoeryong-parkview-january-movein-condensation-checklist",
+        "uijeongbu-apartment-winter-condensation",
+        "winter-heating-dry-bedroom-humidity-40-50",
+    ) if s in by_slug][:3]
+    related = "".join(post_card_html(p, "../") for p in picks)
+
+    disclosure = CTA.get("affiliate_disclosure", "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.")
+    sheet_link = CTA.get("coupang_condensation_sheet_url", "https://link.coupang.com/a/jLPPAbaxeC")
+    hygro_link = CTA.get("coupang_hygrometer_url", "https://link.coupang.com/a/jLPtyoMcai")
+
+    body = '''<div class="tool-page">
+<nav class="container tool-breadcrumb" aria-label="breadcrumb">
+<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li><a href="../index.html#tools">도구</a></li><li aria-current="page">결로 방지용품 재단표 계산기</li></ol>
+</nav>
+
+<div class="container tool-disclosure-wrap"><p class="affiliate-disclosure">{{DISCLOSURE}}</p></div>
+
+<section class="page-hero tool-hero">
+<div class="container tool-hero-grid">
+<div class="tool-hero-copy">
+<span class="eyebrow">FREE TOOL · 계산기 7탄</span>
+<h1>결로 방지용품<br>재단표 계산기</h1>
+<p class="lead">방 평수, 창문 유형(작은방·거실·베란다), 창 개수만 고르면 <strong>창문별 예상 가로×세로</strong>와 뽁뽁이·결로 방지 시트·문풍지의 <strong>롤 수 재단표</strong>, <strong>세트 체크리스트</strong>를 바로 만들어 드려요.</p>
+<ul class="tool-facts"><li>3가지만 선택 · 약 15초</li><li>실측값 선택 입력</li><li>입력값은 브라우저 밖으로 나가지 않아요</li></ul>
+<a class="btn btn-gold" href="#ckCard">재단표 만들기 ↓</a>
+</div>
+<div class="tool-hero-art">
+<svg viewBox="0 0 360 280" role="img" aria-label="창문 격자와 단열 시트 재단, 롤을 표현한 일러스트">
+<title>결로 방지용품 재단표 계산기 일러스트</title>
+<rect x="0" y="0" width="360" height="280" rx="24" fill="var(--surface)" stroke="var(--line)"/>
+<rect x="30" y="34" width="186" height="168" rx="10" fill="var(--ig-blue-soft)" stroke="var(--ig-blue)" stroke-width="2.5"/>
+<line x1="92" y1="34" x2="92" y2="202" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".55"/>
+<line x1="154" y1="34" x2="154" y2="202" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".55"/>
+<line x1="30" y1="118" x2="216" y2="118" stroke="var(--ig-blue)" stroke-width="1.5" opacity=".55"/>
+<text x="123" y="108" text-anchor="middle" font-size="12" font-weight="900" fill="var(--ig-blue)">150 × 150cm</text>
+<text x="123" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-3)">조각 75×150cm × 2장</text>
+<rect x="238" y="34" width="92" height="168" rx="14" fill="var(--ig-accent-soft)" stroke="var(--ig-accent)" stroke-width="2"/>
+<text x="284" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--ig-accent)">뽁뽁이 100×180</text>
+<rect x="250" y="68" width="68" height="18" rx="6" fill="var(--surface)" stroke="var(--ig-accent)" stroke-width="1.2"/>
+<text x="284" y="81" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">1번 창</text>
+<rect x="250" y="92" width="68" height="18" rx="6" fill="var(--surface)" stroke="var(--ig-accent)" stroke-width="1.2"/>
+<text x="284" y="105" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">2번 창</text>
+<rect x="250" y="120" width="68" height="66" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-dasharray="4 3"/>
+<text x="284" y="146" text-anchor="middle" font-size="8.5" fill="var(--ink-3)">문풍지</text>
+<text x="284" y="164" text-anchor="middle" font-size="11" font-weight="900" fill="var(--ig-accent)">6.6m</text>
+<rect x="30" y="220" width="300" height="38" rx="12" fill="var(--ig-accent-soft)"/>
+<text x="180" y="244" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ig-accent)">평수 · 창 유형 · 개수 → 창문별 재단표 + 세트 체크리스트</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="tool-section" id="calc">
+<div class="container container--narrow">
+
+<div class="tool-card" id="ckCard">
+<div class="tool-card-top"><h2>방·창문 조건 입력</h2><span>CONDENSATION KIT · 15초</span></div>
+<form id="ckForm" class="hc-form" novalidate>
+<div class="hc-field">
+<label for="ckPyeong">방 평수</label>
+<div class="hc-input-wrap"><input id="ckPyeong" name="ckPyeong" type="number" inputmode="decimal" min="1" max="60" step="0.5" value="5"><span>평</span></div>
+</div>
+<div class="hc-field">
+<label for="ckType">창문 유형</label>
+<select id="ckType" name="ckType"><option value="small" selected>작은방(침실) — 기준 150×150cm</option><option value="living">거실 — 기준 300×200cm</option><option value="balcony">베란다 — 기준 250×210cm</option></select>
+</div>
+<div class="hc-field">
+<label for="ckCount">창 개수</label>
+<div class="hc-input-wrap"><input id="ckCount" name="ckCount" type="number" inputmode="numeric" min="1" max="6" step="1" value="1"><span>개</span></div>
+</div>
+<details class="ck-advanced">
+<summary>실측 창 크기를 알고 있다면 (선택)</summary>
+<div class="ck-measure-row">
+<div class="hc-field"><label for="ckW">가로</label><div class="hc-input-wrap"><input id="ckW" name="ckW" type="number" inputmode="numeric" min="30" max="600" step="1" placeholder="예: 150"><span>cm</span></div></div>
+<div class="hc-field"><label for="ckH">세로</label><div class="hc-input-wrap"><input id="ckH" name="ckH" type="number" inputmode="numeric" min="30" max="600" step="1" placeholder="예: 150"><span>cm</span></div></div>
+</div>
+<p class="tool-note">창문이 모두 같은 크기일 때 입력하세요. 비워 두면 유형·평수 기준 표준 가정으로 계산합니다.</p>
+</details>
+<div class="hc-actions"><button type="submit" class="btn btn-primary" id="ckCalcBtn">재단표 만들기</button><button type="button" class="btn btn-ghost btn-sm" id="ckReset">초기화</button></div>
+</form>
+<p class="rc-hint" id="ckHint" hidden></p>
+<p class="tool-note">※ 입력값은 서버로 전송·저장되지 않고 지금 보는 브라우저에서만 계산됩니다. 표준 가정 추정치이므로 주문 전 줄자로 실측해 주세요.</p>
+</div>
+
+<div class="tool-result" id="ckResult" hidden aria-live="polite" data-level="kit">
+<span class="eyebrow">창문별 재단표</span>
+<div class="tool-result-badge-row"><span class="tool-badge" id="ckBadge">작은방 · 5평 · 창 1개</span><span class="tool-score">총 뽁뽁이 <strong id="ckTotalSheets">2장</strong></span></div>
+<h2 id="ckTitle" tabindex="-1">결과</h2>
+<p id="ckDesc"></p>
+<p class="ck-note"><strong>오차 안내</strong> — 표준 창 크기 가정 추정치입니다. 같은 평형도 창틀(샤시) 두께·이중창 구조 등에 따라 <strong>20~30% 차이</strong>가 날 수 있으니 주문 전 줄자로 실측하고, 제품의 권장 사용법을 확인하세요. 필요량에는 여유 10%를 포함했습니다.</p>
+<div class="hc-metrics">
+<div class="hc-metric"><span>뽁뽁이</span><strong id="ckM1">2장</strong><small>100×180cm 1장 기준</small></div>
+<div class="hc-metric"><span>결로 방지 시트</span><strong id="ckM2">1롤</strong><small id="ckM2Sub">100×2m 롤 · 2m 띠 1장 사용</small></div>
+<div class="hc-metric"><span>문풍지</span><strong id="ckM3">6.6m</strong><small>창 둘레 × 여유 10%</small></div>
+<div class="hc-metric"><span>창 1개당</span><strong id="ckM4">150×150cm</strong><small id="ckM4Sub">표준 가정 · 평수 보정 ×1.00</small></div>
+</div>
+<p class="hc-detail" id="ckDetail"></p>
+
+<h3 class="tool-sub">창문별 재단표</h3>
+<div class="ck-rows" id="ckRows"></div>
+
+<h3 class="tool-sub">세트 체크리스트</h3>
+<pre class="ck-checklist" id="ckCheck"></pre>
+<div class="tool-result-actions">
+<button type="button" class="btn btn-primary btn-sm" id="ckCopyCheck">세트 체크리스트 복사</button>
+<button type="button" class="btn btn-ghost btn-sm" id="ckCopyPlan">재단표 복사</button>
+</div>
+
+<div class="tool-result-actions">
+<a class="btn btn-ghost btn-sm" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단으로 결로 위험 먼저 보기 →</a>
+<a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기 →</a>
+</div>
+</div>
+
+<aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
+<p class="affiliate-box-title">재단표에 맞춰 비교해 볼 수 있는 제품</p>
+<ul class="affiliate-list">
+<li><a href="{{SHEET_LINK}}" target="_blank" rel="noopener sponsored">결로 방지 시트</a><span>창 아래·창틀에 붙이는 물 흡수 시트지 — 상품 페이지의 규격(cm·m)을 확인하세요.</span></li>
+<li><a href="{{HYGRO_LINK}}" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>시공 전후 실내 습도를 45~55%로 확인할 때 씁니다.</span></li>
+</ul>
+<p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다. 제품의 규격·용도·사용법은 상품 페이지에서 확인해 주세요.</p>
+</aside>
+
+<div class="tool-result tool-result--cta" aria-label="무료 수면·공간 정밀진단 안내">
+<div>
+<span class="cta-eyebrow">무료 수면·공간 정밀진단</span>
+<h3>창문 단열을 해도 결로가 계속되면, 침실 습도와 통풍을 함께 확인해 보세요</h3>
+<p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
+{{CTA_ASSURE}}
+</div>
+<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+</div>
+
+<div class="tool-guide">
+<h2>이렇게 계산합니다</h2>
+<div class="tool-formula">
+<p><strong>1) 창 크기 추정:</strong> <code>유형별 기준 크기 × √(방 평수 ÷ 기준 평수)</code> — 작은방 5평 150×150cm · 거실 10평 300×200cm · 베란다 4평 250×210cm. 보정은 0.85~1.2배로 제한하고 10cm 단위로 반올림합니다. 실측 가로·세로를 입력하면 그 값을 그대로 씁니다.</p>
+<p><strong>2) 뽁뽁이(1장 100×180cm):</strong> 가로 100 방향(세로 180 유지)과 회전 방향(가로 180·세로 100) 중 장 수가 적은 쪽을 고릅니다. <code>장 수 = ceil(가로 ÷ 시트 폭) × ceil(세로 ÷ 시트 높이)</code> · 창을 조각 수만큼 균등 폭으로 나눠 재단합니다.</p>
+<p><strong>3) 결로 방지 시트(1롤 100cm×2m):</strong> 폭 10cm 띠로 재단하면 2m 띠 10장이 나옵니다. <code>창당 띠 장수 = ceil((가로 + 20cm 코너 여유) ÷ 2m)</code> · <code>롤 수 = ceil(전체 띠 장수 ÷ 10)</code>.</p>
+<p><strong>4) 문풍지:</strong> <code>2 × (가로 + 세로) × 창 개수 × 1.1(여유 10%)</code> — 창틀 둘레에 붙이는 길이입니다.</p>
+<p>※ 같은 평형도 창틀 구조·벽 두께에 따라 창 크기가 20~30% 차이 날 수 있습니다. 주문 전 실측을 권장하며, 특수 유리(열선반사·진공·그물 유리 등)에는 단열시트를 붙이지 마세요. 이 도구는 일반적인 참고 정보입니다.</p>
+</div>
+<div class="tool-guide-grid" style="margin-top:14px">
+<a class="tool-guide-card" href="../diagnosis/index.html"><strong>30초 결로·곰팡이 위험도 자가진단</strong><span>결로·곰팡이 징후가 있다면 6문항으로 위험 등급과 실천 팁을 먼저 확인하세요.</span></a>
+<a class="tool-guide-card" href="../humidity-calc/index.html"><strong>겨울 침실 적정 습도·환기 계산기</strong><span>실내·바깥 온도와 창 결로 여부로 목표 습도와 하루 환기 횟수를 계산해 보세요.</span></a>
+<a class="tool-guide-card" href="../humidifier-dehumidifier-size/index.html"><strong>방 크기별 가습기·제습기 용량 계산기</strong><span>방 면적과 습도로 하루 필요 가습·제습량과 하루 가동시간을 계산해 보세요.</span></a>
+</div>
+</div>
+
+{{PDF_LINE}}
+
+<div class="tool-faq">
+<h2>자주 묻는 질문</h2>
+{{FAQ_HTML}}
+</div>
+
+<div class="tool-cta-wrap">{{CTA_BANNER}}</div>
+
+<div class="tool-related">
+<h2>함께 읽으면 좋은 인사이트</h2>
+<div class="card-grid">{{RELATED_POSTS}}</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("ckForm");
+  var result = document.getElementById("ckResult");
+  if (!form || !result) return;
+  var pyeongIn = document.getElementById("ckPyeong");
+  var typeSel = document.getElementById("ckType");
+  var countIn = document.getElementById("ckCount");
+  var wIn = document.getElementById("ckW");
+  var hIn = document.getElementById("ckH");
+  var hint = document.getElementById("ckHint");
+  var last = null;
+
+  var BASE = {
+    small: { label: "작은방(침실)", baseP: 5, w: 150, h: 150 },
+    living: { label: "거실", baseP: 10, w: 300, h: 200 },
+    balcony: { label: "베란다", baseP: 4, w: 250, h: 210 }
+  };
+  var SHEET_W = 100, SHEET_H = 180;
+  var STRIP_LEN = 200, ROLL_STRIPS = 10, CORNER = 10;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function trim(n) { return String(Math.round(n * 10) / 10); }
+  function fmt1(m) { return (Math.round(m * 10) / 10).toFixed(1); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
+  }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+    } else {
+      showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+    }
+  }
+  function planSheets(W, H) {
+    var a = { rot: false, cols: Math.ceil(W / SHEET_W), rows: Math.ceil(H / SHEET_H) };
+    a.sheets = a.cols * a.rows;
+    var b = { rot: true, cols: Math.ceil(W / SHEET_H), rows: Math.ceil(H / SHEET_W) };
+    b.sheets = b.cols * b.rows;
+    var best = (b.sheets < a.sheets) ? b : a;
+    best.pieceW = Math.ceil(W / best.cols);
+    best.pieceH = Math.ceil(H / best.rows);
+    return best;
+  }
+
+  function checklistText() {
+    var L = [];
+    L.push("[결로 방지 세트 체크리스트]");
+    L.push("· 조건: " + last.typeLabel + " · " + trim(last.pyeong) + "평 · 창 " + last.count + "개 · 창 1개당 " + last.W + "×" + last.H + "cm (" + (last.measured ? "실측 입력" : "표준 가정") + ")");
+    L.push("□ 뽁뽁이(기포 단열시트 100×180cm) " + last.sheetTotal + "장");
+    L.push("□ 결로 방지 시트(물 흡수 시트지 100×2m) " + last.rolls + "롤 — 2m 띠 " + last.stripTotal + "장 사용(폭 10cm)");
+    L.push("□ 문풍지 " + fmt1(last.mouldTotal) + "m (창 둘레 × 여유 10% 포함)");
+    L.push("□ 양면테이프 또는 물뿌리개(시트 부착용)");
+    L.push("□ 가위 · 줄자");
+    L.push("□ 디지털 온습도계 1개 (실내 45~55% 확인용)");
+    L.push("□ 마른 행주 (아침 창틀 물기 닦기)");
+    L.push("□ 시공 전: 창틀 먼지·유분 닦고 창문 닫힘 확인");
+    L.push("□ 특수 유리(열선반사·진공·그물 유리)는 붙이지 않기");
+    L.push("※ 표준 창 크기 가정 추정치예요. 주문 전 줄자로 실측하고 제품의 권장 사용법을 확인하세요.");
+    return L.join("\\n");
+  }
+  function planText() {
+    var L = [];
+    L.push("[창문별 재단표] " + last.typeLabel + " · " + trim(last.pyeong) + "평 · 창 " + last.count + "개 · 창 1개당 " + last.W + "×" + last.H + "cm");
+    for (var i = 1; i <= last.count; i++) {
+      L.push(i + "번 창 → 뽁뽁이 " + last.pieceW + "×" + last.pieceH + "cm " + last.pieces + "조각(" + last.sheetsPerWin + "장) · 결로 방지 시트 2m 띠 " + last.stripsPerWin + "장 · 문풍지 " + fmt1(last.perimPerWin) + "m");
+    }
+    L.push("총 필요량: 뽁뽁이 " + last.sheetTotal + "장 · 결로 방지 시트 " + last.rolls + "롤 · 문풍지 " + fmt1(last.mouldTotal) + "m");
+    return L.join("\\n");
+  }
+
+  function compute(scroll) {
+    var pyeong = clamp(num(pyeongIn.value, 5), 1, 60);
+    var typeKey = BASE[typeSel.value] ? typeSel.value : "small";
+    var count = clamp(Math.round(num(countIn.value, 1)), 1, 6);
+    var mw = parseFloat(wIn.value), mh = parseFloat(hIn.value);
+    var wOk = isFinite(mw) && mw >= 30 && mw <= 600;
+    var hOk = isFinite(mh) && mh >= 30 && mh <= 600;
+    var measured = wOk && hOk;
+    pyeongIn.value = trim(pyeong);
+    countIn.value = String(count);
+    if (wOk !== hOk) {
+      if (hint) { hint.hidden = false; hint.textContent = "실측 가로·세로를 모두 입력해야 실측값으로 계산해요. 한쪽만 있으면 표준 가정으로 계산합니다."; }
+    } else if (hint) {
+      hint.hidden = true;
+    }
+    var b = BASE[typeKey];
+    var rawScale = Math.sqrt(pyeong / b.baseP);
+    var scale = clamp(rawScale, 0.85, 1.2);
+    var W, H;
+    if (measured) { W = Math.round(clamp(mw, 30, 600)); H = Math.round(clamp(mh, 30, 600)); }
+    else { W = Math.round(b.w * scale / 10) * 10; H = Math.round(b.h * scale / 10) * 10; }
+    var plan = planSheets(W, H);
+    var sheetTotal = plan.sheets * count;
+    var stripsPerWin = Math.ceil((W + CORNER * 2) / STRIP_LEN);
+    var stripTotal = stripsPerWin * count;
+    var rolls = Math.ceil(stripTotal / ROLL_STRIPS);
+    var perimCm = 2 * (W + H) * 1.1;
+    var perimPerWin = Math.round(perimCm) / 100;
+    var mouldTotal = Math.round(perimCm * count) / 100;
+    var pieces = plan.cols * plan.rows;
+
+    document.getElementById("ckBadge").textContent = b.label + " · " + trim(pyeong) + "평 · 창 " + count + "개";
+    document.getElementById("ckTotalSheets").textContent = sheetTotal + "장";
+    document.getElementById("ckTitle").textContent = b.label + " " + trim(pyeong) + "평 · 창 " + count + "개 — 뽁뽁이 " + sheetTotal + "장 · 문풍지 " + fmt1(mouldTotal) + "m · 결로 방지 시트 " + rolls + "롤";
+    document.getElementById("ckDesc").textContent = (measured
+      ? "입력한 실측 크기 " + W + "×" + H + "cm를 모든 창에 적용했어요."
+      : b.label + " " + trim(pyeong) + "평 기준 표준 가정으로 창 1개당 " + W + "×" + H + "cm를 잡았어요.") +
+      " 뽁뽁이 100×180cm 1장 기준 " + plan.sheets + "장(조각 " + plan.pieceW + "×" + plan.pieceH + "cm " + pieces + "조각), 창 아래 결로 방지 시트 2m 띠 " + stripsPerWin + "장, 문풍지 " + fmt1(perimPerWin) + "m가 창 1개에 필요해요.";
+    document.getElementById("ckM1").textContent = sheetTotal + "장";
+    document.getElementById("ckM2").textContent = rolls + "롤";
+    document.getElementById("ckM2Sub").textContent = "100×2m 롤 · 2m 띠 " + stripTotal + "장 사용";
+    document.getElementById("ckM3").textContent = fmt1(mouldTotal) + "m";
+    document.getElementById("ckM4").textContent = W + "×" + H + "cm";
+    document.getElementById("ckM4Sub").textContent = measured ? "실측 입력값" : ("표준 가정 · 평수 보정 ×" + scale.toFixed(2));
+    document.getElementById("ckDetail").textContent = (measured ? "실측 입력값 적용" : ("평수 보정 √(" + trim(pyeong) + "÷" + b.baseP + ") = ×" + rawScale.toFixed(2) + " → 0.85~1.2배 제한 ×" + scale.toFixed(2))) +
+      " · 뽁뽁이: " + (plan.rot ? "시트를 눕혀(가로 180·세로 100)" : "시트를 세워(가로 100·세로 180)") + " " + plan.cols + "열 × " + plan.rows + "줄 = " + plan.sheets + "장" +
+      " · 결로 방지 시트: 창 아래 " + (W + CORNER * 2) + "cm(코너 10cm×2 포함) ÷ 2m → 2m 띠 " + stripsPerWin + "장/창" +
+      " · 문풍지: 둘레 " + (2 * (W + H)) + "cm × 여유 10% = " + fmt1(perimPerWin) + "m/창" +
+      " · 창 " + count + "개 합계 · 여유 10% 포함.";
+
+    var rowsHtml = "";
+    for (var i = 1; i <= count; i++) {
+      rowsHtml += '<div class="ck-row">' +
+        '<div class="ck-row-head"><strong>' + i + '번 창</strong><span>' + W + '×' + H + 'cm</span></div>' +
+        '<dl class="ck-row-grid">' +
+        '<div><dt>뽁뽁이 재단</dt><dd>' + (plan.rot ? "눕혀서 " : "세워서 ") + plan.cols + '열 × ' + plan.rows + '줄 → ' + plan.pieceW + '×' + plan.pieceH + 'cm ' + pieces + '조각</dd></div>' +
+        '<div><dt>뽁뽁이</dt><dd>' + plan.sheets + '장</dd></div>' +
+        '<div><dt>결로 방지 시트 띠</dt><dd>2m 띠 ' + stripsPerWin + '장 (창 아래 ' + (W + CORNER * 2) + 'cm)</dd></div>' +
+        '<div><dt>문풍지</dt><dd>' + fmt1(perimPerWin) + 'm</dd></div>' +
+        '</dl></div>';
+    }
+    document.getElementById("ckRows").innerHTML = rowsHtml;
+
+    last = {
+      typeLabel: b.label, pyeong: pyeong, count: count, measured: measured,
+      W: W, H: H, pieceW: plan.pieceW, pieceH: plan.pieceH, pieces: pieces,
+      sheetsPerWin: plan.sheets, sheetTotal: sheetTotal,
+      stripsPerWin: stripsPerWin, stripTotal: stripTotal, rolls: rolls,
+      perimPerWin: perimPerWin, mouldTotal: mouldTotal
+    };
+    document.getElementById("ckCheck").textContent = checklistText();
+    result.hidden = false;
+    if (scroll) {
+      try { document.getElementById("ckTitle").focus({ preventScroll: true }); } catch (e) {}
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { if (typeof window.gtag === "function") window.gtag("event", "tool_calculate", { tool_name: "condensation_kit", level: typeKey }); } catch (e) {}
+    }
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); compute(true); });
+  typeSel.addEventListener("change", function () { if (!result.hidden) compute(false); });
+  document.getElementById("ckReset").addEventListener("click", function () {
+    form.reset();
+    if (hint) hint.hidden = true;
+    result.hidden = true; last = null;
+    var card = document.getElementById("ckCard");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("ckCopyCheck").addEventListener("click", function () {
+    if (!last) return;
+    copyText(checklistText(), "세트 체크리스트를 복사했습니다.");
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "condensation_kit", kind: "checklist" }); } catch (e) {}
+  });
+  document.getElementById("ckCopyPlan").addEventListener("click", function () {
+    if (!last) return;
+    copyText(planText(), "재단표를 복사했습니다.");
+    try { if (typeof window.gtag === "function") window.gtag("event", "tool_copy", { tool_name: "condensation_kit", kind: "plan" }); } catch (e) {}
+  });
+})();
+</script>
+'''
+
+    body = (body
+            .replace("{{DISCLOSURE}}", esc(disclosure))
+            .replace("{{SHEET_LINK}}", esc(sheet_link))
+            .replace("{{HYGRO_LINK}}", esc(hygro_link))
+            .replace("{{PDF_LINE}}", pdf_download_line_html("../", "함께 받아 두면 좋은 겨울철 침실 셀프 체크리스트 PDF"))
+            .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
+            .replace("{{RELATED_POSTS}}", related)
+            .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
+            .replace("{{CTA_URL}}", esc(cta_url))
+            .replace("{{CTA_LABEL}}", esc(cta_label))
+            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+
+    description = (
+        "결로 방지용품 재단표 계산기. 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 "
+        "창문별 예상 가로×세로와 뽁뽁이·결로 방지 시트·문풍지의 필요량·롤 수 재단표, 세트 체크리스트를 만듭니다."
+    )
+    jsonld = tool_page_jsonld(
+        page_url=KIT_URL,
+        name="결로 방지용품 재단표 계산기",
+        description=description,
+        faqs=faqs,
+        breadcrumb_name="결로 방지용품 재단표 계산기",
+    )
+    html_doc = page_shell(
+        title="결로 방지용품 재단표 계산기 — 뽁뽁이·결로 방지 시트·문풍지 | " + SITE_TITLE,
+        description=description,
+        canonical=KIT_URL,
+        root="../",
+        active="index.html#tools",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="결로 방지용품 재단표 계산기">\n'
+            '<link rel="stylesheet" href="../assets/tools.css">\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-tool page-condensation-kit",
+    )
+    out_dir = ROOT / "condensation-kit"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
 def run_checks():
     """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0."""
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "templates" not in p.parts)
@@ -3488,6 +4398,8 @@ def build_feeds(posts):
         "Allow: /replace-check/",
         "Allow: /movein-bed-checklist/",
         "Allow: /humidifier-dehumidifier-size/",
+        "Allow: /pillow-height/",
+        "Allow: /condensation-kit/",
         "",
     ]
     for agent in ai_agents:
@@ -3521,6 +4433,8 @@ def build_feeds(posts):
         "- [매트리스·프레임 교체 시기 1분 체크](%s/replace-check/): 사용 기간·꺼짐·프레임 삐걱·곰팡이·세탁 주기·습도·환기 6문항으로 교체 신호 점수(0~100점)와 먼저 바꿔야 할 쪽(프레임·매트리스·습도 환경)을 알려줍니다." % SITE_URL,
         "- [이사·입주 D-day 침대 체크리스트](%s/movein-bed-checklist/): 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 보여주고 체크 상태를 브라우저에 저장합니다." % SITE_URL,
         "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
+        "- [베개 높이 찾기 (3문항)](%s/pillow-height/): 주로 자는 자세·어깨 넓이·매트리스 경도 3문항으로 시작 높이 범위(눌린 높이 cm)와 수건 1겹 1주 조절법, 부모님·가족 선물용 요약 카드(복사·공유 링크)를 제공합니다." % SITE_URL,
+        "- [결로 방지용품 재단표 계산기](%s/condensation-kit/): 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 창문별 예상 크기와 뽁뽁이·결로 방지 시트·문풍지 롤 수 재단표, 총 필요량, 세트 체크리스트(복사)를 만듭니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
@@ -3541,7 +4455,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, CHECKLIST_KR_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, CHECKLIST_KR_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
@@ -3550,6 +4464,8 @@ def build_feeds(posts):
         '<url><loc>%s/replace-check/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
         '<url><loc>%s/movein-bed-checklist/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, MOVEIN_UPDATED),
         '<url><loc>%s/humidifier-dehumidifier-size/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, SIZE_UPDATED),
+        '<url><loc>%s/pillow-height/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, PILLOW_UPDATED),
+        '<url><loc>%s/condensation-kit/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, KIT_UPDATED),
     ]
     for p in posts:
         urls.append(
@@ -3649,12 +4565,14 @@ def main():
     build_replace_check(posts)
     build_movein_checklist(posts)
     build_size_calculator(posts)
+    build_pillow_height(posts)
+    build_condensation_kit(posts)
     build_404()
     build_feeds(posts)
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
     if "--check" in sys.argv[1:]:
         sys.exit(run_checks())
 

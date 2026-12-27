@@ -5,6 +5,8 @@ Allow: /humidity-calc/
 Allow: /replace-check/
 Allow: /movein-bed-checklist/
 Allow: /humidifier-dehumidifier-size/
+Allow: /pillow-height/
+Allow: /condensation-kit/
 
 User-agent: OAI-SearchBot
 Allow: /

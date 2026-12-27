@@ -270,3 +270,62 @@
 @media print {
   .tool-result-actions, .tool-result--cta, .cta-banner { display: none !important; }
 }
+
+/* ==========================================================================
+   베개 높이 찾기 (/pillow-height/)
+   ========================================================================== */
+.ph-help { margin: -4px 0 10px; font-size: .8rem; line-height: 1.6; color: var(--ink-3); }
+.ph-disclaimer { margin: 0 0 14px; padding: 12px 15px; border-radius: 14px; background: var(--surface-2); border: 1px dashed var(--line-strong); font-size: .82rem; line-height: 1.65; color: var(--ink-2); }
+.ph-disclaimer strong { color: var(--ink); }
+.ph-disclaimer--result { margin: 12px 0 4px; border-style: solid; border-color: var(--line); }
+.tool-result[data-level="pillow"] { --level: var(--accent); --level-soft: var(--accent-soft); --level-ink: var(--accent); }
+[data-theme="dark"] .tool-result[data-level="pillow"] { --level: #7cc8b1; --level-ink: #9bdcc8; }
+.ph-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.ph-signal { padding: 14px 15px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); border-top-width: 3px; }
+.ph-signal strong { display: block; font-size: .9rem; margin-bottom: 4px; color: var(--ink); }
+.ph-signal p { margin: 0; font-size: .82rem; line-height: 1.65; color: var(--ink-2); }
+.ph-signal--hi { border-top-color: var(--warm); }
+.ph-signal--lo { border-top-color: var(--ig-blue); }
+.ph-signal--ok { border-top-color: var(--accent); }
+.gift-card { margin: 22px 0 0; padding: 20px 20px 16px; border-radius: 22px; background: linear-gradient(160deg, var(--gold-soft), var(--surface) 62%); border: 1.5px solid var(--gold); box-shadow: var(--shadow-sm); }
+.gift-card-head h3 { margin: 4px 0 10px; font-family: var(--font-serif); font-size: 1.15rem; letter-spacing: -.01em; }
+.gift-card-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.gift-card-field label { font-size: .82rem; font-weight: 700; color: var(--ink-2); }
+.gift-card-field input { max-width: 220px; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: .95rem; font-weight: 700; }
+.gift-card-field input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.gift-card-field .ph-help { margin: 0; }
+.gift-card-body { padding: 16px 16px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.gift-card-title { margin: 0 0 10px; font-family: var(--font-serif); font-weight: 800; font-size: 1.02rem; color: var(--ink); }
+.gift-card-list { margin: 0; display: grid; gap: 6px; }
+.gift-card-list > div { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 5px; border-bottom: 1px dashed var(--line); font-size: .86rem; }
+.gift-card-list dt { color: var(--ink-3); font-weight: 700; }
+.gift-card-list dd { margin: 0; color: var(--ink); font-weight: 700; text-align: right; }
+.gift-card-list .is-key dt, .gift-card-list .is-key dd { color: var(--accent); font-size: 1rem; }
+.gift-card-foot { margin: 10px 0 0; font-size: .74rem; color: var(--ink-3); line-height: 1.55; }
+
+/* ==========================================================================
+   결로 방지용품 재단표 계산기 (/condensation-kit/)
+   ========================================================================== */
+.ck-advanced { grid-column: 1 / -1; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); padding: 12px 14px; }
+.ck-advanced summary { cursor: pointer; font-size: .86rem; font-weight: 700; color: var(--ink-2); }
+.ck-advanced[open] summary { margin-bottom: 10px; }
+.ck-measure-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ck-note { margin: 12px 0 0; padding: 12px 15px; border-radius: 14px; background: var(--gold-soft); border: 1px solid var(--gold); font-size: .82rem; line-height: 1.65; color: var(--ink-2); }
+.ck-note strong { color: var(--ink); }
+.tool-result[data-level="kit"] { --level: #3c6e9f; --level-soft: #d9e6f2; --level-ink: #2f5c86; }
+[data-theme="dark"] .tool-result[data-level="kit"] { --level: #86add6; --level-ink: #a9c6e6; }
+.ck-rows { display: grid; gap: 10px; margin-top: 10px; }
+.ck-row { padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.ck-row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.ck-row-head strong { font-family: var(--font-serif); font-size: 1rem; color: var(--ink); }
+.ck-row-head span { font-size: .84rem; font-weight: 800; color: var(--accent); }
+.ck-row-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.ck-row-grid dt { font-size: .72rem; font-weight: 700; color: var(--ink-3); }
+.ck-row-grid dd { margin: 0; font-size: .86rem; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.ck-checklist { margin: 10px 0 0; padding: 16px 16px; border-radius: 16px; background: var(--surface-2); border: 1px dashed var(--line-strong); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; font-family: inherit; font-size: .86rem; line-height: 1.8; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .ph-signals { grid-template-columns: 1fr; }
+  .ck-row-grid, .ck-measure-row { grid-template-columns: 1fr; }
+  .gift-card { padding: 16px 14px 14px; }
+}
