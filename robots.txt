@@ -7,6 +7,14 @@ Allow: /movein-bed-checklist/
 Allow: /humidifier-dehumidifier-size/
 Allow: /pillow-height/
 Allow: /condensation-kit/
+Disallow: /scripts/
+Disallow: /templates/
+Disallow: /data/
+Disallow: /posts/*.md
+Disallow: /build.py
+Disallow: /config.json
+Disallow: /publish.sh
+Disallow: /.gitignore
 
 User-agent: OAI-SearchBot
 Allow: /

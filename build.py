@@ -58,6 +58,7 @@ PILLOW_UPDATED = "2026-12-27"
 KIT_UPDATED = "2026-12-27"
 CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
 CHECKLIST_KR_UPDATED = "2026-12-27"
+POLICY_UPDATED = "2026-12-27"
 TOOL_COUNT = 7
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
@@ -461,7 +462,7 @@ def fill_template(template: str, mapping: dict) -> str:
 def adsense_head() -> str:
     client = (ADS.get("adsense_client_id") or "").strip()
     if not ADS.get("enabled") or not client:
-        return "<!-- AdSense: config.json의 ads.enabled=true, ads.adsense_client_id 설정 시 자동 삽입됩니다 -->"
+        return ""
     return (
         '<meta name="google-adsense-account" content="%s">\n'
         '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>'
@@ -472,7 +473,7 @@ def adsense_head() -> str:
 def ad_slot(position: str) -> str:
     client = (ADS.get("adsense_client_id") or "").strip()
     if not ADS.get("enabled") or not client:
-        return "<!-- ad-slot:%s — config.json ads.enabled=true / ads.adsense_client_id 설정 시 자동 활성화 -->" % position
+        return ""
     slot = (ADS.get("slots") or {}).get(position, "")
     return (
         '<div class="ad-slot" data-ad-position="%s"><span class="ad-slot-label">광고</span>'
@@ -521,6 +522,12 @@ def footer_html(root: str = "") -> str:
         partner_link = '<a href="mailto:%s">광고·제휴 문의</a>' % esc(email)
     else:
         partner_link = '<button type="button" class="linklike" data-cta-open="partner">광고·제휴 문의</button>'
+    policy_links = (
+        '<li><a href="%scontact/index.html">문의하기</a></li>'
+        '<li><a href="%sprivacy/index.html">개인정보처리방침</a></li>'
+        '<li><a href="%sterms/index.html">이용약관</a></li>'
+        % (root, root, root)
+    )
     return (
         '<footer class="site-footer">'
         '<div class="container footer-grid">'
@@ -550,6 +557,7 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%ssitemap.xml">사이트맵</a></li>'
         '%s'
         '<li>%s</li>'
+        '%s'
         '</ul></div>'
         '</div>'
         '<div class="container footer-bottom">'
@@ -563,38 +571,53 @@ def footer_html(root: str = "") -> str:
             root, root, root, CHECKLIST_KR_REL, root, root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
+            policy_links,
             esc(FOOTER.get("disclaimer", "")), year, esc(FOOTER.get("copyright", SITE_TITLE)),
         )
     )
 
 
 def cta_dialog_html() -> str:
-    pending = CTA.get("pending_message", "신청 페이지를 준비하고 있습니다.")
-    hint = CTA.get("pending_hint", "")
-    partner_text = "광고·제휴 문의 채널을 준비하고 있습니다. 곧 이메일 또는 문의 폼이 연결됩니다."
+    """CTA·광고 제휴 안내 다이얼로그. 실제로 열 버튼(data-cta-open)이 있을 때만 출력한다."""
+    email = (SITE.get("email") or "").strip()
+    cta_url = (CTA.get("url") or "").strip()
+    need_cta = bool(CTA.get("enabled", True) and not cta_url)
+    need_partner = not email
+    if not need_cta and not need_partner:
+        return ""
+    panels = []
+    if need_cta:
+        pending = CTA.get("pending_message", "신청 페이지를 준비하고 있습니다.")
+        hint = (CTA.get("pending_hint") or "").strip()
+        panels.append(
+            '<div data-dialog-panel="cta">'
+            '<span class="eyebrow">준비 중</span>'
+            '<h2>%s</h2>'
+            '<p>%s</p>'
+            '<p class="small">%s</p>'
+            '%s'
+            '</div>'
+            % (
+                esc(CTA.get("title", "")), esc(pending), esc(CTA.get("note", "")),
+                ('<p class="dialog-hint">%s</p>' % esc(hint)) if hint else "",
+            )
+        )
+    if need_partner:
+        panels.append(
+            '<div data-dialog-panel="partner">'
+            '<span class="eyebrow">광고 · 제휴</span>'
+            '<h2>광고·제휴 문의</h2>'
+            '<p>문의 이메일을 준비하고 있습니다. 곧 이메일 또는 문의 폼이 연결됩니다.</p>'
+            '</div>'
+        )
     return (
         '<dialog id="ctaDialog" class="cta-dialog">'
         '<div class="cta-dialog-inner">'
         '<button type="button" class="dialog-close" data-dialog-close aria-label="닫기">×</button>'
-        '<div data-dialog-panel="cta">'
-        '<span class="eyebrow">준비 중</span>'
-        '<h2>%s</h2>'
-        '<p>%s</p>'
-        '<p class="small">%s</p>'
         '%s'
-        '</div>'
-        '<div data-dialog-panel="partner" hidden>'
-        '<span class="eyebrow">광고 · 제휴</span>'
-        '<h2>광고·제휴 문의</h2>'
-        '<p>%s</p>'
-        '</div>'
         '<div class="dialog-actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-close>확인</button></div>'
         '</div></dialog>'
-        % (
-            esc(CTA.get("title", "")), esc(pending), esc(CTA.get("note", "")),
-            ('<p class="dialog-hint">%s</p>' % esc(hint)) if hint else "",
-            esc(partner_text),
-        )
+        % "".join(panels)
     )
 
 
@@ -1616,6 +1639,343 @@ def build_about(posts):
         body_class="page-about",
     )
     (ROOT / "about.html").write_text(html_doc, encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 정책 페이지 3종 (/privacy/ · /terms/ · /contact/) — 애드센스 승인 필수 요건
+# ---------------------------------------------------------------------------
+PRIVACY_PROSE = """
+<h2 id="p1">1. 총칙</h2>
+<p>본 개인정보처리방침(이하 "방침")은 박상면의 수면·공간환경 연구소(이하 "연구소")가 운영하는 sleepspacelab.kr(이하 "사이트")와 사이트에서 제공하는 콘텐츠·무료 도구(이하 "서비스")를 이용하는 분들의 개인정보를 어떤 목적으로 수집하고, 어떻게 보관·파기하는지 안내합니다.</p>
+<p>사이트에는 별도의 회원가입·로그인 기능이 없으며, 연구소는 서비스 제공에 필요한 최소한의 개인정보만 수집합니다.</p>
+
+<h2 id="p2">2. 수집하는 개인정보 항목과 수집 방법</h2>
+<h3>① 무료 방문 점검·상담 신청</h3>
+<p>사이트의 신청 버튼으로 연결되는 Google Forms 신청서를 통해 아래 정보를 수집합니다.</p>
+<ul>
+<li><strong>필수 항목</strong>: 동네 / 아파트명, 현재 가장 관심 있는 항목, 연락받을 번호(문자·통화 가능), 개인정보 수집·이용 동의 여부</li>
+<li><strong>선택 항목</strong>: 사용 중인 매트리스 대략 연수</li>
+<li><strong>자동 수집 항목</strong>: 응답 제출 시각, 응답 접수 번호</li>
+</ul>
+<h3>② 이메일 문의</h3>
+<p>문의하기 페이지의 이메일로 직접 문의하시는 경우, 이메일 주소와 문의 본문에 적어 주신 내용을 수집합니다.</p>
+<h3>③ 서비스 이용 과정에서 자동으로 수집되는 정보</h3>
+<p>접속 IP 주소(익명 처리), 브라우저·기기 정보, 방문 페이지, 체류 시간, 유입 경로 등 이용 통계를 Google Analytics 4를 통해 쿠키 기반으로 수집합니다.</p>
+<h3>④ 무료 도구의 입력값</h3>
+<p>습도·환기 계산기, 자가진단, 교체 시기 체크, 체크리스트, 베개 높이 찾기, 결로 방지용품 재단표 계산기 등 무료 도구에 입력하는 값은 이용자의 브라우저에서만 계산·저장(브라우저 저장소)되며, 연구소의 서버로 전송되거나 저장되지 않습니다.</p>
+
+<h2 id="p3">3. 개인정보의 수집·이용 목적</h2>
+<ul>
+<li>무료 방문 점검 신청 접수, 일정 조율, 상담 회신 및 상담 기록 관리</li>
+<li>문의 응대 및 요청 사항 처리</li>
+<li>사이트 이용 통계 분석과 콘텐츠·무료 도구 개선</li>
+<li>광고를 게재하는 경우 광고 표시·측정 및 부정 이용 방지</li>
+</ul>
+<p>연구소는 수집한 정보를 위 목적 외로 이용하지 않으며, 개인정보를 제3자에게 판매하지 않습니다.</p>
+
+<h2 id="p4">4. 개인정보의 보유 및 이용 기간</h2>
+<p>수집·이용 목적이 달성되면 지체 없이 파기하는 것을 원칙으로 하며, 항목별 보관 기간은 아래와 같습니다.</p>
+<ul>
+<li><strong>무료 방문 점검·상담 신청 정보</strong>: 접수일로부터 6개월 동안 보관 후 파기합니다. 상담·점검 종료 후에는 그보다 먼저 파기할 수 있으며, 정보주체가 삭제를 요청하면 지체 없이 파기합니다.</li>
+<li><strong>이메일 문의</strong>: 응대 완료 후 지체 없이 파기합니다(늦어도 1년 이내).</li>
+<li><strong>이용 통계 데이터</strong>: Google Analytics 4의 데이터 보존 기간 설정에 따라 보관 후 자동 삭제됩니다.</li>
+<li>관계 법령에 따라 보관이 필요한 경우에는 해당 기간 동안 보관합니다.</li>
+</ul>
+
+<h2 id="p5">5. 개인정보의 파기 절차 및 방법</h2>
+<p>보관 기간이 지나거나 목적이 달성된 개인정보는 내부 절차에 따라 지체 없이 파기합니다. 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서가 있는 경우 분쇄합니다. 상담 관리 시트에 저장된 기록은 해당 행을 삭제하는 방법으로 파기합니다.</p>
+
+<h2 id="p6">6. 개인정보의 제3자 제공</h2>
+<p>연구소는 이용자의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다. 다만 법률에 특별한 규정이 있거나 수사·재판 등 법령에 따른 적법한 요청이 있는 경우에는 예외로 합니다.</p>
+
+<h2 id="p7">7. 개인정보 처리의 위탁 및 국외 이전</h2>
+<p>사이트는 아래의 외부 서비스(Google LLC 등)를 이용하며, 그 과정에서 개인정보가 국외(미국 등)의 서버에 저장·처리될 수 있습니다.</p>
+<ul>
+<li><strong>Google Forms · Google Sheets</strong>: 무료 방문 점검 신청 접수 및 상담 관리 / 이전 항목: 신청서에 적어 주신 정보 / 보유 기간: 위 4항의 보관 기간</li>
+<li><strong>Gmail (Google)</strong>: 이메일 문의 응대 / 이전 항목: 이메일 주소, 문의 내용 / 보유 기간: 문의 응대 완료 시까지</li>
+<li><strong>Google Analytics 4 (Google)</strong>: 이용 통계 분석 / 이전 항목: 익명화된 접속·이용 정보 / 보유 기간: Google Analytics 보존 설정에 따름</li>
+<li><strong>Google AdSense (Google)</strong>: 광고를 게재하는 경우 광고 표시·측정 / 이전 항목: 쿠키 기반 이용 정보 / 보유 기간: Google 정책에 따름</li>
+</ul>
+
+<h2 id="p8">8. 쿠키 및 유사 기술, 이용 통계·광고 고지</h2>
+<p>쿠키는 웹사이트가 이용자의 브라우저에 저장하는 작은 정보 파일입니다. 사이트는 아래와 같은 목적으로 쿠키를 사용합니다.</p>
+<h3>① Google Analytics 4 (이용 통계)</h3>
+<p>Google Analytics 4는 쿠키(예: _ga, _ga_*)를 이용해 방문 횟수, 방문 페이지, 체류 시간, 기기·유입 경로 등을 통계로 수집합니다. 개인을 직접 식별하지 않는 통계 목적이며, 브라우저 부가기능(Google Analytics 차단)이나 브라우저 설정으로 수집을 거부할 수 있습니다.</p>
+<h3>② Google AdSense (광고 쿠키)</h3>
+<p>사이트에 Google AdSense 광고를 게재하게 되면, Google과 제3자 공급업체가 쿠키를 사용하여 이용자의 이전 방문 기록(이 사이트 및 다른 웹사이트)을 기반으로 광고를 표시할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 사용 중지하거나, <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">www.aboutads.info/choices</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다.</p>
+<h3>③ 쿠키 저장 거부·삭제 방법</h3>
+<p>사용하는 브라우저의 설정에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 다만 화면 테마, 체크리스트 저장 등 일부 기능이 정상 동작하지 않을 수 있습니다.</p>
+<h3>④ EEA(유럽경제지역)·영국·스위스 이용자</h3>
+<p>해당 지역에서 광고가 게재되는 경우, Google 인증 동의 관리 플랫폼(CMP)을 통해 광고 쿠키와 개인정보 사용에 대한 동의를 요청합니다. 동의하지 않아도 사이트와 무료 도구는 이용할 수 있으며, 동의는 언제든지 철회할 수 있습니다.</p>
+
+<h2 id="p9">9. 제휴·외부 링크 안내</h2>
+<p>사이트의 일부 글에는 제휴 마케팅 링크(예: 쿠팡 파트너스)가 포함될 수 있으며, 제휴 링크를 통해 상품을 구매·이용하는 경우 연구소가 일정 수수료를 받을 수 있습니다. 이는 대가성 고지에 해당하며, 콘텐츠의 기준과 판단에는 영향을 주지 않습니다. 제휴 링크를 포함한 외부 사이트에는 해당 사업자의 개인정보처리방침이 적용되므로, 외부 사이트의 쿠키·정보 수집은 해당 사업자에게 문의해 주세요.</p>
+
+<h2 id="p10">10. 정보주체의 권리·의무 및 행사 방법</h2>
+<p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 요청할 수 있으며, 수집·이용 동의를 철회할 수 있습니다. <a href="../contact/index.html">문의하기</a> 페이지의 이메일로 요청하시면 본인 확인 후 지체 없이 처리해 드립니다. 상담 신청을 철회하거나 이메일 수신을 원하지 않는 경우에도 같은 이메일로 알려 주세요.</p>
+
+<h2 id="p11">11. 아동의 개인정보</h2>
+<p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 아동의 개인정보가 수집된 사실을 알게 된 경우 지체 없이 파기합니다.</p>
+
+<h2 id="p12">12. 개인정보의 안전성 확보 조치</h2>
+<ul>
+<li>개인정보에 접근할 수 있는 계정·권한을 최소한으로 제한하고, 접속 기록이 남는 계정으로 관리합니다.</li>
+<li>사이트는 HTTPS(SSL) 암호화 통신으로 제공하며, 상담 신청 응답 시트는 비공개로 관리합니다.</li>
+<li>무료 도구의 입력값은 브라우저에서만 처리되어 서버로 전송되지 않습니다.</li>
+</ul>
+
+<h2 id="p13">13. 개인정보 보호책임자 및 문의처</h2>
+<ul>
+<li><strong>개인정보 보호책임자</strong>: 박상면 (박상면의 수면·공간환경 연구소 운영자)</li>
+<li><strong>문의 이메일</strong>: <a href="mailto:sleepspacelab.kr@gmail.com">sleepspacelab.kr@gmail.com</a> (<a href="../contact/index.html">문의하기</a>)</li>
+</ul>
+<p>개인정보 침해로 구제를 받고자 하는 경우 아래 기관에 도움을 요청할 수 있습니다.</p>
+<ul>
+<li>개인정보분쟁조정위원회: 1833-6972 (<a href="https://www.kopico.go.kr" target="_blank" rel="noopener">www.kopico.go.kr</a>)</li>
+<li>개인정보침해신고센터: 국번 없이 118 (<a href="https://privacy.kisa.or.kr" target="_blank" rel="noopener">privacy.kisa.or.kr</a>)</li>
+<li>대검찰청: 국번 없이 1301 (<a href="https://www.spo.go.kr" target="_blank" rel="noopener">www.spo.go.kr</a>)</li>
+<li>경찰청: 국번 없이 182 (<a href="https://ecrm.cyber.go.kr" target="_blank" rel="noopener">ecrm.cyber.go.kr</a>)</li>
+</ul>
+
+<h2 id="p14">14. 방침의 변경</h2>
+<p>이 방침은 내용이 바뀌거나 관계 법령·서비스가 변경되면 개정할 수 있으며, 개정 시 시행 전에 사이트에 게시하고 시행일과 최종 개정일을 표시합니다. 이 방침은 2026년 12월 27일부터 시행합니다.</p>
+"""
+
+TERMS_PROSE = """
+<h2 id="t1">제1조 (목적)</h2>
+<p>본 약관은 박상면의 수면·공간환경 연구소(이하 "연구소")가 운영하는 sleepspacelab.kr(이하 "사이트") 및 사이트가 제공하는 글·인포그래픽·PDF 점검표·무료 도구(이하 "콘텐츠")의 이용 조건과 절차, 이용자와 연구소의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+
+<h2 id="t2">제2조 (정의)</h2>
+<ol>
+<li>"사이트"란 연구소가 운영하는 웹사이트(sleepspacelab.kr)를 말합니다.</li>
+<li>"콘텐츠"란 사이트에 게시된 글, 이미지, 인포그래픽, PDF 점검표를 말합니다.</li>
+<li>"무료 도구"란 습도·환기 계산기, 자가진단, 교체 시기 체크, 체크리스트, 베개 높이 찾기, 결로 방지용품 재단표 계산기 등 사이트에서 무료로 제공하는 계산기·도구를 말합니다.</li>
+<li>"이용자"란 사이트에 접속하여 콘텐츠와 무료 도구를 이용하는 분을 말합니다.</li>
+</ol>
+
+<h2 id="t3">제3조 (약관의 효력 및 변경)</h2>
+<ol>
+<li>본 약관은 사이트에 게시함으로써 효력이 발생합니다.</li>
+<li>연구소는 필요에 따라 약관을 변경할 수 있으며, 변경된 약관은 사이트에 게시한 날부터 적용합니다. 이용자에게 중요한 내용은 시행 전에 안내합니다.</li>
+<li>변경된 약관에 동의하지 않는 이용자는 사이트 이용을 중단할 수 있습니다.</li>
+</ol>
+
+<h2 id="t4">제4조 (서비스의 제공)</h2>
+<ol>
+<li>연구소는 콘텐츠와 무료 도구를 무료로 제공합니다. 무료 도구는 별도 회원가입이나 결제 없이 이용할 수 있습니다.</li>
+<li>연구소는 사이트의 내용·구성·기능을 변경하거나 제공을 중단할 수 있으며, 서비스 중단으로 발생한 손해에 대해서는 책임을 지지 않습니다. 다만 안정적인 운영을 위해 노력합니다.</li>
+<li>사이트는 정기 점검, 시스템 장애, 통신 두절 등 불가항력적인 사유로 일시 중단될 수 있습니다.</li>
+</ol>
+
+<h2 id="t5">제5조 (이용자의 의무)</h2>
+<ol>
+<li>이용자는 콘텐츠와 무료 도구를 참고 자료로만 활용하며, 중요한 결정은 의료진·제조사·전문가 등과 상담해 판단해야 합니다.</li>
+<li>이용자는 사이트 운영을 방해하는 행위(자동화된 대량 요청, 서버 부하 유발, 취약점 탐색 등)를 해서는 안 됩니다.</li>
+<li>이용자는 콘텐츠를 무단으로 복제·배포·판매하거나 상업적으로 재이용할 수 없습니다. 다만 출처(해당 페이지의 URL)를 표시한 개인적·비상업적 인용은 허용됩니다.</li>
+</ol>
+
+<h2 id="t6">제6조 (지식재산권)</h2>
+<ol>
+<li>사이트의 콘텐츠(글, 인포그래픽, 도구 화면, 디자인, PDF)에 대한 저작권은 연구소 또는 정당한 권리자에게 있습니다.</li>
+<li>이용자는 연구소의 사전 동의 없이 콘텐츠를 복제·수정·배포하거나 상업적으로 이용할 수 없습니다.</li>
+<li>인용할 때에는 글 제목과 URL 등 출처를 밝혀 주세요.</li>
+</ol>
+
+<h2 id="t7">제7조 (면책 고지 및 주의사항)</h2>
+<ol>
+<li>사이트의 모든 콘텐츠와 무료 도구의 결과는 일반적인 정보 제공 및 교육 목적의 내용이며, 의학적 진단·치료·처방을 대신하지 않습니다. 건강에 대한 걱정이 계속되면 의료진과 상담하시기 바랍니다.</li>
+<li>무료 도구의 결과는 이용자가 입력한 값과 일반적인 기준을 바탕으로 한 추정치입니다. 주거 환경·제품·계절·개인차에 따라 실제와 다를 수 있으며, 정확성과 완전성을 보장하지 않습니다.</li>
+<li>제품의 상태·수명·교체 시기·설치 방법 등은 제조사 설명서와 현장 상태를 우선으로 하며, 콘텐츠만으로 판단해 발생한 결과에 대해 연구소는 책임을 지지 않습니다.</li>
+<li>사이트에는 외부 사이트로 연결되는 링크와 제휴 마케팅 링크(예: 쿠팡 파트너스)가 포함될 수 있습니다. 제휴 링크를 통한 거래는 이용자와 해당 사업자 사이에서 이루어지며, 연구소는 외부 사이트의 내용·상품·거래·개인정보 처리에 대해 책임을 지지 않습니다. 연구소는 제휴 링크를 통한 구매에 대해 일정 수수료를 받을 수 있습니다.</li>
+<li>무료 방문 점검·상담 신청은 신청 자체로 비용이 청구되지 않으며, 세부 내용은 신청 후 안내드리는 절차와 현장 확인을 따릅니다.</li>
+<li>천재지변, 시스템 장애, 통신 장애 등 연구소가 통제할 수 없는 사유로 발생한 손해에 대해서는 책임을 지지 않습니다.</li>
+</ol>
+
+<h2 id="t8">제8조 (손해배상)</h2>
+<ol>
+<li>연구소는 무료로 제공되는 콘텐츠·무료 도구의 이용과 관련하여 고의 또는 중대한 과실이 없는 한 이용자에게 발생한 손해에 대해 책임을 지지 않습니다.</li>
+<li>이용자가 본 약관을 위반하여 연구소에 손해를 입힌 경우 이용자는 이를 배상해야 합니다.</li>
+</ol>
+
+<h2 id="t9">제9조 (준거법 및 분쟁 해결)</h2>
+<ol>
+<li>본 약관은 대한민국 법령에 따라 해석됩니다.</li>
+<li>사이트 이용과 관련한 분쟁은 상호 협의로 해결하며, 협의가 이루어지지 않는 경우 대한민국 법원의 관할에 따릅니다.</li>
+</ol>
+
+<h2 id="t10">제10조 (문의)</h2>
+<p>본 약관에 대한 문의는 <a href="../contact/index.html">문의하기</a> 페이지 또는 이메일(<a href="mailto:sleepspacelab.kr@gmail.com">sleepspacelab.kr@gmail.com</a>)로 연락해 주세요.</p>
+<p>본 약관은 2026년 12월 27일부터 시행합니다.</p>
+"""
+
+
+def _policy_jsonld(page_type, name, description, url):
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": page_type,
+                "@id": url + "#webpage",
+                "url": url,
+                "name": name,
+                "description": description,
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "about": {"@id": SITE_URL + "/#person"},
+                "publisher": {"@id": SITE_URL + "/#person"},
+                "dateModified": POLICY_UPDATED,
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": name, "item": url},
+                ],
+            },
+        ],
+    }
+
+
+def _write_policy_page(*, slug, page_type, h1, eyebrow, lead, meta_line, description, prose_html, card_html=""):
+    root = "../"
+    canonical = "%s/%s/" % (SITE_URL, slug)
+    body = (
+        '<section class="page-hero"><div class="container container--narrow">'
+        '<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p><p class="policy-meta">%s</p>'
+        '</div></section>'
+        '<section class="about-body"><div class="container container--narrow">'
+        '%s'
+        '<div class="prose">%s</div>'
+        '<nav class="policy-nav" aria-label="정책 및 안내 문서">'
+        '<a href="%sprivacy/index.html">개인정보처리방침</a>'
+        '<a href="%sterms/index.html">이용약관</a>'
+        '<a href="%scontact/index.html">문의하기</a>'
+        '<a href="%sabout.html">연구소 소개</a>'
+        '<a href="%sindex.html">홈으로</a>'
+        '</nav>'
+        '</div></section>'
+        % (
+            esc(eyebrow), esc(h1), esc(lead), esc(meta_line),
+            card_html, prose_html,
+            root, root, root, root, root,
+        )
+    )
+    jsonld = _policy_jsonld(page_type, h1, description, canonical)
+    html_doc = page_shell(
+        title="%s | %s" % (h1, SITE_TITLE),
+        description=description,
+        canonical=canonical,
+        root=root,
+        active="",
+        body=body,
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="%s">\n' % esc("%s — %s" % (h1, SITE_TITLE))
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-policy page-policy-%s" % slug,
+    )
+    out_dir = ROOT / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+
+
+def build_privacy():
+    _write_policy_page(
+        slug="privacy",
+        page_type="WebPage",
+        h1="개인정보처리방침",
+        eyebrow="PRIVACY POLICY",
+        lead="박상면의 수면·공간환경 연구소는 사이트를 이용하는 분들의 개인정보를 소중히 다루며, 어떤 정보를 어떤 목적으로 수집하고 어떻게 보관·파기하는지 이 방침에서 안내합니다.",
+        meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-27",
+        description=(
+            "박상면의 수면·공간환경 연구소(sleepspacelab.kr)의 개인정보처리방침입니다. 수집하는 개인정보 항목, 수집·이용 목적, "
+            "보관 기간과 파기 방법, Google Analytics·Google AdSense 광고 쿠키 고지, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
+        ),
+        prose_html=PRIVACY_PROSE,
+    )
+
+
+def build_terms():
+    _write_policy_page(
+        slug="terms",
+        page_type="WebPage",
+        h1="이용약관",
+        eyebrow="TERMS OF USE",
+        lead="사이트와 무료 도구·콘텐츠를 이용하기 전에 아래 이용 조건과 면책 고지를 확인해 주세요.",
+        meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-27",
+        description=(
+            "박상면의 수면·공간환경 연구소(sleepspacelab.kr) 이용약관입니다. 콘텐츠와 무료 도구 이용 조건, 지식재산권, "
+            "의학 정보 면책 고지, 제휴 링크 고지, 분쟁 해결 기준을 안내합니다."
+        ),
+        prose_html=TERMS_PROSE,
+    )
+
+
+def build_contact():
+    email = (SITE.get("email") or "").strip()
+    email_safe = esc(email)
+    mailto = "mailto:%s" % email_safe
+    cta_url = (CTA.get("url") or "").strip()
+    form_btn = (
+        '<a class="btn btn-ghost btn-sm" href="%s" target="_blank" rel="noopener">무료 방문 점검 신청서 열기 (30초)</a>' % esc(cta_url)
+    ) if cta_url else ""
+    card_html = (
+        '<div class="contact-card">'
+        '<span class="eyebrow">EMAIL</span>'
+        '<p class="contact-email"><a href="%s">%s</a></p>'
+        '<p>콘텐츠 오류·제안, 광고·제휴, 개인정보 관련 요청을 받는 공식 문의 이메일입니다. 보통 평일 기준 2~3일 이내에 답변드립니다.</p>'
+        '<p class="contact-actions"><a class="btn btn-primary btn-sm" href="%s">이메일 보내기</a>%s</p>'
+        '</div>'
+        % (mailto, email_safe, mailto, form_btn)
+    )
+    form_line = (
+        '<p><a class="btn btn-primary btn-sm" href="%s" target="_blank" rel="noopener">무료 방문 점검 신청서 열기 (30초)</a></p>' % esc(cta_url)
+    ) if cta_url else ""
+    prose = (
+        '<h2 id="c1">1. 문의 이메일</h2>'
+        '<p>모든 문의는 이메일 <a href="%s">%s</a>로 받고 있습니다. 아래 내용을 함께 적어 주시면 확인이 빠릅니다.</p>'
+        '<ul>'
+        '<li>문의 유형(콘텐츠 오류·제안 / 광고·제휴 / 개인정보 요청 / 상담 일정 변경 등)</li>'
+        '<li>관련 페이지 주소(글이나 도구의 URL)</li>'
+        '<li>회신받을 이메일 주소</li>'
+        '</ul>'
+        '<h2 id="c2">2. 무료 방문 점검 신청</h2>'
+        '<p>경기 북부(의정부·양주·동두천·포천·연천·철원) 지역의 무료 침대·침실 방문 점검은 아래 신청서(Google Forms)로 접수합니다. 방문 가능 지역이 아니어도 비대면 상담은 전국에서 신청할 수 있습니다.</p>'
+        '%s'
+        '<p>신청서에는 동네 / 아파트명, 관심 항목, 연락받을 번호, 개인정보 수집·이용 동의 여부를 적습니다(매트리스 사용 연수는 선택). 수집 항목과 보관 기간은 <a href="../privacy/index.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>'
+        '<h2 id="c3">3. 이런 문의를 받습니다</h2>'
+        '<ul>'
+        '<li><strong>콘텐츠·무료 도구 오류 제보와 개선 제안</strong> — 계산 결과가 이상하거나 설명이 이해되지 않는 부분, 오탈자 등</li>'
+        '<li><strong>광고·제휴·협업 문의</strong> — 광고 게재, 제휴, 콘텐츠 협업 제안</li>'
+        '<li><strong>개인정보 관련 요청</strong> — 상담 신청 정보의 열람·정정·삭제·처리 정지, 동의 철회</li>'
+        '<li><strong>상담 신청 후 일정 변경·취소</strong> — 신청하신 연락처와 동네를 함께 알려 주세요</li>'
+        '</ul>'
+        '<h2 id="c4">4. 안내 사항</h2>'
+        '<ul>'
+        '<li>사이트에는 특정 고객의 개인정보나 내부 영업 자료를 게시하지 않으며, 문의 답변에서도 이를 공유하지 않습니다.</li>'
+        '<li>방문 점검·상담 관련 개별 사정은 신청서 접수 후 안내드리는 채널에서 다룹니다.</li>'
+        '<li>의학적 진단·치료에 대한 개별 상담은 드리지 않습니다. 건강에 대한 걱정이 계속되면 의료진과 상담하시길 권합니다.</li>'
+        '<li>답변은 사실 확인과 일정에 따라 평일 기준 2~3일 정도 걸릴 수 있습니다.</li>'
+        '</ul>'
+        % (mailto, email_safe, form_line)
+    )
+    _write_policy_page(
+        slug="contact",
+        page_type="ContactPage",
+        h1="문의하기",
+        eyebrow="CONTACT",
+        lead="콘텐츠 오류·제안, 광고·제휴, 개인정보 관련 요청, 무료 방문 점검 신청을 이 페이지에서 안내합니다.",
+        meta_line="공식 문의 이메일 %s · 무료 방문 점검 신청서 연결" % email,
+        description=(
+            "박상면의 수면·공간환경 연구소(sleepspacelab.kr) 문의 안내입니다. 콘텐츠 오류·제안, 광고·제휴, 개인정보 요청은 "
+            "이메일 sleepspacelab.kr@gmail.com으로, 경기 북부 무료 방문 점검은 신청서로 접수합니다."
+        ),
+        prose_html=prose,
+        card_html=card_html,
+    )
 
 
 def build_diagnosis(posts):
@@ -3654,11 +4014,30 @@ def build_pillow_height(posts):
     }
   }
   function fmtSign(d) { return (d > 0 ? "+" : (d < 0 ? "-" : "±")) + Math.abs(d) + "cm"; }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
   function copyText(text, okMsg) {
+    var fail = function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () {
+        if (legacyCopy(text)) { showToast(okMsg); } else { fail(); }
+      });
     } else {
-      showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+      if (legacyCopy(text)) { showToast(okMsg); } else { fail(); }
     }
   }
   function shareUrlOf(posKey, shKey, matKey) {
@@ -4090,11 +4469,30 @@ def build_condensation_kit(posts):
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(function () { t.classList.remove("is-visible"); }, 2200);
   }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
   function copyText(text, okMsg) {
+    var fail = function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () { showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요."); });
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () {
+        if (legacyCopy(text)) { showToast(okMsg); } else { fail(); }
+      });
     } else {
-      showToast("복사가 막혀 있어요. 화면을 길게 눌러 복사해 주세요.");
+      if (legacyCopy(text)) { showToast(okMsg); } else { fail(); }
     }
   }
   function planSheets(W, H) {
@@ -4294,6 +4692,7 @@ def build_condensation_kit(posts):
             '<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="결로 방지용품 재단표 계산기">\n'
             '<link rel="stylesheet" href="../assets/tools.css">\n'
+            '<style>.ck-advanced summary { padding: 8px 0; } .ck-advanced[open] summary { margin-bottom: 4px; }</style>\n'
             + jsonld_script(jsonld)
         ),
         body_class="page-tool page-condensation-kit",
@@ -4423,6 +4822,15 @@ def build_feeds(posts):
         "Allow: /humidifier-dehumidifier-size/",
         "Allow: /pillow-height/",
         "Allow: /condensation-kit/",
+        # 내부 빌드·운영 파일은 색인하지 않는다 (공개 HTML·도구·이미지·PDF는 그대로 허용)
+        "Disallow: /scripts/",
+        "Disallow: /templates/",
+        "Disallow: /data/",
+        "Disallow: /posts/*.md",
+        "Disallow: /build.py",
+        "Disallow: /config.json",
+        "Disallow: /publish.sh",
+        "Disallow: /.gitignore",
         "",
     ]
     for agent in ai_agents:
@@ -4447,6 +4855,9 @@ def build_feeds(posts):
         "- 지역: %s" % one_line(SITE.get("region", "")),
         "- 언어: 한국어 (ko)",
         "- 연구소 소개: %s/about.html" % SITE_URL,
+        "- 개인정보처리방침: %s/privacy/" % SITE_URL,
+        "- 이용약관: %s/terms/" % SITE_URL,
+        "- 문의: %s/contact/" % SITE_URL,
         "- 사이트맵: %s/sitemap.xml" % SITE_URL,
         "",
         "## 무료 도구",
@@ -4478,10 +4889,13 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, CHECKLIST_KR_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
+        '<url><loc>%s/privacy/</loc><lastmod>%s</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>' % (SITE_URL, POLICY_UPDATED),
+        '<url><loc>%s/terms/</loc><lastmod>%s</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>' % (SITE_URL, POLICY_UPDATED),
+        '<url><loc>%s/contact/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>' % (SITE_URL, POLICY_UPDATED),
         '<url><loc>%s/diagnosis/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, DIAGNOSIS_UPDATED),
         '<url><loc>%s/humidity-calc/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
         '<url><loc>%s/replace-check/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, TOOLS_UPDATED),
@@ -4562,6 +4976,8 @@ def build_feeds(posts):
     (ROOT / "feed.json").write_text(json.dumps(feed, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ads.txt when AdSense is configured
+    # 승인 전에는 빈 ads.txt도 올리지 않는다(404 유지). ads.enabled=true + ads.adsense_client_id(ca-pub-…)를
+    # 설정하고 build.py를 다시 실행하면 아래 코드가 ads.txt 1줄을 자동 생성한다.
     client = (ADS.get("adsense_client_id") or "").strip()
     if ADS.get("enabled") and client.startswith("ca-"):
         pub = client[3:]
@@ -4583,6 +4999,9 @@ def main():
     for p in posts:
         build_post(p, posts)
     build_about(posts)
+    build_privacy()
+    build_terms()
+    build_contact()
     build_diagnosis(posts)
     build_humidity_calc(posts)
     build_replace_check(posts)
@@ -4595,7 +5014,7 @@ def main():
     print("Built %d posts:" % len(posts))
     for p in posts:
         print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+    print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
     if "--check" in sys.argv[1:]:
         sys.exit(run_checks())
 

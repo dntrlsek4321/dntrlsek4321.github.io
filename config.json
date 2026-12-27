@@ -10,7 +10,7 @@
     "lang": "ko",
     "locale": "ko_KR",
     "region": "의정부·양주·동두천·포천·연천·철원 (경기 북부)",
-    "email": "",
+    "email": "sleepspacelab.kr@gmail.com",
     "founded": "2026",
     "theme_color": "#1f5b4f",
     "twitter_handle": "",
@@ -46,8 +46,7 @@
     "button_label": "경기 북부 무료 방문 점검 신청하기 (30초)",
     "note": "경기 북부(의정부·양주·동두천·포천·연천·철원) 무료 방문 점검 · 방문 지역 외 비대면 상담(전국 가능) · 구글폼으로 30초 만에 신청",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform",
-    "pending_message": "무료 수면·공간 정밀진단 신청 페이지를 준비하고 있습니다. 곧 이 버튼이 구글폼(또는 카카오 채널) 신청서로 바로 연결됩니다.",
-    "pending_hint": "관리 방법: config.json의 cta.url 값에 신청 링크를 넣고 python3 build.py 를 다시 실행하면 모든 글의 버튼이 한 번에 연결됩니다."
+    "pending_message": "무료 수면·공간 정밀진단 신청 페이지를 준비하고 있습니다. 곧 이 버튼이 구글폼(또는 카카오 채널) 신청서로 바로 연결됩니다."
   },
   "ads": {
     "enabled": false,

@@ -461,6 +461,18 @@ button { font: inherit; cursor: pointer; }
 .about-body { padding: 50px 0 70px; }
 .about-body .prose { max-width: 760px; }
 
+/* ---------- Policy pages (privacy · terms · contact) ---------- */
+.policy-meta { margin: 14px 0 0; font-size: .84rem; color: var(--ink-3); line-height: 1.6; }
+.policy-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; max-width: 760px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .88rem; }
+.policy-nav a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.policy-nav a:hover { text-decoration: underline; }
+.contact-card { display: grid; gap: 8px; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 0 0 26px; box-shadow: var(--shadow-sm); }
+.contact-card p { margin: 0; color: var(--ink-2); font-size: .94rem; line-height: 1.7; }
+.contact-card .contact-email { font-family: var(--font-serif); font-size: clamp(1.05rem, 3.4vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; word-break: break-all; }
+.contact-card .contact-email a { color: var(--accent); text-decoration: none; }
+.contact-card .contact-email a:hover { text-decoration: underline; }
+.contact-card .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 52px 0 30px; margin-top: 40px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, .8fr); gap: 36px; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
