@@ -1700,9 +1700,9 @@ PRIVACY_PROSE = """
 <h2 id="p8">8. 쿠키 및 유사 기술, 이용 통계·광고 고지</h2>
 <p>쿠키는 웹사이트가 이용자의 브라우저에 저장하는 작은 정보 파일입니다. 사이트는 아래와 같은 목적으로 쿠키를 사용합니다.</p>
 <h3>① Google Analytics 4 (이용 통계)</h3>
-<p>Google Analytics 4는 쿠키(예: _ga, _ga_*)를 이용해 방문 횟수, 방문 페이지, 체류 시간, 기기·유입 경로 등을 통계로 수집합니다. 개인을 직접 식별하지 않는 통계 목적이며, 브라우저 부가기능(Google Analytics 차단)이나 브라우저 설정으로 수집을 거부할 수 있습니다.</p>
+<p>Google Analytics 4는 쿠키(예: _ga, _ga_*)를 이용해 방문 횟수, 방문 페이지, 체류 시간, 기기·유입 경로 등을 통계로 수집합니다. 개인을 직접 식별하지 않는 통계 목적이며, 브라우저 부가기능(<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google 애널리틱스 차단</a>)이나 브라우저 설정으로 수집을 거부할 수 있습니다.</p>
 <h3>② Google AdSense (광고 쿠키)</h3>
-<p>사이트에 Google AdSense 광고를 게재하게 되면, Google과 제3자 공급업체가 쿠키를 사용하여 이용자의 이전 방문 기록(이 사이트 및 다른 웹사이트)을 기반으로 광고를 표시할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 사용 중지하거나, <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">www.aboutads.info/choices</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다.</p>
+<p>사이트에 Google AdSense 광고를 게재하게 되면, Google과 제3자 공급업체가 쿠키를 사용하여 이용자의 이전 방문 기록(이 사이트 및 다른 웹사이트)을 기반으로 광고를 표시할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 사용 중지하거나, <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">www.aboutads.info/choices</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다. Google이 파트너 사이트의 정보를 어떻게 사용하는지는 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google의 파트너 사이트 데이터 사용 안내</a>에서 확인할 수 있습니다.</p>
 <h3>③ 쿠키 저장 거부·삭제 방법</h3>
 <p>사용하는 브라우저의 설정에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 다만 화면 테마, 체크리스트 저장 등 일부 기능이 정상 동작하지 않을 수 있습니다.</p>
 <h3>④ EEA(유럽경제지역)·영국·스위스 이용자</h3>
@@ -1743,7 +1743,7 @@ PRIVACY_PROSE = """
 
 TERMS_PROSE = """
 <h2 id="t1">제1조 (목적)</h2>
-<p>본 약관은 박상면의 수면·공간환경 연구소(이하 "연구소")가 운영하는 sleepspacelab.kr(이하 "사이트") 및 사이트가 제공하는 글·인포그래픽·PDF 점검표·무료 도구(이하 "콘텐츠")의 이용 조건과 절차, 이용자와 연구소의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
+<p>본 약관은 박상면의 수면·공간환경 연구소(이하 "연구소")가 운영하는 sleepspacelab.kr(이하 "사이트") 및 사이트가 제공하는 글·인포그래픽·PDF 점검표(이하 "콘텐츠")와 무료 도구의 이용 조건과 절차, 이용자와 연구소의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</p>
 
 <h2 id="t2">제2조 (정의)</h2>
 <ol>
@@ -1837,15 +1837,33 @@ def _policy_jsonld(page_type, name, description, url):
     }
 
 
+def _policy_toc_html(prose_html: str) -> str:
+    """정책 페이지의 h2 id를 모아 접이식 목차(details)를 만든다. (2026-12-27 2차 검수)"""
+    items = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', prose_html, flags=re.S)
+    if len(items) < 3:
+        return ""
+    lis = "".join(
+        '<li><a href="#%s">%s</a></li>' % (esc(i), re.sub(r"<[^>]+>", "", t).strip())
+        for i, t in items
+    )
+    return (
+        '<details class="policy-toc">'
+        '<summary>이 페이지 목차 (%d개 항목)</summary>'
+        '<ol>%s</ol></details>'
+        % (len(items), lis)
+    )
+
+
 def _write_policy_page(*, slug, page_type, h1, eyebrow, lead, meta_line, description, prose_html, card_html=""):
     root = "../"
     canonical = "%s/%s/" % (SITE_URL, slug)
+    toc_html = _policy_toc_html(prose_html)
     body = (
         '<section class="page-hero"><div class="container container--narrow">'
         '<span class="eyebrow">%s</span><h1>%s</h1><p class="lead">%s</p><p class="policy-meta">%s</p>'
         '</div></section>'
         '<section class="about-body"><div class="container container--narrow">'
-        '%s'
+        '%s%s'
         '<div class="prose">%s</div>'
         '<nav class="policy-nav" aria-label="정책 및 안내 문서">'
         '<a href="%sprivacy/index.html">개인정보처리방침</a>'
@@ -1857,7 +1875,7 @@ def _write_policy_page(*, slug, page_type, h1, eyebrow, lead, meta_line, descrip
         '</div></section>'
         % (
             esc(eyebrow), esc(h1), esc(lead), esc(meta_line),
-            card_html, prose_html,
+            card_html, toc_html, prose_html,
             root, root, root, root, root,
         )
     )
@@ -1891,8 +1909,8 @@ def build_privacy():
         lead="박상면의 수면·공간환경 연구소는 사이트를 이용하는 분들의 개인정보를 소중히 다루며, 어떤 정보를 어떤 목적으로 수집하고 어떻게 보관·파기하는지 이 방침에서 안내합니다.",
         meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-27",
         description=(
-            "박상면의 수면·공간환경 연구소(sleepspacelab.kr)의 개인정보처리방침입니다. 수집하는 개인정보 항목, 수집·이용 목적, "
-            "보관 기간과 파기 방법, Google Analytics·Google AdSense 광고 쿠키 고지, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
+            "박상면의 수면·공간환경 연구소(sleepspacelab.kr)의 개인정보처리방침입니다. 수집 항목, 이용 목적, "
+            "보관 기간과 파기 방법, Google Analytics·AdSense 광고 쿠키 고지, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
         ),
         prose_html=PRIVACY_PROSE,
     )
@@ -1926,7 +1944,7 @@ def build_contact():
         '<div class="contact-card">'
         '<span class="eyebrow">EMAIL</span>'
         '<p class="contact-email"><a href="%s">%s</a></p>'
-        '<p>콘텐츠 오류·제안, 광고·제휴, 개인정보 관련 요청을 받는 공식 문의 이메일입니다. 보통 평일 기준 2~3일 이내에 답변드립니다.</p>'
+        '<p>콘텐츠 오류·제안, 광고·제휴, 개인정보 관련 요청을 받는 공식 문의 이메일입니다. 보통 평일 기준 2~3일 정도 걸립니다.</p>'
         '<p class="contact-actions"><a class="btn btn-primary btn-sm" href="%s">이메일 보내기</a>%s</p>'
         '</div>'
         % (mailto, email_safe, mailto, form_btn)
@@ -3278,7 +3296,7 @@ def build_movein_checklist(posts):
     description = (
         "이사·입주 D-day 침대 체크리스트. 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별로 "
         "프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽과 5cm 이상 간격, 환기·습도 등 15개 항목을 보여주고 "
-        "체크 상태를 브라우저에 자동 저장합니다. 인쇄·PDF 저장용 레이아웃과 무료 방문 점검 신청을 함께 제공합니다."
+        "체크 상태를 브라우저에 자동 저장합니다. 인쇄·PDF용 레이아웃도 제공합니다."
     )
     jsonld = tool_page_jsonld(
         page_url=MOVEIN_URL,
@@ -4692,7 +4710,7 @@ def build_condensation_kit(posts):
             '<meta property="og:image:height" content="630">\n'
             '<meta property="og:image:alt" content="결로 방지용품 재단표 계산기">\n'
             '<link rel="stylesheet" href="../assets/tools.css">\n'
-            '<style>.ck-advanced summary { padding: 8px 0; } .ck-advanced[open] summary { margin-bottom: 4px; }</style>\n'
+            '<style>.ck-advanced summary { padding: 11px 0; } .ck-advanced[open] summary { margin-bottom: 4px; }</style>\n'
             + jsonld_script(jsonld)
         ),
         body_class="page-tool page-condensation-kit",

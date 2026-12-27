@@ -13,7 +13,7 @@
   --surface-2: #f9f4ea;
   --ink: #1e1b16;
   --ink-2: #4a443a;
-  --ink-3: #7b7264;
+  --ink-3: #6b6356; /* 2026-12-27: 보조 텍스트 대비 AA 충족(bg-2 3.75→4.69) */
   --line: #e1d8c8;
   --line-strong: #cdc1ac;
   --accent: #1f5b4f;
@@ -466,6 +466,14 @@ button { font: inherit; cursor: pointer; }
 .policy-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; max-width: 760px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .88rem; }
 .policy-nav a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .policy-nav a:hover { text-decoration: underline; }
+.policy-toc { margin: 0 0 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 18px; }
+.policy-toc summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 0; font-weight: 700; font-size: .9rem; color: var(--ink); }
+.policy-toc summary::-webkit-details-marker { display: none; }
+.policy-toc summary::after { content: "+"; font-size: 1.1rem; color: var(--accent); }
+.policy-toc[open] summary::after { content: "−"; }
+.policy-toc ol { list-style: none; margin: 0; padding: 6px 0 10px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.policy-toc a { display: flex; align-items: center; min-height: 44px; padding: 4px 0; color: var(--accent); font-size: .88rem; font-weight: 600; text-decoration: none; line-height: 1.5; }
+.policy-toc a:hover { text-decoration: underline; }
 .contact-card { display: grid; gap: 8px; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 0 0 26px; box-shadow: var(--shadow-sm); }
 .contact-card p { margin: 0; color: var(--ink-2); font-size: .94rem; line-height: 1.7; }
 .contact-card .contact-email { font-family: var(--font-serif); font-size: clamp(1.05rem, 3.4vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; word-break: break-all; }
@@ -686,3 +694,23 @@ button { font: inherit; cursor: pointer; }
 .prose .post-tool-card span { display: block; color: var(--ink-2); font-size: .83rem; line-height: 1.62; overflow-wrap: anywhere; }
 .prose .post-tool-card .post-tool-more { margin-top: auto; padding-top: 2px; color: var(--accent); font-size: .8rem; font-weight: 700; }
 @media (max-width: 760px) { .prose .post-tools { padding: 15px 14px 13px; border-radius: 16px; } }
+
+/* ==========================================================================
+   터치 타겟 ≥44px — 모바일·터치 기기 (2026-12-27 2차 검수)
+   데스크톱 마우스 환경의 기존 모양은 그대로 둔다.
+   ========================================================================== */
+@media (max-width: 760px), (pointer: coarse) {
+  .brand { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .site-nav a { display: flex; align-items: center; min-height: 44px; }
+  .filter-bar .chip { min-height: 44px; padding: 10px 16px; }
+  .post-header .chips .chip, .post-end .tag-list .chip { min-height: 44px; padding: 10px 14px; }
+  .breadcrumb li { display: inline-flex; align-items: center; }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .policy-nav { gap: 0 16px; }
+  .policy-nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .contact-card .contact-email a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-col ul { gap: 0; }
+  .footer-col a, .footer-col button.linklike { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  a.read-more { align-items: center; min-height: 44px; }
+}
