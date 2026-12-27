@@ -52,6 +52,8 @@ SIZE_URL = SITE_URL + "/humidifier-dehumidifier-size/"
 TOOLS_UPDATED = "2026-12-19"
 MOVEIN_UPDATED = "2026-12-25"
 SIZE_UPDATED = "2026-12-25"
+CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
+CHECKLIST_KR_UPDATED = "2026-12-27"
 TOOL_COUNT = 5
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
@@ -533,6 +535,7 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
         '<li><a href="%shumidity-calc/index.html">겨울 침실 습도·환기 계산기</a></li>'
         '<li><a href="%sreplace-check/index.html">매트리스·프레임 교체 시기 체크</a></li>'
+        '<li><a href="%s%s" target="_blank" rel="noopener" download="주간-침실-환경-14체크-3분-점검표.pdf">주간 침실 환경 14체크 · 3분 점검표 PDF</a></li>'
         '<li><a href="%sabout.html">연구소 소개</a></li>'
         '</ul></div>'
         '<div class="footer-col"><h3>구독 · 문의</h3><ul>'
@@ -550,8 +553,8 @@ def footer_html(root: str = "") -> str:
         % (
             root, ICON_BRAND, esc(SITE_TITLE), esc(SITE["tagline"]), esc(SITE["description"]),
             esc(SITE.get("region", "")),
-            root, root, root, root, root, root, root, root, root,
-            root, root, root,
+            root, root, root, root, root, root, root, root,
+            root, CHECKLIST_KR_REL, root, root, root, root,
             ("<li>%s</li>" % cta_link) if cta_link else "",
             partner_link,
             esc(FOOTER.get("disclaimer", "")), year, esc(FOOTER.get("copyright", SITE_TITLE)),
@@ -788,13 +791,26 @@ def lead_magnet_html(post, root: str = "../") -> str:
     )
 
 
-def pdf_download_line_html(root: str = "../", label: str = "겨울철 침실 셀프 체크리스트 PDF") -> str:
-    """0원·무가입·연락처 입력 없는 체크리스트 PDF 1줄 다운로드 링크."""
+def weekly_checklist_line_html(root: str = "../", label: str = "주간 침실 환경 14체크 · 3분 점검표 PDF") -> str:
+    """국내판 무료 체크리스트 PDF(A4 2쪽 · 14체크 + 3분 점검표) 1줄 다운로드 링크."""
     return (
+        '<p class="pdf-download-line pdf-download-line--weekly">'
+        '<a href="%s%s" target="_blank" rel="noopener" download="주간-침실-환경-14체크-3분-점검표.pdf">'
+        '%s — A4 2쪽 · 0원 · 회원가입 없음 · 연락처 입력 없음 · 바로 받기 %s</a></p>'
+        % (root, CHECKLIST_KR_REL, esc(label), ICON_ARROW)
+    )
+
+
+def pdf_download_line_html(root: str = "../", label: str = "겨울철 침실 셀프 체크리스트 PDF") -> str:
+    """0원·무가입·연락처 입력 없는 체크리스트 PDF 다운로드 링크 2종(기존 겨울철 + 신규 주간 14체크)."""
+    return (
+        '<div class="pdf-download-lines">'
         '<p class="pdf-download-line">'
         '<a href="%sassets/downloads/sleep-space-checklist.pdf" target="_blank" rel="noopener" download="수면·공간환경-셀프-체크리스트.pdf">'
         '%s — 0원 · 회원가입 없음 · 연락처 입력 없음 · 바로 받기 %s</a></p>'
-        % (root, esc(label), ICON_ARROW)
+        '%s'
+        '</div>'
+        % (root, esc(label), ICON_ARROW, weekly_checklist_line_html(root))
     )
 
 
@@ -852,9 +868,16 @@ def tools_section_html(root: str = "") -> str:
         '<div class="tool-promo-tags"><span>0~100점</span><span>프레임 vs 매트리스</span><span>3단계 등급</span></div>'
         '<span class="read-more">1분 체크하기 {{ARROW}}</span></a>'
         '</div>'
+        '<div class="tools-pdf-cta">'
+        '<div class="tools-pdf-cta-copy"><span class="tool-promo-eyebrow">FREE PDF · 인쇄용</span>'
+        '<h3>주간 침실 환경 14체크 · 3분 점검표 PDF</h3>'
+        '<p>온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표·주간 기록표를 A4 2쪽으로 정리했습니다. 인쇄해 주 1회 같은 요일에 기록해 보세요.</p></div>'
+        '{{WEEKLY_PDF_LINE}}'
+        '</div>'
         '</div></section>'
     )
-    return html.replace("{{ROOT}}", root).replace("{{ARROW}}", ICON_ARROW)
+    return (html.replace("{{ROOT}}", root).replace("{{ARROW}}", ICON_ARROW)
+                .replace("{{WEEKLY_PDF_LINE}}", weekly_checklist_line_html(root)))
 
 
 # ---------------------------------------------------------------------------
@@ -3401,16 +3424,19 @@ def run_checks():
                 except Exception as exc:
                     js_errors += 1
                     errs.append("JS 문법 오류 — %s: %s" % (rel, str(exc)[:200]))
-    pdf_rel = "assets/downloads/sleep-space-checklist.pdf"
-    pdf_path = ROOT / pdf_rel
-    pdf_pages = 0
-    for path in html_files:
-        if pdf_rel in path.read_text(encoding="utf-8"):
-            pdf_pages += 1
-    if not pdf_path.exists():
-        errs.append("체크리스트 PDF 없음 — %s" % pdf_rel)
     print("[check] html files: %d" % len(html_files))
-    print("[check] checklist PDF: %s (%d bytes) — linked on %d html pages" % (pdf_rel, pdf_path.stat().st_size if pdf_path.exists() else 0, pdf_pages))
+    for pdf_rel in ("assets/downloads/sleep-space-checklist.pdf", CHECKLIST_KR_REL):
+        pdf_path = ROOT / pdf_rel
+        pdf_pages = 0
+        for path in html_files:
+            if pdf_rel in path.read_text(encoding="utf-8"):
+                pdf_pages += 1
+        if not pdf_path.exists():
+            errs.append("체크리스트 PDF 없음 — %s" % pdf_rel)
+        print("[check] checklist PDF: %s (%d bytes) — linked on %d html pages" % (pdf_rel, pdf_path.stat().st_size if pdf_path.exists() else 0, pdf_pages))
+        min_pages = 15 if pdf_rel == CHECKLIST_KR_REL else 14
+        if pdf_pages < min_pages:
+            errs.append("체크리스트 PDF 연결 페이지 부족 — %s: %d" % (pdf_rel, pdf_pages))
     print("[check] internal links checked: %d — broken %d" % (links_checked, sum(1 for e in errs if "깨진 링크" in e or "사이트 밖" in e)))
     print("[check] forbidden strings: %d" % forbidden_hits)
     if js_ctx is not None:
@@ -3495,6 +3521,7 @@ def build_feeds(posts):
         "- [매트리스·프레임 교체 시기 1분 체크](%s/replace-check/): 사용 기간·꺼짐·프레임 삐걱·곰팡이·세탁 주기·습도·환기 6문항으로 교체 신호 점수(0~100점)와 먼저 바꿔야 할 쪽(프레임·매트리스·습도 환경)을 알려줍니다." % SITE_URL,
         "- [이사·입주 D-day 침대 체크리스트](%s/movein-bed-checklist/): 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 보여주고 체크 상태를 브라우저에 저장합니다." % SITE_URL,
         "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
+        "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
         "",
@@ -3514,7 +3541,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, CHECKLIST_KR_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),

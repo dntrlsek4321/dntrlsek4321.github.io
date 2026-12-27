@@ -595,6 +595,14 @@ button { font: inherit; cursor: pointer; }
 .pdf-download-line svg { width: 16px; height: 16px; flex-shrink: 0; }
 .tool-page .pdf-download-line { margin: 22px 0 0; }
 .tool-guide .pdf-download-line { margin-top: 16px; }
+/* 국내판 주간 14체크 PDF(2026-12-27) — 기존 겨울철 PDF 아래 두 번째 줄 */
+.pdf-download-line + .pdf-download-line { margin-top: 10px; }
+.pdf-download-line--weekly a { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.tools-pdf-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 22px; margin-top: 22px; padding: 20px 22px; border-radius: 22px; background: var(--surface-2); border: 1.5px dashed var(--line-strong); }
+.tools-pdf-cta-copy { flex: 1 1 320px; min-width: 0; }
+.tools-pdf-cta-copy h3 { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.45; margin: 2px 0 4px; }
+.tools-pdf-cta-copy p { margin: 0; color: var(--ink-2); font-size: .88rem; line-height: 1.65; }
+.tools-pdf-cta .pdf-download-line { margin: 0; flex: 0 1 auto; }
 
 @media (max-width: 760px) {
   .diag-promo { padding: 22px 0; }
