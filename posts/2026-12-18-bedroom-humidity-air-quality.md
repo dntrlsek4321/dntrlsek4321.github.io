@@ -174,7 +174,7 @@ TVOC는 **총휘발성 유기화합물**의 합계입니다. 포름알데하이�
 <aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
 <p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
 <ul class="affiliate-list">
-<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침실 습도 45~55%를 숫자로 확인할 때</span></li>
+<li><a href="https://link.coupang.com/a/jO37vIyPsa" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침실 습도 45~55%를 숫자로 확인할 때</span></li>
 <li><a href="https://link.coupang.com/a/jLPAAvHjpY" target="_blank" rel="noopener sponsored">알러지케어 방수 매트리스 커버</a><span>집먼지진드기·비염 아이 방 침구 관리</span></li>
 </ul>
 <p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>

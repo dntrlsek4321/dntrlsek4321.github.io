@@ -5,12 +5,17 @@
 
 사용법:
     python3 build.py            # posts/*.md 를 읽어 정적 사이트 전체를 다시 생성
-    python3 build.py --check    # 빌드 후 결과 파일 목록과 요약만 출력
+    python3 build.py --check    # 빌드 후 결과 파일 목록과 요약만 출력(+ 외부 핵심 링크 302 도착지 검증 WARN)
+    python3 build.py --check --strict-links   # 제휴·외부 링크 오염·404/410·리다이렉트 루프 시 실패(exit 1)
+                                # --no-link-check 로 네트워크 검사만 생략
 
 자동화 흐름:
     1) posts/ 폴더에 새 마크다운 글을 추가 (front matter: title, date, category, tags, summary ...)
     2) python3 build.py
     3) git add -A && git commit -m "..." && git push   (또는 ./publish.sh "메시지")
+
+코드 잠금(1.2): build.py 와 scripts/blog_push_git_data.py 는 `/tmp/blog_build_push.lock` 에 fcntl.flock
+배타 락을 잡고 직렬화한다(병렬 빌드·push 충돌 차단 · 락 대기 타임아웃 120초, 환경변수 BLOG_BUILD_PUSH_LOCK).
 """
 
 from __future__ import annotations
@@ -18,8 +23,10 @@ from __future__ import annotations
 import html
 import json
 import math
+import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -3924,6 +3931,8 @@ def build_pillow_height(posts):
 </div>
 </div>
 
+<p class="tool-checkline">우리 집 침대·침실 수치를 직접 측정·점검받고 싶다면 → <a href="{{CTA_URL}}" target="_blank" rel="noopener">무료 방문 점검 신청</a></p>
+
 <aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
 <p class="affiliate-box-title">높이를 정했다면, 같은 기준으로 비교해 볼 수 있는 제품</p>
 <ul class="affiliate-list">
@@ -4293,7 +4302,7 @@ def build_condensation_kit(posts):
 
     disclosure = CTA.get("affiliate_disclosure", "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.")
     sheet_link = CTA.get("coupang_condensation_sheet_url", "https://link.coupang.com/a/jLPPAbaxeC")
-    hygro_link = CTA.get("coupang_hygrometer_url", "https://link.coupang.com/a/jLPtyoMcai")
+    hygro_link = CTA.get("coupang_hygrometer_url", "https://link.coupang.com/a/jO37vIyPsa")
 
     body = '''<div class="tool-page">
 <nav class="container tool-breadcrumb" aria-label="breadcrumb">
@@ -4399,6 +4408,8 @@ def build_condensation_kit(posts):
 <a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기 →</a>
 </div>
 </div>
+
+<p class="tool-checkline">우리 집 결로·습도 수치를 직접 측정·점검받고 싶다면 → <a href="{{CTA_URL}}" target="_blank" rel="noopener">무료 방문 점검 신청</a></p>
 
 <aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
 <p class="affiliate-box-title">재단표에 맞춰 비교해 볼 수 있는 제품</p>
@@ -4721,13 +4732,20 @@ def build_condensation_kit(posts):
 
 
 def run_checks():
-    """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0."""
+    """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0 · 제휴·외부 핵심 링크 302 도착지 검증."""
+    check_args = sys.argv[1:]
+    strict_links = "--strict-links" in check_args
+    no_link_check = "--no-link-check" in check_args
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "templates" not in p.parts)
     link_re = re.compile(r'''(?:href|src)\s*=\s*"([^"]+)"''', flags=re.I)
     forbidden = re.compile(r"코웨이|BEREX|베렉스|비렉스|렌탈|의료기기", flags=re.I)
     errs = []
     links_checked = 0
     forbidden_hits = 0
+    elc = _load_ext_link_check()
+    ext_links = []
+    ext_seen = set()
+    ext_first_page = {}
     script_re = re.compile(r"<script([^>]*)>(.*?)</script>", flags=re.S | re.I)
     js_blocks = 0
     js_errors = 0
@@ -4742,6 +4760,12 @@ def run_checks():
         for m in forbidden.finditer(text):
             forbidden_hits += 1
             errs.append("금지어 '%s' — %s" % (m.group(0), rel))
+        if elc is not None:
+            for u in elc.extract_core_links(text):
+                if u not in ext_seen:
+                    ext_seen.add(u)
+                    ext_links.append(u)
+                    ext_first_page[u] = str(rel)
         for url in link_re.findall(text):
             url = url.strip()
             if not url or url.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "#", "//")):
@@ -4789,6 +4813,32 @@ def run_checks():
             errs.append("체크리스트 PDF 연결 페이지 부족 — %s: %d" % (pdf_rel, pdf_pages))
     print("[check] internal links checked: %d — broken %d" % (links_checked, sum(1 for e in errs if "깨진 링크" in e or "사이트 밖" in e)))
     print("[check] forbidden strings: %d" % forbidden_hits)
+    # 1.1 제휴·외부 핵심 링크 302 최종 도착지 검증 — 기본은 WARN(발행을 막지 않음), --strict-links 에서만 실패
+    link_hard = []
+    link_soft = []
+    ext_checked = 0
+    if no_link_check:
+        print("[check] external core links: skipped (--no-link-check)")
+    elif ext_links and elc is None:
+        print("[check] external core links: skipped (scripts/ext_link_check.py 없음)")
+    elif ext_links:
+        for r in elc.check_links(ext_links):
+            ext_checked += 1
+            if r.get("ok"):
+                continue
+            item = "[%s] %s (%s) → %s" % (r.get("code"), r.get("url"), ext_first_page.get(r.get("url"), "-"),
+                                         (r.get("detail") or "")[:220])
+            (link_soft if r.get("soft") else link_hard).append(item)
+        print("[check] external core links: %d개 확인 — OK %d · 오염/깨짐/루프 %d · 네트워크 등 약한경고 %d%s" % (
+            ext_checked, ext_checked - len(link_hard) - len(link_soft), len(link_hard), len(link_soft),
+            " · --strict-links" if strict_links else " (WARN)"))
+        for it in link_hard:
+            if strict_links:
+                errs.append("외부 링크 오염/깨짐 " + it)
+            else:
+                print("  WARN " + it)
+        for it in link_soft:
+            print("  WARN(soft) " + it)
     if js_ctx is not None:
         print("[check] inline JS blocks: %d — syntax errors %d" % (js_blocks, js_errors))
     else:
@@ -4802,6 +4852,77 @@ def run_checks():
         return 1
     print("CHECK PASS")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# 1.2 코드 잠금 — build.py 와 scripts/blog_push_git_data.py 가 같은 락 파일로 직렬화
+#     (말 대신 코드: 병렬 빌드·push 충돌을 fcntl.flock 으로 원천 차단)
+# ---------------------------------------------------------------------------
+LOCK_PATH = os.environ.get("BLOG_BUILD_PUSH_LOCK") or "/tmp/blog_build_push.lock"
+LOCK_TIMEOUT_S = float(os.environ.get("BLOG_BUILD_PUSH_LOCK_TIMEOUT") or 120)
+
+
+class BuildLockTimeout(RuntimeError):
+    pass
+
+
+def acquire_build_lock(path=None, timeout=None):
+    """fcntl.flock 배타 락(비차단 시도 + 타임아웃 대기). 반환: 열린 파일 핸들."""
+    import fcntl
+    path = path or LOCK_PATH
+    timeout = LOCK_TIMEOUT_S if timeout is None else timeout
+    fh = open(path, "a+")
+    deadline = time.monotonic() + timeout
+    announced = False
+    while True:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return fh
+        except OSError:
+            if time.monotonic() >= deadline:
+                fh.close()
+                raise BuildLockTimeout(
+                    "락 대기 타임아웃(%.0fs) — 다른 빌드/푸시가 실행 중입니다: %s. 끝난 뒤 다시 실행하세요." % (timeout, path))
+            if not announced:
+                print("[lock] 다른 빌드/푸시가 실행 중 — 락 대기 중... (%s)" % path, flush=True)
+                announced = True
+            time.sleep(0.25)
+
+
+def release_build_lock(fh):
+    import fcntl
+    try:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+    finally:
+        fh.close()
+
+
+# ---------------------------------------------------------------------------
+# 1.1 제휴·외부 핵심 링크 302 최종 도착지 검증 — 워크스페이스 공용 모듈 로드
+# ---------------------------------------------------------------------------
+_EXT_LINK_MODULE = None
+_EXT_LINK_LOADED = False
+
+
+def _load_ext_link_check():
+    """scripts/ext_link_check.py (워크스페이스 공용) 로드. 없거나 오류면 None → 검증 건너쀼(WARN)."""
+    global _EXT_LINK_MODULE, _EXT_LINK_LOADED
+    if _EXT_LINK_LOADED:
+        return _EXT_LINK_MODULE
+    _EXT_LINK_LOADED = True
+    import importlib.util
+    for cand in (ROOT.parent.parent / "scripts" / "ext_link_check.py",
+                 ROOT / "scripts" / "ext_link_check.py"):
+        try:
+            if cand.is_file():
+                spec = importlib.util.spec_from_file_location("pickle_ext_link_check", str(cand))
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _EXT_LINK_MODULE = mod
+                break
+        except Exception:
+            _EXT_LINK_MODULE = None
+    return _EXT_LINK_MODULE
 
 
 def build_404():
@@ -5012,29 +5133,37 @@ def build_feeds(posts):
 
 
 def main():
-    posts = load_posts()
-    build_index(posts)
-    for p in posts:
-        build_post(p, posts)
-    build_about(posts)
-    build_privacy()
-    build_terms()
-    build_contact()
-    build_diagnosis(posts)
-    build_humidity_calc(posts)
-    build_replace_check(posts)
-    build_movein_checklist(posts)
-    build_size_calculator(posts)
-    build_pillow_height(posts)
-    build_condensation_kit(posts)
-    build_404()
-    build_feeds(posts)
-    print("Built %d posts:" % len(posts))
-    for p in posts:
-        print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-    print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
-    if "--check" in sys.argv[1:]:
-        sys.exit(run_checks())
+    try:
+        lock_fh = acquire_build_lock()
+    except BuildLockTimeout as exc:
+        print("[lock] ERROR: %s" % exc, file=sys.stderr)
+        sys.exit(3)
+    try:
+        posts = load_posts()
+        build_index(posts)
+        for p in posts:
+            build_post(p, posts)
+        build_about(posts)
+        build_privacy()
+        build_terms()
+        build_contact()
+        build_diagnosis(posts)
+        build_humidity_calc(posts)
+        build_replace_check(posts)
+        build_movein_checklist(posts)
+        build_size_calculator(posts)
+        build_pillow_height(posts)
+        build_condensation_kit(posts)
+        build_404()
+        build_feeds(posts)
+        print("Built %d posts:" % len(posts))
+        for p in posts:
+            print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
+        print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+        if "--check" in sys.argv[1:]:
+            sys.exit(run_checks())
+    finally:
+        release_build_lock(lock_fh)
 
 
 if __name__ == "__main__":

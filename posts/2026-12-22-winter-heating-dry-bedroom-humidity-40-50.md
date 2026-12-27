@@ -125,7 +125,7 @@ order: 9
 <aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
 <p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
 <ul class="affiliate-list">
-<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침대 머리맡 높이에서 40~50% 확인용</span></li>
+<li><a href="https://link.coupang.com/a/jO37vIyPsa" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>침대 머리맡 높이에서 40~50% 확인용</span></li>
 <li><a href="https://link.coupang.com/a/jLPQFFe4aW" target="_blank" rel="noopener sponsored">침실 가습기</a><span>겨울 난방 건조 시 침실 가습용</span></li>
 </ul>
 <p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>

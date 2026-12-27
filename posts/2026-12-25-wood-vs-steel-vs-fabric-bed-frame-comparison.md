@@ -122,7 +122,7 @@ order: 12
 <p class="affiliate-box-title">함께 확인하면 좋은 생활 소품</p>
 <ul class="affiliate-list">
 <li><a href="https://link.coupang.com/a/jLPC9hEZ9o" target="_blank" rel="noopener sponsored">침구 청소기</a><span>패브릭 프레임·침구 먼지 청소용</span></li>
-<li><a href="https://link.coupang.com/a/jLPtyoMcai" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>원목·패브릭 프레임 주변 습도 40~60% 확인용</span></li>
+<li><a href="https://link.coupang.com/a/jO37vIyPsa" target="_blank" rel="noopener sponsored">디지털 온습도계</a><span>원목·패브릭 프레임 주변 습도 40~60% 확인용</span></li>
 </ul>
 <p class="affiliate-box-note">위 링크는 쿠팡 파트너스 제휴 링크입니다. 링크를 통한 활동에 따라 일정액의 수수료를 제공받습니다.</p>
 </aside>
