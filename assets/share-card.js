@@ -3,7 +3,7 @@
  * 공유용 진단 카드 1장 — 1080×1080 PNG, 순수 브라우저 Canvas.
  *
  * - 서버 0 · 외부 CDN 0 · 외부 요청 0 (폰트도 시스템 폰트만 사용)
- * - 템플릿 4종: pillow(베개 높이) · condensation(결로 재단표) · shift(휴무일 달력) · humidity(EN/JA 습도·환기)
+ * - 템플릿 5종: pillow(베개 높이) · condensation(결로 재단표) · shift(휴무일 달력) · humidity(EN/JA 습도·환기) · nightair(경기 북부 밤 환기·결로 지수)
  * - navigator.share({files}) 지원 시 네이티브 공유 → 미지원/실패 시 <a download> PNG 저장
  *   → iOS/인앱 웹뷰에서는 "길게 눌러 저장" 안내 모달
  *
@@ -26,12 +26,13 @@
   var PAD = 72;
   var CONTENT_W = SIZE - PAD * 2; // 936
 
-  var TEMPLATES = ['pillow', 'condensation', 'shift', 'humidity'];
+  var TEMPLATES = ['pillow', 'condensation', 'shift', 'humidity', 'nightair'];
   var TEMPLATE_LANGS = {
     pillow: ['ko'],
     condensation: ['ko'],
     shift: ['ko'],
-    humidity: ['en', 'ja']
+    humidity: ['en', 'ja'],
+    nightair: ['ko']
   };
 
   /* ======================================================================
@@ -154,7 +155,8 @@
     pillow: { accent: '#1f5b4f', accent2: '#2e7d6b', soft: '#d5e8e1' },
     condensation: { accent: '#35688a', accent2: '#4b82a8', soft: '#d9e6f2' },
     shift: { accent: '#166534', accent2: '#2c8a52', soft: '#d8efdf' },
-    humidity: { accent: '#4f46e5', accent2: '#0e8a85', soft: '#e4e4fc' }
+    humidity: { accent: '#4f46e5', accent2: '#0e8a85', soft: '#e4e4fc' },
+    nightair: { accent: '#1f5b4f', accent2: '#2e7d6b', soft: '#dcebe5' }
   };
 
   // 습도 리스크 색 (sleep-micro-tools --ok / --warn / --bad 계열)
@@ -808,11 +810,95 @@
     };
   }
 
+  /* ---------- ⑤ nightair : 경기 북부 밤 환기·결로 지수 (ko) ---------- */
+
+  // 결로 위험도 4단계 — north-gyeonggi-air 페이지(--high-ink / --danger-ink 계열)와 같은 색
+  var AIR_LEVELS = {
+    low: { key: 'low', label: '낮음', ink: '#157a45', soft: '#dff5e8' },
+    caution: { key: 'caution', label: '주의', ink: '#8a5a00', soft: '#fdecc4' },
+    high: { key: 'high', label: '높음', ink: '#9a4220', soft: '#f6e0d4' },
+    very_high: { key: 'very_high', label: '매우 높음', ink: '#8f2f1f', soft: '#f4d6cf' }
+  };
+  var AIR_LEVEL_BY_KO = { '낮음': 'low', '주의': 'caution', '높음': 'high', '매우 높음': 'very_high' };
+  var AIR_REGION_SLUG = { '양주': 'yangju', '양주시': 'yangju', '의정부': 'uijeongbu', '의정부시': 'uijeongbu', '철원': 'cheorwon', '철원군': 'cheorwon' };
+
+  function airLevelOf(data) {
+    var lk = String(data.levelKey || data.level_key || '').toLowerCase().replace(/[\s-]+/g, '_');
+    if (lk === 'moderate') lk = 'caution';
+    if (!AIR_LEVELS[lk]) {
+      var ko = String(data.level || '').trim();
+      lk = AIR_LEVEL_BY_KO[ko] || 'low';
+    }
+    return AIR_LEVELS[lk];
+  }
+
+  function buildNightair(data, lang) {
+    var region = String(data.region || data.regionName || data.name || '경기 북부').slice(0, 16);
+    var lv = airLevelOf(data);
+    var lowC = numOr(data.lowC != null ? data.lowC : data.tempC, -5);
+    var rh = Math.round(clamp(numOr(data.humidityPct != null ? data.humidityPct : data.rh, 60), 0, 100));
+    var dewC = numOr(data.dewC != null ? data.dewC : data.dewPointC, lowC - 1);
+    var lowHour = data.lowHour ? String(data.lowHour) : '';
+    var ventWindow = data.ventWindow ? String(data.ventWindow) : '';
+    var ventMinutes = numOr(data.ventMinutes, 0);
+    var windowLabel = data.windowLabel ? String(data.windowLabel) : '오늘 밤';
+    var updatedLabel = data.updatedLabel ? String(data.updatedLabel) : '';
+    var rhOld = numOr(data.rhCeilingOldPct, 0);
+    var staleNote = data.stale ? ' (직전값)' : '';
+
+    var ventLabel = '';
+    if (ventWindow) {
+      var vd = data.ventDay && data.ventDay !== '오늘' ? String(data.ventDay) + ' ' : '';
+      ventLabel = vd + ventWindow;
+    }
+    if (data.ventLabel) ventLabel = String(data.ventLabel);
+
+    var subject = data.subject || (region + (updatedLabel ? ' · 업데이트 ' + updatedLabel + staleNote : ''));
+    var actions = (data.actions && data.actions.length) ? data.actions.slice(0, 3) : [
+      ventLabel ? ('추천 환기 ' + ventLabel + (ventMinutes ? ' (' + ventMinutes + '분)' : '')) : '추천 환기 시간은 페이지에서 확인',
+      rhOld ? ('노후 창호는 실내 습도 ' + rhOld + '% 아래로 유지') : '실내 습도는 40~50%로 유지',
+      '아침에 창틀·창 유리·커튼 뒤 물기 닦기'
+    ];
+    var slug = String(data.regionKey || data.key || AIR_REGION_SLUG[region] || 'north-gyeonggi').replace(/[^0-9A-Za-z_\-]/g, '') || 'north-gyeonggi';
+    var deg = '℃';
+
+    return {
+      chip: '환기·결로 지수',
+      kicker: 'TOOL RESULT · 경기 북부 밤 환기·결로 지수',
+      title: data.title || (region + ' 오늘 밤\n결로 위험은'),
+      subject: subject,
+      pill: { text: windowLabel },
+      value: data.value || lv.label,
+      valueLabel: data.valueLabel || '결로 위험도 · 노후 창호 기준',
+      valueMaxSize: 100,
+      heroHeight: 244,
+      valueColor: lv.ink,
+      heroSoft: lv.soft,
+      metricAccent: '#1f5b4f',
+      metrics: data.metrics || [
+        { label: lowHour ? ('밤 최저 ' + lowHour) : '밤 최저 기온', value: fmtTempC(lowC, deg) },
+        { label: '습도', value: rh + '%' },
+        { label: '이슬점', value: fmtTempC(dewC, deg) }
+      ],
+      actionsLabel: '이렇게 해보세요',
+      actions: actions,
+      footerNote: data.footerNote || '일반 환경 정보 · 추정치 포함',
+      watermark: { domain: 'sleepspacelab.kr', path: '/north-gyeonggi-air' },
+      url: 'https://sleepspacelab.kr/north-gyeonggi-air/',
+      visual: { type: 'window', w: 196, h: 196 },
+      shareTitle: region + ' 오늘 밤 결로 위험 · ' + lv.label,
+      shareText: region + ' 결로 위험 ' + lv.label + ' · 밤 최저 ' + fmtTempC(lowC, deg) + ' · 습도 ' + rh + '% · 이슬점 ' + fmtTempC(dewC, deg) +
+        (ventLabel ? ' · 추천 환기 ' + ventLabel : '') + ' · sleepspacelab.kr/north-gyeonggi-air',
+      filename: 'sleepspacelab-air-' + slug + '-' + lv.key + '.png'
+    };
+  }
+
   var BUILDERS = {
     pillow: buildPillow,
     condensation: buildCondensation,
     shift: buildShift,
-    humidity: buildHumidity
+    humidity: buildHumidity,
+    nightair: buildNightair
   };
 
   function resolveLang(template, lang) {
@@ -1952,7 +2038,14 @@
       offDays: shiftSampleOffDays(2026, 12, 2, 27)
     },
     humidity: { indoorC: 20, rh: 55, outdoorC: 5 },
-    'humidity:ja': { indoorC: 20, rh: 68, outdoorC: -3 }
+    'humidity:ja': { indoorC: 20, rh: 68, outdoorC: -3 },
+    nightair: {
+      region: '양주시', regionKey: 'yangju', level: '높음', levelKey: 'high',
+      lowC: -4.9, lowHour: '22시', humidityPct: 99, dewC: -5.1, windKmh: 8.6,
+      ventWindow: '21:00~21:15', ventMinutes: 15, ventDay: '오늘', ventLabel: '21:00~21:15',
+      rhCeilingOldPct: 41, windowLabel: '오늘 20시 ~ 내일 06시',
+      updatedLabel: '12월 27일(일) 20:34 KST'
+    }
   };
 
   function sample(template, lang) {
