@@ -122,6 +122,14 @@ CARDS = {
         "subtitle": "소음·진동·통기성·수명",
         "metrics": [("원목", "진동 흡수·통기성"), ("철제", "하중·정밀 조립"), ("패브릭", "정숙함·관리 필요")],
     },
+    "mattress-firmness-for-back-medium-firm": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 13 · 침대 구조",
+        "category": "침대 구조",
+        "title": "허리에 좋은\n매트리스 경도",
+        "subtitle": "딱딱한 매트리스가 허리를 더 아프게 하는 이유",
+        "metrics": [("OR 2.36", "중간 단단함이 더 유리"), ("Hs 1~10", "EN 1957 경도 척도"), ("2.3 vs 5.6", "단단함 vs 중간 단단함")],
+    },
 }
 
 
