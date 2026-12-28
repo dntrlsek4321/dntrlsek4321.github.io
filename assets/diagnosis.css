@@ -111,6 +111,10 @@
 .result-cta .btn-cta:hover { background: #f8e7c2; color: #17281f; }
 
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* Quiet one-line next action at the bottom of the result card (free checklist PDF) — 44px touch target */
+.result-card .tool-checkline { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin: 12px 0 0; font-size: .82rem; line-height: 1.6; color: var(--ink-3); }
+.result-card .tool-checkline a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--ink-2); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.result-card .tool-checkline a:hover { color: var(--accent); }
 .result-note { margin: 14px 0 0; font-size: .76rem; color: var(--ink-3); line-height: 1.65; }
 
 /* ---------- Guide cards / FAQ / related ---------- */

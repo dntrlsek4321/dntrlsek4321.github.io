@@ -3101,6 +3101,7 @@ def build_movein_checklist(posts):
 <button type="button" class="btn btn-ghost btn-sm" id="mcReset">진행 초기화</button>
 <span class="mc-saved" id="mcSaved">체크 상태는 이 브라우저에만 저장됩니다</span>
 </div>
+<p class="tool-checkline">이사 전 침대·침실 상태를 직접 점검받고 싶다면 → <a href="{{CTA_URL}}" target="_blank" rel="noopener">무료 방문 점검 신청</a></p>
 </div>
 
 <div class="mc-print-head">
@@ -3486,6 +3487,8 @@ def build_size_calculator(posts):
 <a class="btn btn-ghost btn-sm" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 →</a>
 </div>
 </div>
+
+<p class="tool-checkline">우리 집 습도·결로를 직접 측정·점검받고 싶다면 → <a href="{{CTA_URL}}" target="_blank" rel="noopener">무료 방문 점검 신청</a></p>
 
 <aside class="affiliate-box" aria-label="함께 확인하면 좋은 생활 소품">
 <p class="affiliate-box-title">계산 결과에 맞춰 비교해 볼 수 있는 제품</p>
