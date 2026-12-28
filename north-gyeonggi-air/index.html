@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>양주·의정부·철원 오늘 밤 침실 환기·결로 지수 | 박상면의 수면·공간환경 연구소</title>
-<meta name="description" content="양주시·의정부시·철원군 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.">
+<title>경기 북부·서울 북부 20개 지역 오늘 밤 침실 환기·결로 지수 | 박상면의 수면·공간환경 연구소</title>
+<meta name="description" content="경기 북부·서울 북부 20개 시·군·구(양주·의정부·철원·노원·고양·파주·남양주 등) 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.">
 <link rel="canonical" href="https://sleepspacelab.kr/north-gyeonggi-air/">
 <meta name="theme-color" content="#1f5b4f">
 <meta name="author" content="박상면">
@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="박상면의 수면·공간환경 연구소">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="양주·의정부·철원 오늘 밤 침실 환기·결로 지수">
-<meta property="og:description" content="오늘 밤 최저기온·습도·이슬점·풍속으로 양주·의정부·철원 침실 결로 위험도와 추천 환기 시간을 알려드려요.">
+<meta property="og:title" content="경기 북부·서울 북부 20개 지역 오늘 밤 침실 환기·결로 지수">
+<meta property="og:description" content="오늘 밤 최저기온·습도·이슬점·풍속으로 경기 북부·서울 북부 20개 지역 침실 결로 위험도와 추천 환기 시간을 알려드려요.">
 <meta property="og:url" content="https://sleepspacelab.kr/north-gyeonggi-air/">
 <meta name="twitter:card" content="summary">
 <!-- Google tag (gtag.js) -->
@@ -90,11 +90,12 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
 .banner.err{background:var(--danger-soft);color:var(--danger-ink)}
 
 /* tabs */
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0;transition:border-color .15s,box-shadow .15s}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 0}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);min-width:0;transition:border-color .15s,box-shadow .15s}
 .tab[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow-sm)}
-.tab-name{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
-.tab-temp{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.35}
+.tab-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.tab .badge{font-size:10px;padding:2px 6px;line-height:1.3}
+.tab-temp{font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;line-height:1.35}
 
 /* badges */
 .badge{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.01em;white-space:nowrap;line-height:1.4}
@@ -166,6 +167,12 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
 .compare{margin-top:22px}
 .compare h2,.tips h2{font-family:var(--font-serif);font-weight:900;font-size:18px;letter-spacing:-.02em;margin-bottom:8px;line-height:1.4}
 .compare-list{display:grid;gap:8px}
+.region-pages{margin-top:22px}
+.region-pages h2{font-family:var(--font-serif);font-weight:900;font-size:18px;letter-spacing:-.02em;margin-bottom:6px;line-height:1.4}
+.region-pages-lead{font-size:12px;color:var(--ink-2);line-height:1.55;margin-bottom:8px}
+.region-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rchip{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 2px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:800;color:var(--ink);text-decoration:none;text-align:center;line-height:1.3;box-shadow:var(--shadow-sm)}
+.rchip:hover{border-color:var(--accent);color:var(--accent)}
 .crow{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
 .crow.is-active{border-color:var(--accent)}
 .crow-top{display:flex;align-items:center;gap:8px;min-width:0}
@@ -195,8 +202,11 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
   .detail{padding:22px 20px 18px}
   .topbar{padding-top:20px}
   .hero{padding-top:22px}
-  .tab{padding:12px 6px 10px}
-  .tab-name{font-size:16px}
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{padding:10px 4px 8px}
+  .tab-name{font-size:14.5px}
+  .compare-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .region-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
 <script type="application/ld+json">
@@ -206,8 +216,8 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
     {
       "@type": "WebPage",
       "@id": "https://sleepspacelab.kr/north-gyeonggi-air/",
-      "name": "양주·의정부·철원 오늘 밤 침실 환기·결로 지수 — 박상면의 수면·공간환경 연구소",
-      "description": "양주시·의정부시·철원군 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.",
+      "name": "경기 북부·서울 북부 20개 지역 오늘 밤 침실 환기·결로 지수 — 박상면의 수면·공간환경 연구소",
+      "description": "경기 북부·서울 북부 20개 시·군·구(양주·의정부·철원·노원·고양·파주·남양주 등) 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.",
       "url": "https://sleepspacelab.kr/north-gyeonggi-air/",
       "inLanguage": "ko",
       "isPartOf": {"@id": "https://sleepspacelab.kr/#website"},
@@ -217,9 +227,9 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
     {
       "@type": "WebApplication",
       "@id": "https://sleepspacelab.kr/north-gyeonggi-air/#tool",
-      "name": "양주·의정부·철원 오늘 밤 침실 환기·결로 지수",
+      "name": "경기 북부·서울 북부 20개 지역 오늘 밤 침실 환기·결로 지수",
       "url": "https://sleepspacelab.kr/north-gyeonggi-air/",
-      "description": "양주시·의정부시·철원군 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.",
+      "description": "경기 북부·서울 북부 20개 시·군·구(양주·의정부·철원·노원·고양·파주·남양주 등) 오늘 밤 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산한 오늘 밤 환기·결로 지수.",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any",
       "browserRequirements": "HTML5, JavaScript",
@@ -234,7 +244,7 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
       "@id": "https://sleepspacelab.kr/north-gyeonggi-air/#breadcrumb",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://sleepspacelab.kr/"},
-        {"@type": "ListItem", "position": 2, "name": "경기 북부 오늘 밤 환기·결로 지수", "item": "https://sleepspacelab.kr/north-gyeonggi-air/"}
+        {"@type": "ListItem", "position": 2, "name": "경기 북부·서울 북부 오늘 밤 환기·결로 지수", "item": "https://sleepspacelab.kr/north-gyeonggi-air/"}
       ]
     }
   ]
@@ -255,9 +265,9 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
 
 <main class="wrap" id="main">
   <section class="hero">
-    <p class="eyebrow">경기 북부 · 오늘 밤 침실 공기</p>
-    <h1>양주·의정부·철원<br>오늘 밤 환기·결로 지수</h1>
-    <p class="lead">오늘 밤 최저기온·습도·이슬점·풍속으로 <strong>침실 결로 위험</strong>과 <strong>추천 환기 시간</strong>을 계산했어요.</p>
+    <p class="eyebrow">경기 북부·서울 북부 20개 지역 · 오늘 밤 침실 공기</p>
+    <h1>경기 북부·서울 북부<br>오늘 밤 환기·결로 지수</h1>
+    <p class="lead">20개 지역의 오늘 밤 최저기온·습도·이슬점·풍속으로 <strong>침실 결로 위험</strong>과 <strong>추천 환기 시간</strong>을 계산했어요.</p>
     <div class="status-row">
       <span class="updated" id="updatedChip">불러오는 중…</span>
       <span class="night-chip" id="nightChip">오늘 밤 기준</span>
@@ -315,8 +325,35 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
   </section>
 
   <section class="compare" aria-labelledby="compareTitle">
-    <h2 id="compareTitle">3개 지역 한눈에</h2>
+    <h2 id="compareTitle">20개 지역 한눈에</h2>
     <div class="compare-list" id="compareList"></div>
+  </section>
+
+  <section class="region-pages" aria-labelledby="regionPagesTitle">
+    <h2 id="regionPagesTitle">20개 지역 결로·환기 지수 페이지</h2>
+    <p class="region-pages-lead">지역별 페이지에서 오늘 밤 기온·습도·이슬점·결로 위험도·추천 환기 시간과 시간별 예보를 바로 볼 수 있어요.</p>
+    <nav class="region-grid" aria-label="지역별 결로·환기 지수 페이지">
+      <a class="rchip" href="yangju/index.html">양주시</a>
+      <a class="rchip" href="uijeongbu/index.html">의정부시</a>
+      <a class="rchip" href="cheorwon/index.html">철원군</a>
+      <a class="rchip" href="pocheon/index.html">포천시</a>
+      <a class="rchip" href="dongducheon/index.html">동두천시</a>
+      <a class="rchip" href="yeoncheon/index.html">연천군</a>
+      <a class="rchip" href="namyangju/index.html">남양주시</a>
+      <a class="rchip" href="guri/index.html">구리시</a>
+      <a class="rchip" href="paju/index.html">파주시</a>
+      <a class="rchip" href="goyang/index.html">고양시</a>
+      <a class="rchip" href="gapyeong/index.html">가평군</a>
+      <a class="rchip" href="gimpo/index.html">김포시</a>
+      <a class="rchip" href="hanam/index.html">하남시</a>
+      <a class="rchip" href="hwacheon/index.html">화천군</a>
+      <a class="rchip" href="nowon/index.html">노원구</a>
+      <a class="rchip" href="dobong/index.html">도봉구</a>
+      <a class="rchip" href="gangbuk/index.html">강북구</a>
+      <a class="rchip" href="seongbuk/index.html">성북구</a>
+      <a class="rchip" href="eunpyeong/index.html">은평구</a>
+      <a class="rchip" href="jungnang/index.html">중랑구</a>
+    </nav>
   </section>
 
   <section class="tips" aria-labelledby="tipsTitle">
@@ -700,10 +737,13 @@ h1{font-family:var(--font-serif);font-weight:900;font-size:clamp(24px,7.2vw,30px
     var indoorAh = (data.assumptions && data.assumptions.indoor_abs_humidity_gm3) || 9.1;
     var ratio = Math.round(t.abs_humidity_gm3 / indoorAh * 100);
     addFact(dl, '바깥 절대습도', abs1(t.abs_humidity_gm3) + ' g/m³ (실내 21℃·50%의 약 ' + ratio + '%)');
-    if (aq && aq.pm10 && aq.pm25) {
-      var aqTxt = 'PM10 ' + Math.round(aq.pm10.value) + ' ' + aq.pm10.grade +
-        ' · PM2.5 ' + Math.round(aq.pm25.value) + ' ' + aq.pm25.grade +
-        ' (' + aq.station + (aq.observed_hour ? ' ' + aq.observed_hour : '') + (aq.stale ? ' 직전값' : '') + ')';
+    var aqParts = [];
+    if (aq && aq.pm10 && aq.pm10.value !== null && aq.pm10.value !== undefined) aqParts.push('PM10 ' + Math.round(aq.pm10.value) + ' ' + (aq.pm10.grade || '—'));
+    if (aq && aq.pm25 && aq.pm25.value !== null && aq.pm25.value !== undefined) aqParts.push('PM2.5 ' + Math.round(aq.pm25.value) + ' ' + (aq.pm25.grade || '—'));
+    if (aqParts.length) {
+      var aqTxt = aqParts.join(' · ') +
+        ' (' + aq.station + (aq.observed_hour ? ' ' + aq.observed_hour : '') + (aq.stale ? ' 직전값' : '') + ')' +
+        ((aq.missing && aq.missing.length) ? ' · ' + aq.missing.join('·') + ' 결측' : '');
       addFact(dl, '미세먼지', aqTxt, { href: AIRKOREA_URL, text: 'AirKorea · 한국환경공단' });
     } else {
       addFact(dl, '미세먼지', '일시 조회 실패');
