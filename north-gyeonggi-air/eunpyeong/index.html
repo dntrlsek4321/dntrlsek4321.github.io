@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231f5b4f'/%3E%3Cpath d='M15.4 4.6A8 8 0 1 0 19.8 14.8 6.3 6.3 0 0 1 15.4 4.6z' fill='%23fffdf8'/%3E%3Cpath d='M4.5 20h15' stroke='%23fffdf8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700;900&display=optional" rel="stylesheet">
 <style>
 :root{
   --font-sans:"Noto Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -186,5 +186,51 @@ tr.is-vent td:first-child{color:var(--accent)}
   <p class="cta">우리 집 침실 결로가 걱정된다면? <a href="https://sleepspacelab.kr/diagnosis/?utm_source=north_gyeonggi_air&amp;utm_medium=tool&amp;utm_campaign=eunpyeong">30초 무료 자가진단</a> · <a href="../index.html">20개 지역 오늘 밤 지수 전체 보기</a></p>
   <footer class="foot"><p><strong>데이터</strong> 기상: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> 시간별 예보(기온·습도·이슬점·풍속·강수확률) · 미세먼지: <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> 관측값</p><p><strong>산출 기준</strong> 실내 21℃, 이슬점 Magnus 공식, 추정 창 표면온도 = 21 − TDR × (21 − 오늘 밤 최저기온). 표준 창호 TDR 0.28(실내 55%)·노후 창호 TDR 0.45(실내 50%), 권장 습도 상한은 이슬점을 창 표면온도보다 2℃ 낮게 유지하는 값(최대 55%)이에요.</p><p><strong>한계</strong> 창 표면온도·권장 습도는 창호·단열·바람·난방에 따라 달라지는 추정값이며, 예보 격자 수치는 관측소와 1~2℃ 차이가 날 수 있어요. 일반 환경 정보로 의학적 진단·치료를 대신하지 않습니다.</p><p class="copy">© 2026 박상면의 수면·공간환경 연구소 · <a href="../index.html">경기 북부·서울 북부 20개 지역 오늘 밤 환기·결로 지수</a></p></footer>
 </main>
+<script>
+(function(w,d){
+var ANALYTICS_ENABLED=true;
+var CLARITY_ENABLED=true;
+var POSTHOG_ENABLED=true;
+var CLARITY_ID="1007j892nez";
+var POSTHOG_KEY="phc_CnsKDLypZ92N7u5cQpUPCtghkZTg4fFyTiZsbDs3KWUC";
+if(!ANALYTICS_ENABLED){return;}
+if((!CLARITY_ENABLED||!CLARITY_ID)&&(!POSTHOG_ENABLED||!POSTHOG_KEY)){return;}
+var nav=w.navigator||{};
+if(nav.webdriver){return;}
+var conn=nav.connection||nav.mozConnection||nav.webkitConnection;
+if(conn&&(conn.saveData||conn.effectiveType==="2g")){return;}
+var fired=false;
+function fire(){
+if(fired){return;}
+fired=true;
+w.removeEventListener("pointerdown",fire,false);
+w.removeEventListener("keydown",fire,false);
+w.removeEventListener("touchstart",fire,false);
+w.removeEventListener("scroll",fire,false);
+w.removeEventListener("load",onLoad,false);
+if(CLARITY_ENABLED&&CLARITY_ID){
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(w,d,"clarity","script",CLARITY_ID);
+}
+if(POSTHOG_ENABLED&&POSTHOG_KEY){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(d,w.posthog||[]);
+w.posthog.init(POSTHOG_KEY,{api_host:"https://us.i.posthog.com",defaults:"2026-08-30",autocapture:false,disable_session_recording:true,person_profiles:"never",respect_dnt:true,advanced_disable_flags:true});
+}
+}
+function onLoad(){
+if(fired){return;}
+if(w.requestIdleCallback){w.requestIdleCallback(fire,{timeout:2500});}
+w.setTimeout(fire,2000);
+}
+if(d.readyState==="complete"){onLoad();}
+else{w.addEventListener("load",onLoad,false);}
+w.addEventListener("pointerdown",fire,false);
+w.addEventListener("keydown",fire,false);
+w.addEventListener("touchstart",fire,false);
+w.addEventListener("scroll",fire,false);
+})(window,document);
+</script>
 </body>
 </html>

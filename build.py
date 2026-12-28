@@ -737,6 +737,102 @@ def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
     )
 
 
+# ── 분석 스니펫: Microsoft Clarity + PostHog (지연 로드 · 2026-12-29) ──────────
+# 공개 클라이언트 ID(Clarity 프로젝트 ID · PostHog 프로젝트 키 phc_)는 금고 환경변수에서 읽어
+# HTML에만 치환한다(소스·로그·보고에 원문 기록 0). 비밀 API 키는 쓰지 않는다.
+# 롤백: 아래 상수를 false로 바꾸고 재빌드 → 외부 호출 0.
+ANALYTICS_ENABLED = True
+CLARITY_ENABLED = True
+POSTHOG_ENABLED = True
+
+ANALYTICS_LATE_TEMPLATE = """<script>
+(function(w,d){
+var ANALYTICS_ENABLED=true;
+var CLARITY_ENABLED=__CLARITY_ON__;
+var POSTHOG_ENABLED=__POSTHOG_ON__;
+var CLARITY_ID="__CLARITY_ID__";
+var POSTHOG_KEY="__POSTHOG_KEY__";
+if(!ANALYTICS_ENABLED){return;}
+if((!CLARITY_ENABLED||!CLARITY_ID)&&(!POSTHOG_ENABLED||!POSTHOG_KEY)){return;}
+var nav=w.navigator||{};
+if(nav.webdriver){return;}
+var conn=nav.connection||nav.mozConnection||nav.webkitConnection;
+if(conn&&(conn.saveData||conn.effectiveType==="2g")){return;}
+var fired=false;
+function fire(){
+if(fired){return;}
+fired=true;
+w.removeEventListener("pointerdown",fire,false);
+w.removeEventListener("keydown",fire,false);
+w.removeEventListener("touchstart",fire,false);
+w.removeEventListener("scroll",fire,false);
+w.removeEventListener("load",onLoad,false);
+if(CLARITY_ENABLED&&CLARITY_ID){
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(w,d,"clarity","script",CLARITY_ID);
+}
+if(POSTHOG_ENABLED&&POSTHOG_KEY){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(d,w.posthog||[]);
+w.posthog.init(POSTHOG_KEY,{api_host:"https://us.i.posthog.com",defaults:"2026-08-30",autocapture:false,disable_session_recording:true,person_profiles:"never",respect_dnt:true,advanced_disable_flags:true});
+}
+}
+function onLoad(){
+if(fired){return;}
+if(w.requestIdleCallback){w.requestIdleCallback(fire,{timeout:2500});}
+w.setTimeout(fire,2000);
+}
+if(d.readyState==="complete"){onLoad();}
+else{w.addEventListener("load",onLoad,false);}
+w.addEventListener("pointerdown",fire,false);
+w.addEventListener("keydown",fire,false);
+w.addEventListener("touchstart",fire,false);
+w.addEventListener("scroll",fire,false);
+})(window,document);
+</script>"""
+
+
+def _analytics_client_ids():
+    """공개 클라이언트 ID를 환경변수에서 읽는다(값 출력 0). env가 없는 빌드(다른 루틴)에서도
+    스니펫이 사라지지 않게 이미 빌드된 index.html의 공개 값으로 폴백한다."""
+    cid = (os.environ.get("CLARITY_PROJECT_ID") or "").strip()
+    pk = (os.environ.get("POSTHOG_PROJECT_KEY") or "").strip()
+    if not cid or not pk:
+        try:
+            prev = (ROOT / "index.html").read_text(encoding="utf-8")
+        except Exception:
+            prev = ""
+        if not cid:
+            m = re.search(r'var CLARITY_ID="([A-Za-z0-9]{6,20})"', prev)
+            if m:
+                cid = m.group(1)
+        if not pk:
+            m = re.search(r'var POSTHOG_KEY="(phc_[A-Za-z0-9]{20,60})"', prev)
+            if m:
+                pk = m.group(1)
+    if not re.match(r'^[A-Za-z0-9]{6,20}$', cid or ""):
+        cid = ""
+    if not re.match(r'^phc_[A-Za-z0-9]{20,60}$', pk or ""):
+        pk = ""
+    return cid, pk
+
+
+def analytics_late_html():
+    if not ANALYTICS_ENABLED:
+        return ""
+    cid, pk = _analytics_client_ids()
+    c_on = bool(CLARITY_ENABLED and cid)
+    p_on = bool(POSTHOG_ENABLED and pk)
+    if not c_on and not p_on:
+        return ""
+    return (ANALYTICS_LATE_TEMPLATE
+            .replace("__CLARITY_ON__", "true" if c_on else "false")
+            .replace("__POSTHOG_ON__", "true" if p_on else "false")
+            .replace("__CLARITY_ID__", cid)
+            .replace("__POSTHOG_KEY__", pk))
+
+
 def page_shell(*, title, description, canonical, root, active, body, og_type="website", og_image=None, head_extra="", scripts="", body_class=""):
     og_image = og_image or (SITE_URL + "/assets/og-cover.png")
     mapping = {
@@ -760,6 +856,7 @@ def page_shell(*, title, description, canonical, root, active, body, og_type="we
         "cta_dialog": cta_dialog_html(),
         "body": body,
         "scripts": scripts,
+        "analytics_late": analytics_late_html(),
         "body_class": esc(body_class),
     }
     return fill_template(render_template("base.html"), mapping)
@@ -1716,7 +1813,7 @@ PRIVACY_PROSE = """
 <h3>② 이메일 문의</h3>
 <p>문의하기 페이지의 이메일로 직접 문의하시는 경우, 이메일 주소와 문의 본문에 적어 주신 내용을 수집합니다.</p>
 <h3>③ 서비스 이용 과정에서 자동으로 수집되는 정보</h3>
-<p>접속 IP 주소(익명 처리), 브라우저·기기 정보, 방문 페이지, 체류 시간, 유입 경로 등 이용 통계를 Google Analytics 4를 통해 쿠키 기반으로 수집합니다.</p>
+<p>접속 IP 주소(익명 처리), 브라우저·기기 정보, 방문 페이지, 체류 시간, 유입 경로 등 이용 통계를 Google Analytics 4, Microsoft Clarity, PostHog를 통해 수집합니다. Microsoft Clarity는 쿠키를 사용하지 않으며 입력칸과 민감 영역은 가려서 기록됩니다.</p>
 <h3>④ 무료 도구의 입력값</h3>
 <p>습도·환기 계산기, 자가진단, 교체 시기 체크, 체크리스트, 베개 높이 찾기, 결로 방지용품 재단표 계산기 등 무료 도구에 입력하는 값은 이용자의 브라우저에서만 계산·저장(브라우저 저장소)되며, 연구소의 서버로 전송되거나 저장되지 않습니다.</p>
 
@@ -1734,7 +1831,7 @@ PRIVACY_PROSE = """
 <ul>
 <li><strong>무료 방문 점검·상담 신청 정보</strong>: 접수일로부터 6개월 동안 보관 후 파기합니다. 상담·점검 종료 후에는 그보다 먼저 파기할 수 있으며, 정보주체가 삭제를 요청하면 지체 없이 파기합니다.</li>
 <li><strong>이메일 문의</strong>: 응대 완료 후 지체 없이 파기합니다(늦어도 1년 이내).</li>
-<li><strong>이용 통계 데이터</strong>: Google Analytics 4의 데이터 보존 기간 설정에 따라 보관 후 자동 삭제됩니다.</li>
+<li><strong>이용 통계 데이터</strong>: Google Analytics 4·Microsoft Clarity·PostHog의 데이터 보존 기간 설정에 따라 보관 후 자동 삭제됩니다.</li>
 <li>관계 법령에 따라 보관이 필요한 경우에는 해당 기간 동안 보관합니다.</li>
 </ul>
 
@@ -1751,6 +1848,8 @@ PRIVACY_PROSE = """
 <li><strong>Gmail (Google)</strong>: 이메일 문의 응대 / 이전 항목: 이메일 주소, 문의 내용 / 보유 기간: 문의 응대 완료 시까지</li>
 <li><strong>Google Analytics 4 (Google)</strong>: 이용 통계 분석 / 이전 항목: 익명화된 접속·이용 정보 / 보유 기간: Google Analytics 보존 설정에 따름</li>
 <li><strong>Google AdSense (Google)</strong>: 광고를 게재하는 경우 광고 표시·측정 / 이전 항목: 쿠키 기반 이용 정보 / 보유 기간: Google 정책에 따름</li>
+<li><strong>Microsoft Clarity (Microsoft Corporation)</strong>: 히트맵·세션 리플레이 기반 이용 통계 분석 / 이전 항목: 마스킹된 화면·클릭·스크롤 정보, 기기 정보 / 보유 기간: Microsoft Clarity 보존 설정에 따름</li>
+<li><strong>PostHog (PostHog, Inc., 미국 US Cloud)</strong>: 이벤트·유입 통계 분석 / 이전 항목: 익명화된 페이지뷰·도구 이용 이벤트 / 보유 기간: PostHog 보존 설정에 따름</li>
 </ul>
 
 <h2 id="p8">8. 쿠키 및 유사 기술, 이용 통계·광고 고지</h2>
@@ -1759,9 +1858,11 @@ PRIVACY_PROSE = """
 <p>Google Analytics 4는 쿠키(예: _ga, _ga_*)를 이용해 방문 횟수, 방문 페이지, 체류 시간, 기기·유입 경로 등을 통계로 수집합니다. 개인을 직접 식별하지 않는 통계 목적이며, 브라우저 부가기능(<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google 애널리틱스 차단</a>)이나 브라우저 설정으로 수집을 거부할 수 있습니다.</p>
 <h3>② Google AdSense (광고 쿠키)</h3>
 <p>사이트에 Google AdSense 광고를 게재하게 되면, Google과 제3자 공급업체가 쿠키를 사용하여 이용자의 이전 방문 기록(이 사이트 및 다른 웹사이트)을 기반으로 광고를 표시할 수 있습니다. 이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤형 광고를 사용 중지하거나, <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener">www.aboutads.info/choices</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다. Google이 파트너 사이트의 정보를 어떻게 사용하는지는 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google의 파트너 사이트 데이터 사용 안내</a>에서 확인할 수 있습니다.</p>
-<h3>③ 쿠키 저장 거부·삭제 방법</h3>
+<h3>③ Microsoft Clarity · PostHog (이용 통계)</h3>
+<p>Microsoft Clarity는 쿠키를 저장하지 않고 방문 페이지의 히트맵과 세션 리플레이(입력칸·민감 영역은 마스킹)를 수집해 페이지 구성 개선에 사용합니다. PostHog는 방문·도구 이용 이벤트 통계를 수집하며, 세션 리플레이와 자동 수집은 꺼져 있고 브라우저의 추적 방지(DNT) 설정 시에는 전송하지 않습니다.</p>
+<h3>④ 쿠키 저장 거부·삭제 방법</h3>
 <p>사용하는 브라우저의 설정에서 쿠키 저장을 거부하거나 저장된 쿠키를 삭제할 수 있습니다. 다만 화면 테마, 체크리스트 저장 등 일부 기능이 정상 동작하지 않을 수 있습니다.</p>
-<h3>④ EEA(유럽경제지역)·영국·스위스 이용자</h3>
+<h3>⑤ EEA(유럽경제지역)·영국·스위스 이용자</h3>
 <p>해당 지역에서 광고가 게재되는 경우, Google 인증 동의 관리 플랫폼(CMP)을 통해 광고 쿠키와 개인정보 사용에 대한 동의를 요청합니다. 동의하지 않아도 사이트와 무료 도구는 이용할 수 있으며, 동의는 언제든지 철회할 수 있습니다.</p>
 
 <h2 id="p9">9. 제휴·외부 링크 안내</h2>
@@ -1963,10 +2064,10 @@ def build_privacy():
         h1="개인정보처리방침",
         eyebrow="PRIVACY POLICY",
         lead="박상면의 수면·공간환경 연구소는 사이트를 이용하는 분들의 개인정보를 소중히 다루며, 어떤 정보를 어떤 목적으로 수집하고 어떻게 보관·파기하는지 이 방침에서 안내합니다.",
-        meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-27",
+        meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-29",
         description=(
             "박상면의 수면·공간환경 연구소(sleepspacelab.kr)의 개인정보처리방침입니다. 수집 항목, 이용 목적, "
-            "보관 기간과 파기 방법, Google Analytics·AdSense 광고 쿠키 고지, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
+            "보관 기간과 파기 방법, Google Analytics·AdSense 광고 쿠키 고지, Microsoft Clarity·PostHog 이용 통계, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
         ),
         prose_html=PRIVACY_PROSE,
     )

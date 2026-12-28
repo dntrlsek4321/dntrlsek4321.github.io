@@ -36,7 +36,7 @@
 <link rel="alternate" type="application/feed+json" title="박상면의 수면·공간환경 연구소 JSON Feed" href="../feed.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@500;600;700;900&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <script>
 (function(){try{var t=localStorage.getItem('ssb-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
@@ -398,5 +398,51 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="../assets/app.js" defer></script>
 
+<script>
+(function(w,d){
+var ANALYTICS_ENABLED=true;
+var CLARITY_ENABLED=true;
+var POSTHOG_ENABLED=true;
+var CLARITY_ID="1007j892nez";
+var POSTHOG_KEY="phc_CnsKDLypZ92N7u5cQpUPCtghkZTg4fFyTiZsbDs3KWUC";
+if(!ANALYTICS_ENABLED){return;}
+if((!CLARITY_ENABLED||!CLARITY_ID)&&(!POSTHOG_ENABLED||!POSTHOG_KEY)){return;}
+var nav=w.navigator||{};
+if(nav.webdriver){return;}
+var conn=nav.connection||nav.mozConnection||nav.webkitConnection;
+if(conn&&(conn.saveData||conn.effectiveType==="2g")){return;}
+var fired=false;
+function fire(){
+if(fired){return;}
+fired=true;
+w.removeEventListener("pointerdown",fire,false);
+w.removeEventListener("keydown",fire,false);
+w.removeEventListener("touchstart",fire,false);
+w.removeEventListener("scroll",fire,false);
+w.removeEventListener("load",onLoad,false);
+if(CLARITY_ENABLED&&CLARITY_ID){
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(w,d,"clarity","script",CLARITY_ID);
+}
+if(POSTHOG_ENABLED&&POSTHOG_KEY){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(d,w.posthog||[]);
+w.posthog.init(POSTHOG_KEY,{api_host:"https://us.i.posthog.com",defaults:"2026-08-30",autocapture:false,disable_session_recording:true,person_profiles:"never",respect_dnt:true,advanced_disable_flags:true});
+}
+}
+function onLoad(){
+if(fired){return;}
+if(w.requestIdleCallback){w.requestIdleCallback(fire,{timeout:2500});}
+w.setTimeout(fire,2000);
+}
+if(d.readyState==="complete"){onLoad();}
+else{w.addEventListener("load",onLoad,false);}
+w.addEventListener("pointerdown",fire,false);
+w.addEventListener("keydown",fire,false);
+w.addEventListener("touchstart",fire,false);
+w.addEventListener("scroll",fire,false);
+})(window,document);
+</script>
 </body>
 </html>
