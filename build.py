@@ -69,6 +69,9 @@ CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
 CHECKLIST_KR_UPDATED = "2026-12-27"
 POLICY_UPDATED = "2026-12-27"
 TOOL_COUNT = 7
+# 현장 방문 점검 가능 지역(경기북부·서울북부) — 구조화 데이터 areaServed
+SERVICE_AREA = ["의정부", "양주", "포천", "동두천", "연천", "철원", "노원", "도봉", "강북", "성북", "은평", "중랑"]
+PDF_DOWNLOAD_ATTR = "주간-침실-환경-14체크-3분-점검표.pdf"
 
 # 카테고리별 커버(표지) 색상 — 새 카테고리를 추가하면 여기에 색을 지정하세요.
 CATEGORY_STYLE = {
@@ -527,6 +530,9 @@ def footer_html(root: str = "") -> str:
             cta_link = '<button type="button" class="linklike" data-cta-open="cta">%s</button>' % esc(cta_label)
     else:
         cta_link = ""
+    cta_links = ("<li>%s</li>" % cta_link) if cta_link else ""
+    cta_links += '<li><a href="%s%s" target="_blank" rel="noopener" download="%s">%s</a></li>' % (
+        root, CHECKLIST_KR_REL, PDF_DOWNLOAD_ATTR, esc(CTA.get("pdf_button_label", "무료 3분 점검표 PDF")))
     if email:
         partner_link = '<a href="mailto:%s">광고·제휴 문의</a>' % esc(email)
     else:
@@ -552,7 +558,7 @@ def footer_html(root: str = "") -> str:
         '<li><a href="%sindex.html#topics">주제별 글</a></li>'
         '<li><a href="%spillow-height/index.html">베개 높이 찾기 (3문항)</a></li>'
         '<li><a href="%scondensation-kit/index.html">결로 방지용품 재단표 계산기</a></li>'
-        '<li><a href="%snorth-gyeonggi-air/index.html">양주·의정부·철원 오늘 밤 환기·결로 지수</a></li>'
+        '<li><a href="%snorth-gyeonggi-air/index.html">경기북부·서울북부 20개 지역 오늘 밤 환기·결로 지수</a></li>'
         '<li><a href="%smovein-bed-checklist/index.html">이사·입주 D-day 침대 체크리스트</a></li>'
         '<li><a href="%shumidifier-dehumidifier-size/index.html">방 크기별 가습기·제습기 용량 계산기</a></li>'
         '<li><a href="%sdiagnosis/index.html">30초 결로·곰팡이 자가진단</a></li>'
@@ -579,7 +585,7 @@ def footer_html(root: str = "") -> str:
             esc(SITE.get("region", "")),
             root, root, root, root, root, root, root, root, root,
             root, root, root, CHECKLIST_KR_REL, root, root, root, root,
-            ("<li>%s</li>" % cta_link) if cta_link else "",
+            cta_links,
             partner_link,
             policy_links,
             esc(FOOTER.get("disclaimer", "")), year, esc(FOOTER.get("copyright", SITE_TITLE)),
@@ -661,16 +667,45 @@ def cta_assure_html() -> str:
     )
 
 
+def visit_note_html(cls: str = "cta-visit-note") -> str:
+    """무료 현장 방문 점검 버튼 바로 밑 1줄 고정 안내(경기북부·서울북부 / 그 외 지역 PDF)."""
+    note = (CTA.get("visit_note") or "").strip()
+    if not note:
+        return ""
+    return '<p class="%s">%s</p>' % (esc(cls), esc(note))
+
+
+def cta_pdf_button_html(root: str = "", cls: str = "btn btn-cta-pdf") -> str:
+    """무료 3분 점검표 PDF 버튼 — 무료 방문 점검 신청 옆에 나란히 두는 전국 공통 선택지."""
+    label = (CTA.get("pdf_button_label") or "무료 3분 점검표 PDF").strip()
+    return (
+        '<a class="%s" href="%s%s" target="_blank" rel="noopener" download="%s">%s</a>'
+        % (cls, root, CHECKLIST_KR_REL, PDF_DOWNLOAD_ATTR, esc(label))
+    )
+
+
+def cta_visit_button_html(root: str = "", cls: str = "btn btn-cta") -> str:
+    """무료(현장) 방문 점검 신청 버튼 — 구글폼(또는 준비 중 다이얼로그)."""
+    label = esc(CTA.get("button_label", "무료 방문 점검 신청하기 (30초)"))
+    if CTA.get("url"):
+        return '<a class="%s" href="%s" target="_blank" rel="noopener">%s %s</a>' % (cls, esc(CTA["url"]), label, ICON_ARROW)
+    return '<button type="button" class="%s" data-cta-open="cta">%s %s</button>' % (cls, label, ICON_ARROW)
+
+
+def cta_action_html(root: str = "") -> str:
+    """선택형 2버튼(무료 방문 점검 + 무료 3분 점검표 PDF) + 버튼 바로 밑 1줄 고정 안내."""
+    return (
+        '<div class="cta-action">'
+        '<div class="cta-action-row">%s%s</div>'
+        '%s'
+        '</div>'
+        % (cta_visit_button_html(root), cta_pdf_button_html(root), visit_note_html())
+    )
+
+
 def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
     if not CTA.get("enabled", True):
         return ""
-    label = esc(CTA.get("button_label", "상담·무료 정밀진단 문의"))
-    if CTA.get("url"):
-        action = '<a class="btn btn-cta" href="%s" target="_blank" rel="noopener">%s %s</a>' % (esc(CTA["url"]), label, ICON_ARROW)
-        sub = "새 창에서 신청서가 열립니다"
-    else:
-        action = '<button type="button" class="btn btn-cta" data-cta-open="cta">%s %s</button>' % (label, ICON_ARROW)
-        sub = "곧 온라인 신청서가 연결됩니다"
     precheck = (
         '<p class="cta-precheck"><a href="%sreplace-check/index.html">매트리스·프레임 교체 시기 1분 체크로 교체 신호 먼저 확인하기 %s</a></p>'
         % (root, ICON_ARROW)
@@ -686,11 +721,11 @@ def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
         '%s'
         '<p class="cta-note">%s</p>'
         '</div>'
-        '<div class="cta-action">%s<span class="cta-sub">%s</span></div>'
+        '%s'
         '</div></section>'
         % (
-            esc(CTA.get("eyebrow", "무료 수면·공간 정밀진단")), esc(CTA.get("eyebrow", "")), esc(CTA.get("title", "")),
-            esc(CTA.get("body", "")), precheck, cta_assure_html(), esc(CTA.get("note", "")), action, esc(sub),
+            esc(CTA.get("eyebrow", "무료 침대·침실 방문 점검")), esc(CTA.get("eyebrow", "")), esc(CTA.get("title", "")),
+            esc(CTA.get("body", "")), precheck, cta_assure_html(), esc(CTA.get("note", "")), cta_action_html(root),
         )
     )
 
@@ -819,7 +854,7 @@ def lead_magnet_html(post, root: str = "../") -> str:
         '<div class="lead-magnet-copy">'
         '<span class="lead-magnet-eyebrow">무료 자가점검 · 1분</span>'
         '<h3>매트리스·프레임, 지금 바꿔야 할 때일까요?</h3>'
-        '<p>6문항으로 0~100점 교체 신호와 먼저 손봐야 할 쪽(프레임·매트리스·습도 환경)을 확인한 뒤, 경기 북부 무료 방문 점검으로 이어지세요. 30초 결로·곰팡이 자가진단도 함께 쓸 수 있습니다.</p>'
+        '<p>6문항으로 0~100점 교체 신호와 먼저 손봐야 할 쪽(프레임·매트리스·습도 환경)을 확인한 뒤, 무료 현장 방문 점검으로 이어지세요. 30초 결로·곰팡이 자가진단도 함께 쓸 수 있습니다.</p>'
         '</div>'
         '<div class="lead-magnet-actions">'
         '<a class="btn btn-primary lead-magnet-btn" href="%sreplace-check/index.html?src=%s">매트리스·프레임 교체 시기 1분 체크 %s</a>'
@@ -920,7 +955,7 @@ def tools_section_html(root: str = "") -> str:
         '<span class="read-more">1분 체크하기 {{ARROW}}</span></a>'
         '</div>'
         '<p class="tools-air-line"><span class="tools-air-tag">오늘 밤 · 매일 20:00 갱신</span>'
-        '<a href="{{ROOT}}north-gyeonggi-air/index.html">양주·의정부·철원 침실 환기·결로 지수 보기 {{ARROW}}</a></p>'
+        '<a href="{{ROOT}}north-gyeonggi-air/index.html">경기북부·서울북부 20개 지역 침실 환기·결로 지수 보기 {{ARROW}}</a></p>'
         '<div class="tools-pdf-cta">'
         '<div class="tools-pdf-cta-copy"><span class="tool-promo-eyebrow">FREE PDF · 인쇄용</span>'
         '<h3>주간 침실 환경 14체크 · 3분 점검표 PDF</h3>'
@@ -1068,8 +1103,8 @@ DIAGNOSIS_FAQS = [
      "a": "습도 측정과 환기입니다. 온습도계로 침실 습도를 확인해 60% 이상이면 55% 아래로 낮추고, 하루 2회 5분 맞통풍을 시작하세요. 매트리스를 들어 하단에 습기 자국이나 냄새가 있는지도 함께 확인해 주세요."},
     {"q": "진단하면서 입력한 응답은 어디에 저장되나요?",
      "a": "응답과 결과는 어느 서버로도 전송되거나 저장되지 않습니다. 모든 계산은 지금 보고 있는 브라우저 안에서만 이루어지며, 브라우저를 닫으면 사라집니다."},
-    {"q": "경기 북부가 아니어도 무료 수면·공간 정밀진단을 신청할 수 있나요?",
-     "a": "방문 점검은 의정부·양주·동두천·포천·연천(전곡·연천읍)·철원(동송·갈말·철원읍)에서 가능합니다. 그 외 지역은 비대면 상담으로 전국 어디서나 신청할 수 있습니다. 신청서에 지역을 적어 주시면 방문 가능 여부를 확인해 안내드립니다."},
+    {"q": "방문 점검 지역이 아니어도 무료 수면·공간 정밀진단을 신청할 수 있나요?",
+     "a": "방문 점검은 경기북부(의정부·양주·동두천·포천·연천·철원)와 서울북부(노원·도봉·강북·성북·은평·중랑)에서 가능합니다. 그 외 지역은 비대면 상담으로 전국 어디서나 신청할 수 있습니다. 신청서에 지역을 적어 주시면 방문 가능 여부를 확인해 안내드립니다."},
     {"q": "침대 프레임 아래 통풍이 결로·곰팡이와 어떤 관련이 있나요?",
      "a": "자는 동안 몸은 하룻밤 수백 mL의 수분을 내보내고 상당량이 매트리스로 스며듭니다. 프레임 아래가 막혀 있으면 수분이 빠져나가지 못해 매트리스 내부 습도가 올라가고, 곰팡이·집먼지진드기가 좋아하는 조건이 됩니다."},
 ]
@@ -1233,19 +1268,21 @@ def build_index(posts):
         hero_cta = '<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">무료 방문 점검 신청</a>' % esc(cta_url)
     else:
         hero_cta = '<button type="button" class="btn btn-ghost" data-cta-open="cta">무료 방문 점검 문의</button>'
+    hero_pdf = cta_pdf_button_html("", "btn btn-ghost")
 
     hero = (
         '<section class="hero">'
         '<div class="container hero-inner">'
         '<div class="hero-copy">'
-        '<span class="eyebrow">매트리스·프레임 · 수면·공간환경 인사이트</span>'
+        '<span class="eyebrow">전국 공통 · 침실 결로·습도·매트리스 환경</span>'
         '<h1>잠은 매트리스·프레임과<br><em>공간</em>에서 결정됩니다</h1>'
         '<p class="lead">%s</p>'
         '<div class="hero-actions">'
         '<a class="btn btn-gold" href="replace-check/index.html">매트리스·프레임 교체 시기 1분 체크</a>'
         '<a class="btn btn-primary" href="#posts">최신 인사이트 읽기 %s</a>'
-        '%s'
         '</div>'
+        '<div class="hero-cta-row">%s%s</div>'
+        '%s'
         '<div class="hero-meta">'
         '<span>%s %s</span><span>%s %s</span><span>%s %s</span>'
         '</div>'
@@ -1260,7 +1297,7 @@ def build_index(posts):
         '</div></aside>'
         '</div></section>'
         % (
-            esc(SITE["description"]), ICON_ARROW, hero_cta,
+            esc(SITE["description"]), ICON_ARROW, hero_cta, hero_pdf, visit_note_html("visit-note"),
             ICON_PIN, esc(SITE.get("region", "")), ICON_CAL, "%s 기준" % BUILD_YEAR, ICON_CLOCK, "글 %d편 · 무료 도구 %d종 · 무료 방문 점검" % (len(posts), TOOL_COUNT),
         )
     )
@@ -1340,7 +1377,7 @@ def build_index(posts):
         "jobTitle": "홈케어·침대(매트리스·프레임)·수면환경 전문가",
         "description": SITE.get("author_role", ""),
         "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "매트리스 교체 시기", "매트리스 꺼짐·소음", "매트리스 경도", "침대 프레임 수평·하중", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
-        "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
+        "areaServed": [{"@type": "Place", "name": n} for n in SERVICE_AREA],
     }
     jsonld = {
         "@context": "https://schema.org",
@@ -1608,7 +1645,7 @@ def build_about(posts):
         "jobTitle": "홈케어·침대(매트리스·프레임)·수면환경 전문가",
         "description": SITE.get("author_role", ""),
         "knowsAbout": ["수면 환경", "침실 습도", "결로·곰팡이", "매트리스 교체 시기", "매트리스 꺼짐·소음", "매트리스 경도", "침대 프레임 수평·하중", "침대 통기성", "실내 공기질", "침실 전자파", "공간 환경 진단"],
-        "areaServed": [{"@type": "Place", "name": n} for n in ["의정부", "양주", "포천", "동두천", "연천", "철원"]],
+        "areaServed": [{"@type": "Place", "name": n} for n in SERVICE_AREA],
     }
     jsonld = {
         "@context": "https://schema.org",
@@ -1973,7 +2010,7 @@ def build_contact():
         '<li>회신받을 이메일 주소</li>'
         '</ul>'
         '<h2 id="c2">2. 무료 방문 점검 신청</h2>'
-        '<p>경기 북부(의정부·양주·동두천·포천·연천·철원) 지역의 무료 침대·침실 방문 점검은 아래 신청서(Google Forms)로 접수합니다. 방문 가능 지역이 아니어도 비대면 상담은 전국에서 신청할 수 있습니다.</p>'
+        '<p>경기북부·서울북부 지역의 무료 침대·침실 방문 점검은 아래 신청서(Google Forms)로 접수합니다. 방문 가능 지역이 아니어도 비대면 상담은 전국에서 신청할 수 있습니다.</p>'
         '%s'
         '<p>신청서에는 동네 / 아파트명, 관심 항목, 연락받을 번호, 개인정보 수집·이용 동의 여부를 적습니다(매트리스 사용 연수는 선택). 수집 항목과 보관 기간은 <a href="../privacy/index.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>'
         '<h2 id="c3">3. 이런 문의를 받습니다</h2>'
@@ -2001,7 +2038,7 @@ def build_contact():
         meta_line="공식 문의 이메일 %s · 무료 방문 점검 신청서 연결" % email,
         description=(
             "박상면의 수면·공간환경 연구소(sleepspacelab.kr) 문의 안내입니다. 콘텐츠 오류·제안, 광고·제휴, 개인정보 요청은 "
-            "이메일 sleepspacelab.kr@gmail.com으로, 경기 북부 무료 방문 점검은 신청서로 접수합니다."
+            "이메일 sleepspacelab.kr@gmail.com으로, 경기북부·서울북부 무료 방문 점검은 신청서로 접수합니다."
         ),
         prose_html=prose,
         card_html=card_html,
@@ -2025,6 +2062,8 @@ def build_diagnosis(posts):
         .replace("{{CTA_LABEL}}", esc(cta_label))
         .replace("{{CTA_ASSURE}}", cta_assure_html())
         .replace("{{CTA_BANNER}}", cta_banner_html("../"))
+        .replace("{{CTA_PDF_BUTTON}}", cta_pdf_button_html("../"))
+        .replace("{{CTA_VISIT_NOTE}}", visit_note_html())
     )
     description = (
         "30초면 끝나는 침실 결로·곰팡이 위험도 자가진단. 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·"
@@ -2163,7 +2202,7 @@ def tool_page_jsonld(*, page_url, name, description, faqs, breadcrumb_name):
 def build_humidity_calc(posts):
     """겨울 침실 적정 습도·환기 계산기 페이지 (/humidity-calc/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = HUMIDITY_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in ("uijeongbu-apartment-winter-condensation", "bedroom-humidity-air-quality", "bed-frame-level-breathability") if s in by_slug][:3]
@@ -2272,7 +2311,7 @@ def build_humidity_calc(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -2490,7 +2529,8 @@ def build_humidity_calc(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../"))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "겨울 침실 적정 습도·환기 계산기. 실내 온도, 현재 상대습도, 바깥 기온(영하/영상), 창 결로 여부를 넣으면 "
@@ -2545,7 +2585,7 @@ REPLACE_FAQS = [
 def build_replace_check(posts):
     """매트리스·프레임 교체 시기 1분 체크 페이지 (/replace-check/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 수면·공간 정밀진단 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = REPLACE_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in ("bed-frame-level-breathability", "yangju-house-first-floor-bed-moisture", "bedroom-humidity-air-quality") if s in by_slug][:3]
@@ -2683,7 +2723,7 @@ def build_replace_check(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -2889,7 +2929,8 @@ def build_replace_check(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "매트리스·프레임 교체 시기 1분 체크. 사용 기간, 꺼짐·허리 불편, 프레임 삐걱·수평, 곰팡이·냄새, "
@@ -2989,7 +3030,7 @@ MOVEIN_PHASES = [
 def build_movein_checklist(posts):
     """이사·입주 D-day 침대 체크리스트 페이지 (/movein-bed-checklist/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = MOVEIN_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in (
@@ -3120,7 +3161,7 @@ def build_movein_checklist(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -3304,7 +3345,8 @@ def build_movein_checklist(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "이사·입주 D-day 침대 체크리스트. 이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별로 "
@@ -3362,7 +3404,7 @@ SIZE_FAQS = [
 def build_size_calculator(posts):
     """방 크기별 가습기·제습기 용량·가동시간 계산기 (/humidifier-dehumidifier-size/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = SIZE_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in (
@@ -3506,7 +3548,7 @@ def build_size_calculator(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -3746,7 +3788,8 @@ def build_size_calculator(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "방 크기별 가습기·제습기 용량 계산기. 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 "
@@ -3803,7 +3846,7 @@ PILLOW_FAQS = [
 def build_pillow_height(posts):
     """베개 높이 찾기 (/pillow-height/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = PILLOW_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in (
@@ -3958,7 +4001,7 @@ def build_pillow_height(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -4254,7 +4297,8 @@ def build_pillow_height(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "베개 높이 찾기 3문항 도구. 주로 자는 자세(바로·옆으로·뒤척임), 어깨 넓이, 매트리스 경도만 고르면 "
@@ -4313,7 +4357,7 @@ KIT_FAQS = [
 def build_condensation_kit(posts):
     """결로 방지용품 재단표 계산기 (/condensation-kit/index.html)."""
     cta_url = CTA.get("url", "") or "#"
-    cta_label = CTA.get("button_label", "경기 북부 무료 방문 점검 신청하기 (30초)")
+    cta_label = CTA.get("button_label", "무료 방문 점검 신청하기 (30초)")
     faqs = KIT_FAQS
     by_slug = {p["slug"]: p for p in posts}
     picks = [by_slug[s] for s in (
@@ -4452,7 +4496,7 @@ def build_condensation_kit(posts):
 <p>무료 방문 점검을 신청하기 전에 가장 많이 궁금해하시는 두 가지를 먼저 안내해 드립니다.</p>
 {{CTA_ASSURE}}
 </div>
-<a class="btn btn-cta" href="{{CTA_URL}}" target="_blank" rel="noopener">{{CTA_LABEL}}</a>
+{{CTA_ACTIONS}}
 </div>
 
 <div class="tool-guide">
@@ -4733,7 +4777,8 @@ def build_condensation_kit(posts):
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
             .replace("{{CTA_URL}}", esc(cta_url))
             .replace("{{CTA_LABEL}}", esc(cta_label))
-            .replace("{{CTA_ASSURE}}", cta_assure_html()))
+            .replace("{{CTA_ASSURE}}", cta_assure_html())
+            .replace("{{CTA_ACTIONS}}", cta_action_html("../")))
 
     description = (
         "결로 방지용품 재단표 계산기. 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 "
@@ -5047,7 +5092,7 @@ def build_feeds(posts):
         "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
         "- [베개 높이 찾기 (3문항)](%s/pillow-height/): 주로 자는 자세·어깨 넓이·매트리스 경도 3문항으로 시작 높이 범위(눌린 높이 cm)와 수건 1겹 1주 조절법, 부모님·가족 선물용 요약 카드(복사·공유 링크)를 제공합니다." % SITE_URL,
         "- [결로 방지용품 재단표 계산기](%s/condensation-kit/): 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 창문별 예상 크기와 뽁뽁이·결로 방지 시트·문풍지 롤 수 재단표, 총 필요량, 세트 체크리스트(복사)를 만듭니다." % SITE_URL,
-        "- [양주·의정부·철원 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 양주시·의정부시·철원군 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
+        "- [경기북부·서울북부 20개 지역 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 경기북부·서울북부 20개 시·군·구(양주·의정부·철원·포천·동두천·연천·남양주·구리·파주·고양·가평·김포·하남·화천·노원·도봉·강북·성북·은평·중랑) 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",

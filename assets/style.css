@@ -721,3 +721,29 @@ button { font: inherit; cursor: pointer; }
   .footer-col a, .footer-col button.linklike { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
   a.read-more { align-items: center; min-height: 44px; }
 }
+
+/* ==========================================================================
+   2026-12-28 — 3.1 전국형 문구 + 3.3 선택형 2버튼
+   무료 현장 방문 점검(경기북부·서울북부) + 무료 3분 점검표 PDF(전국) 나란히 배치
+   ========================================================================== */
+.cta-action-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.cta-action-row .btn { min-height: 44px; }
+.cta-banner .cta-action-row, .result-cta .cta-action-row { justify-content: flex-end; }
+.tool-result--cta .cta-action { align-items: flex-end; }
+.cta-visit-note { margin: 2px 0 0 !important; max-width: none !important; font-size: .74rem !important; font-weight: 500; line-height: 1.55 !important; color: var(--ink-3) !important; text-align: right; }
+.cta-banner .cta-visit-note, .result-cta .cta-visit-note { color: rgba(243, 238, 225, .74) !important; }
+.cta-banner .btn-cta-pdf, .result-cta .btn-cta-pdf { background: transparent; color: #f3eee1; border-color: rgba(243, 238, 225, .5); box-shadow: none; white-space: nowrap; padding: 15px 22px; font-weight: 700; }
+.cta-banner .btn-cta-pdf:hover, .result-cta .btn-cta-pdf:hover { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(243, 238, 225, .8); }
+.tool-result--cta .btn-cta-pdf { background: transparent; color: var(--accent); border-color: var(--accent); box-shadow: none; font-weight: 700; }
+.tool-result--cta .btn-cta-pdf:hover { background: var(--accent-soft); color: var(--accent); }
+[data-theme="dark"] .tool-result--cta .btn-cta-pdf { color: var(--accent-ink); }
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.hero-cta-row .btn { min-height: 44px; }
+.visit-note { margin: 8px 0 0; font-size: .78rem; line-height: 1.55; color: var(--ink-3); }
+@media (max-width: 760px) {
+  .cta-banner .cta-action, .result-cta .cta-action, .tool-result--cta .cta-action { align-items: stretch; width: 100%; }
+  .cta-banner .cta-action-row, .result-cta .cta-action-row, .tool-result--cta .cta-action-row { flex-direction: column; justify-content: stretch; }
+  .cta-banner .cta-action-row .btn, .result-cta .cta-action-row .btn, .tool-result--cta .cta-action-row .btn { width: 100%; }
+  .cta-banner .cta-visit-note, .result-cta .cta-visit-note, .tool-result--cta .cta-visit-note { text-align: left; }
+  .cta-banner .btn-cta-pdf, .result-cta .btn-cta-pdf, .tool-result--cta .btn-cta-pdf { white-space: normal; }
+}
