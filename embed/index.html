@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>계산기 1줄 퍼가기 위젯 — 창문 결로·겨울 습도 계산기 | sleepspacelab.kr</title>
+<meta name="description" content="겨울 침실 창문 결로 위험 계산기와 실내 적정 습도 진단 위젯 2종을 내 블로그·티스토리·노션에 1줄 코드로 붙이는 방법. 라이브 미리보기, 복사용 iframe 코드, 간단한 사용 가이드.">
+<link rel="canonical" href="https://sleepspacelab.kr/embed/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1f5b4f">
+<meta property="og:site_name" content="sleepspacelab.kr">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="계산기 1줄 퍼가기 위젯 — 창문 결로·겨울 습도 계산기">
+<meta property="og:description" content="겨울 침실 창문 결로 위험 계산기와 실내 적정 습도 진단 위젯 2종을 1줄 iframe 코드로 퍼가기. 라이브 미리보기와 복사 버튼, 블로그·티스토리·노션 사용 가이드.">
+<meta property="og:url" content="https://sleepspacelab.kr/embed/">
+<meta property="og:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="계산기 1줄 퍼가기 위젯 — 창문 결로·겨울 습도 계산기">
+<meta name="twitter:description" content="겨울 침실 창문 결로 위험 계산기와 실내 적정 습도 진단 위젯 2종을 1줄 iframe 코드로 퍼가기.">
+<meta name="twitter:image" content="https://sleepspacelab.kr/assets/og-cover.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"계산기 1줄 퍼가기 위젯 — 창문 결로·겨울 습도 계산기","url":"https://sleepspacelab.kr/embed/","description":"겨울 침실 창문 결로 위험 계산기와 실내 적정 습도 진단 위젯 2종을 1줄 iframe 코드로 퍼가기.","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"sleepspacelab.kr","url":"https://sleepspacelab.kr/"}}
+</script>
+<style>
+:root{
+  --bg:#f5f0e6;--bg2:#ece4d6;--surface:#fffdf8;--surface2:#f9f4ea;
+  --ink:#1e1b16;--ink2:#4a443a;--ink3:#6e6658;
+  --line:#e1d8c8;--line2:#cdc1ac;
+  --accent:#1f5b4f;--accent2:#2e7d6b;--accent-soft:#dcebe5;--accent-ink:#ffffff;
+  --code-bg:#f0e9db;--code-ink:#2c2820;
+  --shadow:0 10px 34px rgba(45,35,15,.10);
+  --radius:20px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111514;--bg2:#181d1c;--surface:#1b211f;--surface2:#202725;
+    --ink:#ece6d8;--ink2:#c2bbab;--ink3:#9a9383;
+    --line:#2c3532;--line2:#3e4844;
+    --accent:#7cc8b1;--accent2:#9bdcc8;--accent-soft:#1c3831;--accent-ink:#0d1a17;
+    --code-bg:#232b29;--code-ink:#dcd6c7;
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:16px;line-height:1.6;
+}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Top bar ---------- */
+.top{border-bottom:1px solid var(--line);background:var(--surface)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand-mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
+.brand small{display:block;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:0;line-height:1.2}
+.top-link{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink2);white-space:nowrap}
+.top-link:hover{color:var(--accent)}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 0 6px}
+.eyebrow{display:inline-block;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.06em}
+h1{margin:0 0 12px;font-size:clamp(1.55rem,4.6vw,2.25rem);line-height:1.25;font-weight:800;letter-spacing:-.025em;word-break:keep-all}
+.lead{margin:0;max-width:680px;color:var(--ink2);font-size:15.5px;word-break:keep-all}
+.lead strong{color:var(--ink)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0}
+.chips li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink2)}
+.chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+
+/* ---------- Tool sections ---------- */
+.tool{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.tool-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.tool-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;margin-top:1px}
+.tool-head h2{margin:0;font-size:1.22rem;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+.tool-head p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);word-break:keep-all}
+.tool-grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+.pv{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;font-weight:700;color:var(--ink3)}
+.pv-head a{font-size:12px;font-weight:700;text-decoration:none;color:var(--accent);white-space:nowrap}
+.pv-head a:hover{text-decoration:underline}
+.pv iframe{display:block;width:100%;border:0;background:transparent}
+
+.codecol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.block{min-width:0}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.block-title{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:.01em}
+.copy{
+  flex:none;min-height:38px;padding:0 15px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);font:inherit;font-size:12.5px;font-weight:800;
+  transition:background-color .15s,transform .1s;
+}
+.copy:hover{background:var(--accent2)}
+.copy:active{transform:translateY(1px)}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.copy.done{background:var(--accent-soft);color:var(--accent)}
+pre.code{
+  margin:0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
+  background:var(--code-bg);color:var(--code-ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
+  -webkit-user-select:all;user-select:all;
+}
+pre.code code{font:inherit}
+pre.code--url{font-size:12px}
+
+/* ---------- Guide ---------- */
+.guide{margin-top:34px}
+.guide h2{margin:0 0 4px;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.guide .gsub{margin:0 0 14px;font-size:13.5px;color:var(--ink2)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:step}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px 15px 50px;min-width:0}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:15px;top:15px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:800}
+.steps strong{display:block;font-size:14.5px;font-weight:800;margin-bottom:3px}
+.steps span{display:block;font-size:13px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.steps code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;padding:1px 5px;border-radius:5px;background:var(--code-bg);color:var(--code-ink)}
+
+.faq{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 15px}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-size:14px;font-weight:800;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:18px;font-weight:700;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 14px;font-size:13.5px;color:var(--ink2);line-height:1.65;word-break:keep-all}
+
+/* ---------- Footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:38px;padding:20px 0 28px}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink3)}
+.foot a{font-weight:700;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  .tool-grid{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .pv{max-width:520px}
+}
+@media (max-width:440px){
+  .wrap{padding:0 13px}
+  .hero{padding:26px 0 4px}
+  .tool{padding:15px 13px;border-radius:16px;margin-top:18px}
+  .tool-head{gap:9px;margin-bottom:12px}
+  .tool-num{width:30px;height:30px;font-size:14px}
+  .tool-head h2{font-size:1.08rem}
+  .tool-head p{font-size:12.5px}
+  .tool-grid{gap:14px}
+  .lead{font-size:14.5px}
+  .steps li{padding:13px 13px 13px 46px}
+  .steps li::before{left:12px;top:13px}
+  .block-head{flex-wrap:wrap}
+}
+@media (max-width:330px){
+  .wrap{padding:0 10px}
+  .tool{padding:13px 10px}
+  .codecol pre.code{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="https://sleepspacelab.kr/">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-5.5 6.2-5.5 10.2a5.5 5.5 0 0 0 11 0C17.5 9.2 12 3 12 3z"/></svg></span>
+      <span>sleepspacelab.kr<small>수면·공간환경 연구소 무료 도구</small></span>
+    </a>
+    <a class="top-link" href="https://sleepspacelab.kr/">연구소 홈 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">FREE EMBED WIDGET</p>
+    <h1>계산기 위젯, 1줄 코드로 퍼가기</h1>
+    <p class="lead">겨울 침실의 <strong>창문 결로 위험</strong>과 <strong>적정 습도 40~50%</strong>를 바로 계산하는 위젯 2종입니다. 아래 코드 한 줄을 복사해 블로그·티스토리·노션의 HTML 영역에 붙여 넣으면 바로 동작합니다. 외부 스크립트·폰트 없이 가볍고, 방문자가 입력한 값은 서버로 전송되거나 저장되지 않습니다.</p>
+    <ul class="chips">
+      <li>외부 스크립트 0</li>
+      <li>모바일 반응형</li>
+      <li>다크 모드 자동</li>
+      <li>입력값 전송 없음</li>
+    </ul>
+  </section>
+
+  <section class="tool" id="condensation" aria-labelledby="h-cond">
+    <div class="tool-head">
+      <span class="tool-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="h-cond">창문 결로 위험 계산기</h2>
+        <p>실내 온도·습도를 넣으면 이슬점과 창문 결로 위험도(안전·주의·위험)를 즉시 계산합니다.</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <div class="pv">
+        <div class="pv-head"><span>라이브 미리보기</span><a href="./condensation-widget.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div>
+        <iframe src="./condensation-widget.html" height="350" title="창문 결로 위험 계산기 위젯 미리보기" loading="lazy"></iframe>
+      </div>
+      <div class="codecol">
+        <div class="block">
+          <div class="block-head">
+            <span class="block-title">HTML 코드 (1줄)</span>
+            <button type="button" class="copy" data-copy-target="code-cond">복사</button>
+          </div>
+          <pre class="code"><code id="code-cond">&lt;iframe src="https://sleepspacelab.kr/embed/condensation-widget.html" width="100%" height="350" style="border:0;border-radius:16px;max-width:520px" title="창문 결로 위험 계산기" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <span class="block-title">노션 /embed용 주소</span>
+            <button type="button" class="copy" data-copy-target="url-cond">주소 복사</button>
+          </div>
+          <pre class="code code--url"><code id="url-cond">https://sleepspacelab.kr/embed/condensation-widget.html</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="humidity" aria-labelledby="h-hum">
+    <div class="tool-head">
+      <span class="tool-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="h-hum">겨울 실내 습도 진단 위젯</h2>
+        <p>슬라이더로 현재 습도를 고르면 겨울 목표 습도 40~50% 안에 있는지 진단하고 환기 팁을 한 줄로 알려줍니다.</p>
+      </div>
+    </div>
+    <div class="tool-grid">
+      <div class="pv">
+        <div class="pv-head"><span>라이브 미리보기</span><a href="./humidity-widget.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div>
+        <iframe src="./humidity-widget.html" height="400" title="겨울 실내 습도 진단 위젯 미리보기" loading="lazy"></iframe>
+      </div>
+      <div class="codecol">
+        <div class="block">
+          <div class="block-head">
+            <span class="block-title">HTML 코드 (1줄)</span>
+            <button type="button" class="copy" data-copy-target="code-hum">복사</button>
+          </div>
+          <pre class="code"><code id="code-hum">&lt;iframe src="https://sleepspacelab.kr/embed/humidity-widget.html" width="100%" height="400" style="border:0;border-radius:16px;max-width:520px" title="겨울 실내 습도 진단" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+        </div>
+        <div class="block">
+          <div class="block-head">
+            <span class="block-title">노션 /embed용 주소</span>
+            <button type="button" class="copy" data-copy-target="url-hum">주소 복사</button>
+          </div>
+          <pre class="code code--url"><code id="url-hum">https://sleepspacelab.kr/embed/humidity-widget.html</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="guide" aria-labelledby="h-guide">
+    <h2 id="h-guide">붙이는 방법</h2>
+    <p class="gsub">복사한 코드를 아래 방법 중 편한 곳에 붙여 넣으면 끝입니다.</p>
+    <ol class="steps">
+      <li>
+        <strong>블로그 · 워드프레스 · 티스토리</strong>
+        <span>글쓰기에서 HTML 편집 모드를 켜고(티스토리는 오른쪽 위 <code>HTML</code> 체크), 복사한 코드를 원하는 위치에 붙여 넣습니다. 미리보기에서는 코드가 아니라 계산기로 보입니다.</span>
+      </li>
+      <li>
+        <strong>노션(Notion)</strong>
+        <span>빈 줄에 <code>/embed</code> 를 입력하고 위의 ‘노션 /embed용 주소’를 붙여 넣은 뒤 <em>Embed</em> 를 선택합니다. 블록 모서리를 끌어 크기를 조절할 수 있습니다.</span>
+      </li>
+      <li>
+        <strong>크기 조절</strong>
+        <span>코드의 <code>height</code> 숫자를 바꾸면 위젯 높이가 달라집니다(권장: 결로 계산기 350, 습도 진단 400). <code>max-width</code> 로 최대 폭을 정할 수 있습니다.</span>
+      </li>
+      <li>
+        <strong>코드가 글자로 보일 때</strong>
+        <span>HTML 모드가 아닌 일반 편집 모드에 붙여 넣은 경우입니다. HTML 소스를 넣는 모드로 바꿔 다시 붙여 넣어 주세요.</span>
+      </li>
+    </ol>
+
+    <div class="faq">
+      <details>
+        <summary>입력한 값은 어디로 가나요?</summary>
+        <p>아니요, 어디에도 가지 않습니다. 계산은 방문자의 브라우저 안에서만 이루어지며, 입력값은 서버로 전송되거나 저장되지 않습니다. 위젯은 쿠키도 사용하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>출처 표시는 꼭 남겨야 하나요?</summary>
+        <p>위젯 아래에 ‘Powered by sleepspacelab.kr’ 링크 1개가 함께 들어 있습니다. 코드를 수정하지 않고 그대로 퍼가 주시면 됩니다.</p>
+      </details>
+      <details>
+        <summary>기본값을 미리 정해 둘 수 있나요?</summary>
+        <p>네. 주소 뒤에 값을 붙이면 처음 보여 주는 숫자가 바뀝니다. 결로 계산기는 <code>?t=20&amp;rh=60</code>(실내 온도·습도), 습도 진단은 <code>?rh=35</code>처럼 쓸 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 sleepspacelab.kr — 무료 계산기 위젯</span>
+    <a href="https://sleepspacelab.kr/">수면·공간환경 연구소 홈 →</a>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  "use strict";
+  function fallback(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallback(text); }
+      );
+    }
+    return Promise.resolve(fallback(text));
+  }
+  var status = document.getElementById("copy-status");
+  var buttons = document.querySelectorAll("[data-copy-target]");
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        var base = btn.getAttribute("data-label") || btn.textContent;
+        btn.setAttribute("data-label", base);
+        copyText(target.textContent.trim()).then(function (ok) {
+          btn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+          btn.classList.toggle("done", ok);
+          if (status) status.textContent = ok ? "클립보드에 복사했습니다." : "복사에 실패했습니다. 코드를 길게 눌러 직접 복사해 주세요.";
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () {
+            btn.textContent = base;
+            btn.classList.remove("done");
+          }, 1800);
+        });
+      });
+    })(buttons[i]);
+  }
+})();
+</script>
+</body>
+</html>

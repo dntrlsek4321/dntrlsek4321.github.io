@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>창문 결로 위험 계산기 — sleepspacelab.kr</title>
+<meta name="description" content="실내 온도와 습도를 넣으면 이슬점과 창문 결로 위험도를 바로 계산하는 무료 위젯.">
+<link rel="canonical" href="https://sleepspacelab.kr/embed/condensation-widget.html">
+<style>
+:root{
+  --bg:#fffdf8;--soft:#f5efe2;--ink:#1e1b16;--ink2:#57503f;--ink3:#776f60;
+  --line:#e1d8c8;--line2:#cbbfa9;--accent:#1f5b4f;--accent-soft:#dcebe5;--accent-ink:#ffffff;
+  --ok:#1a5a4c;--ok-bg:#e0f0e9;--warn:#8a5710;--warn-bg:#faedd3;--bad:#9e351d;--bad-bg:#fbe1d8;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1b211f;--soft:#232b29;--ink:#ece6d8;--ink2:#c2bbab;--ink3:#9a9383;
+    --line:#2f3a36;--line2:#46534e;--accent:#7cc8b1;--accent-soft:#1c3831;--accent-ink:#0d1a17;
+    --ok:#8fd8c1;--ok-bg:#16302a;--warn:#f0c073;--warn-bg:#332812;--bad:#f5a084;--bad-bg:#3a2018;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;
+}
+.w{max-width:520px;margin:0 auto;padding:10px 12px 8px}
+.in-frame .w{min-height:100vh;display:flex;flex-direction:column}
+.in-frame .foot{margin-top:auto}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ico{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.ico svg{display:block}
+h1{margin:0;font-size:16px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.sub{margin:2px 0 0;font-size:12px;line-height:1.3;color:var(--ink3)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.field{display:block;min-width:0}
+.lbl{display:block;margin:0 0 4px 2px;font-size:12px;font-weight:700;color:var(--ink2)}
+.box{position:relative;display:block}
+input[type=number]{
+  display:block;width:100%;height:44px;padding:0 32px 0 12px;margin:0;
+  border:1.5px solid var(--line2);border-radius:12px;background:var(--soft);color:var(--ink);
+  font:inherit;font-size:18px;font-weight:800;line-height:1;
+  -webkit-appearance:none;appearance:none;
+}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.unit{position:absolute;right:11px;top:0;height:44px;display:flex;align-items:center;font-size:13px;font-weight:700;color:var(--ink3);pointer-events:none}
+.card{
+  border:1.5px solid var(--line);border-left-width:5px;border-radius:16px;
+  padding:10px 12px 10px 11px;background:var(--soft);
+}
+.card[data-level=ok]{border-left-color:var(--ok)}
+.card[data-level=warn]{border-left-color:var(--warn)}
+.card[data-level=bad]{border-left-color:var(--bad)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.k{display:block;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+.dp{display:block;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.card[data-level=ok] .dp{color:var(--ok)}
+.card[data-level=warn] .dp{color:var(--warn)}
+.card[data-level=bad] .dp{color:var(--bad)}
+.badge{flex:none;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.card[data-level=ok] .badge{background:var(--ok-bg);color:var(--ok)}
+.card[data-level=warn] .badge{background:var(--warn-bg);color:var(--warn)}
+.card[data-level=bad] .badge{background:var(--bad-bg);color:var(--bad)}
+.msg{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink);word-break:keep-all}
+.meta{margin:4px 0 0;font-size:11.5px;line-height:1.4;color:var(--ink3)}
+.foot{margin-top:2px;display:flex;justify-content:flex-end}
+.foot a{
+  display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 2px;
+  font-size:11.5px;font-weight:700;color:var(--ink3);text-decoration:none;letter-spacing:.01em;
+}
+.foot a:hover,.foot a:focus-visible{color:var(--accent);text-decoration:underline}
+@media (max-width:250px){
+  .w{padding:10px 8px 8px}
+  .fields{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="head">
+    <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s-5.5 6.2-5.5 10.2a5.5 5.5 0 0 0 11 0C17.5 9.2 12 3 12 3z"/><path d="M9.4 13.6a2.6 2.6 0 0 0 2.6 2.6"/></svg></span>
+    <div>
+      <h1>창문 결로 위험 계산기</h1>
+      <p class="sub">실내 온도·습도로 이슬점과 결로 위험을 바로 계산</p>
+    </div>
+  </header>
+
+  <div class="fields">
+    <label class="field" for="cw-t">
+      <span class="lbl">실내 온도</span>
+      <span class="box">
+        <input id="cw-t" type="number" inputmode="decimal" min="5" max="35" step="0.5" value="21" autocomplete="off" aria-describedby="cw-meta">
+        <span class="unit" aria-hidden="true">℃</span>
+      </span>
+    </label>
+    <label class="field" for="cw-h">
+      <span class="lbl">실내 습도</span>
+      <span class="box">
+        <input id="cw-h" type="number" inputmode="numeric" min="10" max="100" step="1" value="45" autocomplete="off" aria-describedby="cw-meta">
+        <span class="unit" aria-hidden="true">%</span>
+      </span>
+    </label>
+  </div>
+
+  <section class="card" id="cw-card" data-level="ok" aria-live="polite">
+    <div class="row">
+      <div><span class="k">이슬점</span><strong class="dp" id="cw-dp">9.3℃</strong></div>
+      <span class="badge" id="cw-badge">결로 안전</span>
+    </div>
+    <p class="msg" id="cw-msg">창 표면이 이슬점보다 충분히 높아 물방울이 생기기 어려운 조건이에요.</p>
+    <p class="meta" id="cw-meta">창 표면 14.3℃ · 여유 +5.0℃ (바깥 -3℃ 가정)</p>
+  </section>
+
+  <footer class="foot">
+    <a href="https://sleepspacelab.kr/" target="_blank" rel="noopener">Powered by sleepspacelab.kr</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  if (window.self !== window.top) document.documentElement.classList.add("in-frame");
+  var tEl = document.getElementById("cw-t"), hEl = document.getElementById("cw-h");
+  var card = document.getElementById("cw-card"), dpEl = document.getElementById("cw-dp");
+  var badgeEl = document.getElementById("cw-badge"), msgEl = document.getElementById("cw-msg"), metaEl = document.getElementById("cw-meta");
+  if (!tEl || !hEl || !card) return;
+
+  var OUT = -3, TDR = 0.28;
+  function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }
+  function dewPoint(t, rh) {
+    var l = Math.log(Math.max(0.01, (rh / 100) * es(t)) / 6.112);
+    return 243.12 * l / (17.62 - l);
+  }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+  function fmt(n, d) { var p = Math.pow(10, d); return (Math.round(n * p) / p).toFixed(d); }
+
+  function render() {
+    var t = parseFloat(tEl.value), rh = parseFloat(hEl.value);
+    if (!isFinite(t) || !isFinite(rh)) {
+      card.setAttribute("data-level", "ok");
+      dpEl.textContent = "—";
+      badgeEl.textContent = "값 입력";
+      msgEl.textContent = "실내 온도와 습도를 숫자로 입력해 주세요.";
+      metaEl.textContent = "";
+      return;
+    }
+    t = clamp(t, 5, 35); rh = clamp(rh, 10, 100);
+    var td = dewPoint(t, rh);
+    var surface = t - TDR * (t - OUT);
+    var margin = surface - td;
+    var level, badge, msg;
+    if (margin <= 0) {
+      level = "bad"; badge = "결로 위험";
+      msg = "이슬점이 창 표면보다 높아요. 창틀에 물방울이 생기기 쉬우니 습도를 낮추거나 환기하세요.";
+    } else if (margin <= 2) {
+      level = "warn"; badge = "결로 주의";
+      msg = "여유가 2℃ 이하로 좁아요. 환기하거나 습도를 조금 낮추면 물방울을 막을 수 있어요.";
+    } else {
+      level = "ok"; badge = "결로 안전";
+      msg = "창 표면이 이슬점보다 충분히 높아 물방울이 생기기 어려운 조건이에요.";
+    }
+    card.setAttribute("data-level", level);
+    dpEl.textContent = fmt(td, 1) + "℃";
+    badgeEl.textContent = badge;
+    msgEl.textContent = msg;
+    metaEl.textContent = "창 표면 " + fmt(surface, 1) + "℃ · 여유 " + (margin >= 0 ? "+" : "") + fmt(margin, 1) + "℃ (바깥 " + OUT + "℃ 가정)";
+  }
+
+  function normalize() {
+    var t = parseFloat(tEl.value), rh = parseFloat(hEl.value);
+    if (isFinite(t)) tEl.value = String(clamp(t, 5, 35));
+    if (isFinite(rh)) hEl.value = String(clamp(rh, 10, 100));
+    render();
+  }
+
+  tEl.addEventListener("input", render);
+  hEl.addEventListener("input", render);
+  tEl.addEventListener("change", normalize);
+  hEl.addEventListener("change", normalize);
+  tEl.addEventListener("blur", normalize);
+  hEl.addEventListener("blur", normalize);
+
+  try {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get("t") !== null && isFinite(parseFloat(q.get("t")))) tEl.value = q.get("t");
+    if (q.get("rh") !== null && isFinite(parseFloat(q.get("rh")))) hEl.value = q.get("rh");
+  } catch (e) {}
+
+  render();
+})();
+</script>
+</body>
+</html>
