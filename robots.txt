@@ -8,6 +8,7 @@ Allow: /humidifier-dehumidifier-size/
 Allow: /pillow-height/
 Allow: /condensation-kit/
 Allow: /north-gyeonggi-air/
+Allow: /embed/
 Disallow: /scripts/
 Disallow: /templates/
 Disallow: /data/

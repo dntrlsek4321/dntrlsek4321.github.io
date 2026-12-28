@@ -59,12 +59,19 @@ SIZE_URL = SITE_URL + "/humidifier-dehumidifier-size/"
 PILLOW_URL = SITE_URL + "/pillow-height/"
 KIT_URL = SITE_URL + "/condensation-kit/"
 AIR_URL = SITE_URL + "/north-gyeonggi-air/"
+EMBED_URL = SITE_URL + "/embed/"
+AIR_REGION_SLUGS = (
+    "yangju", "uijeongbu", "cheorwon", "pocheon", "dongducheon", "yeoncheon", "namyangju",
+    "guri", "paju", "goyang", "gapyeong", "gimpo", "hanam", "hwacheon", "nowon", "dobong",
+    "gangbuk", "seongbuk", "eunpyeong", "jungnang",
+)
 TOOLS_UPDATED = "2026-12-19"
 MOVEIN_UPDATED = "2026-12-25"
 SIZE_UPDATED = "2026-12-25"
 PILLOW_UPDATED = "2026-12-27"
 KIT_UPDATED = "2026-12-27"
 AIR_UPDATED = "2026-12-28"
+EMBED_UPDATED = "2026-12-28"
 CHECKLIST_KR_REL = "assets/downloads/sleepspacelab_checklist_kr.pdf"
 CHECKLIST_KR_UPDATED = "2026-12-27"
 POLICY_UPDATED = "2026-12-27"
@@ -5045,6 +5052,7 @@ def build_feeds(posts):
         "Allow: /pillow-height/",
         "Allow: /condensation-kit/",
         "Allow: /north-gyeonggi-air/",
+        "Allow: /embed/",
         # 내부 빌드·운영 파일은 색인하지 않는다 (공개 HTML·도구·이미지·PDF는 그대로 허용)
         "Disallow: /scripts/",
         "Disallow: /templates/",
@@ -5092,6 +5100,7 @@ def build_feeds(posts):
         "- [방 크기별 가습기·제습기 용량 계산기](%s/humidifier-dehumidifier-size/): 방 면적(평·㎡)·천장 높이·실내 온도·현재와 목표 습도를 넣으면 하루 필요 가습·제습량(L/일), 권장 제품 용량(mL/h·L/일)과 하루 가동시간을 계산합니다." % SITE_URL,
         "- [베개 높이 찾기 (3문항)](%s/pillow-height/): 주로 자는 자세·어깨 넓이·매트리스 경도 3문항으로 시작 높이 범위(눌린 높이 cm)와 수건 1겹 1주 조절법, 부모님·가족 선물용 요약 카드(복사·공유 링크)를 제공합니다." % SITE_URL,
         "- [결로 방지용품 재단표 계산기](%s/condensation-kit/): 방 평수·창문 유형(작은방·거실·베란다)·창 개수만 고르면 창문별 예상 크기와 뽁뽁이·결로 방지 시트·문풍지 롤 수 재단표, 총 필요량, 세트 체크리스트(복사)를 만듭니다." % SITE_URL,
+        "- [계산기 1줄 퍼가기 위젯 — 창문 결로·겨울 습도 계산기](%s/embed/): 겨울 침실 창문 결로 위험 계산기와 실내 적정 습도 진단 위젯 2종을 내 블로그·티스토리·노션에 1줄 iframe 코드로 붙이는 방법. 라이브 미리보기, 복사용 코드, 간단한 사용 가이드를 제공합니다." % SITE_URL,
         "- [경기북부·서울북부 20개 지역 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 경기북부·서울북부 20개 시·군·구(양주·의정부·철원·포천·동두천·연천·남양주·구리·파주·고양·가평·김포·하남·화천·노원·도봉·강북·성북·은평·중랑) 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
@@ -5113,7 +5122,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, EMBED_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
@@ -5128,7 +5137,15 @@ def build_feeds(posts):
         '<url><loc>%s/pillow-height/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, PILLOW_UPDATED),
         '<url><loc>%s/condensation-kit/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, KIT_UPDATED),
         '<url><loc>%s/north-gyeonggi-air/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>' % (SITE_URL, AIR_UPDATED),
+        '<url><loc>%s/embed/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' % (SITE_URL, EMBED_UPDATED),
     ]
+    # 경기북부·서울북부 20개 지역별 환기·결로 지수 페이지(있을 때만 안전하게 등재)
+    for slug in AIR_REGION_SLUGS:
+        if (ROOT / "north-gyeonggi-air" / slug / "index.html").exists():
+            urls.append(
+                '<url><loc>%s/north-gyeonggi-air/%s/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>'
+                % (SITE_URL, slug, AIR_UPDATED)
+            )
     for p in posts:
         urls.append(
             '<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
