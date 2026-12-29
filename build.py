@@ -39,6 +39,7 @@ ASSETS_DIR = ROOT / "assets"
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 SITE = CONFIG["site"]
 CTA = CONFIG.get("cta", {})
+NEWSLETTER = CONFIG.get("newsletter", {})
 ADS = CONFIG.get("ads", {})
 ABOUT = CONFIG.get("about", {})
 FOOTER = CONFIG.get("footer", {})
@@ -735,6 +736,127 @@ def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
             esc(CTA.get("body", "")), precheck, cta_assure_html(), esc(CTA.get("note", "")), cta_action_html(root),
         )
     )
+
+
+# ── 이메일 소식 가입 폼 (10.2 · Loops 3통 시퀀스 · 2026-12-29) ──────────────────
+# 구글폼(무료 방문 점검 신청)과 별개로, "아직 방문은 부담스러운 독자"용 이메일 주소만 받는 가벼운 폼.
+# Loops Simple form endpoint(cmy7hg1z639x20kx5zpm04w8i)로 POST → Double opt-in 확인 메일 → 3통 시퀀스.
+# 끄기: config.json "newsletter": {"enabled": false} → 재빌드. (Loops 워크플로 Start 전에는 배포하지 않는다)
+NEWSLETTER_SCRIPT = """<script>
+(function () {
+  var forms = document.querySelectorAll("[data-newsletter-form]");
+  if (!forms || !forms.length) { return; }
+  function setStatus(card, message, isError) {
+    var el = card.querySelector("[data-newsletter-status]");
+    if (!el) { return; }
+    el.textContent = message || "";
+    el.hidden = false;
+    el.className = "newsletter-status " + (isError ? "is-error" : "is-success");
+  }
+  for (var i = 0; i < forms.length; i++) {
+    (function (form) {
+      var card = form.parentNode;
+      var input = form.querySelector("input[name=email]");
+      var button = form.querySelector("button[type=submit]");
+      var source = form.querySelector("input[name=source]");
+      var group = form.querySelector("input[name=userGroup]");
+      var originalLabel = button ? button.textContent : "";
+      var sending = false;
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (sending || !input || !button) { return; }
+        var email = input.value.trim();
+        if (!email) { input.focus(); return; }
+        var now = Date.now();
+        var last = 0;
+        try { last = Number(window.localStorage.getItem("loops-form-timestamp") || 0); } catch (e) { last = 0; }
+        if (last && last + 60000 > now) {
+          setStatus(card, form.getAttribute("data-rate-limit"), true);
+          return;
+        }
+        var body = "email=" + encodeURIComponent(email)
+          + "&source=" + encodeURIComponent(source ? source.value : "")
+          + "&userGroup=" + encodeURIComponent(group ? group.value : "");
+        sending = true;
+        button.disabled = true;
+        button.textContent = form.getAttribute("data-submitting") || originalLabel;
+        try { window.localStorage.setItem("loops-form-timestamp", String(now)); } catch (e) {}
+        fetch(form.getAttribute("action"), {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          }, function () {
+            return { ok: res.ok, status: res.status, data: null };
+          });
+        }).then(function (r) {
+          if (r.ok && r.data && r.data.success) {
+            form.style.display = "none";
+            setStatus(card, form.getAttribute("data-success"), false);
+            return;
+          }
+          try { window.localStorage.removeItem("loops-form-timestamp"); } catch (e) {}
+          setStatus(card, r.status === 429 ? form.getAttribute("data-rate-limit") : form.getAttribute("data-error"), true);
+        }).catch(function () {
+          try { window.localStorage.removeItem("loops-form-timestamp"); } catch (e) {}
+          setStatus(card, form.getAttribute("data-error"), true);
+        }).then(function () {
+          sending = false;
+          button.disabled = false;
+          button.textContent = originalLabel;
+        });
+      });
+    })(forms[i]);
+  }
+})();
+</script>"""
+
+
+def newsletter_signup_html(root: str = "") -> str:
+    """블로그 독자용 이메일 소식 가입 폼(10.2) — 아직 방문은 부담스러운 독자를 위한 가벼운 경로."""
+    if not NEWSLETTER.get("enabled", False):
+        return ""
+    action = (NEWSLETTER.get("form_action") or "").strip()
+    if not action:
+        return ""
+    privacy_href = root + "privacy/index.html"
+    return (
+        '<section class="newsletter-signup" id="newsletter" aria-labelledby="newsletterTitle">'
+        '<div class="newsletter-card">'
+        '<span class="newsletter-eyebrow">%s</span>'
+        '<h2 id="newsletterTitle">%s</h2>'
+        '<p class="newsletter-body">%s</p>'
+        '<form class="newsletter-form" method="post" action="%s" data-newsletter-form'
+        ' data-success="%s" data-error="%s" data-rate-limit="%s" data-submitting="%s">'
+        '<label class="sr-only" for="newsletterEmail">%s</label>'
+        '<input class="newsletter-input" id="newsletterEmail" type="email" name="email" placeholder="%s" autocomplete="email" required>'
+        '<input type="hidden" name="source" value="%s">'
+        '<input type="hidden" name="userGroup" value="%s">'
+        '<button class="btn btn-primary newsletter-submit" type="submit">%s</button>'
+        '</form>'
+        '<p class="newsletter-consent">%s <a href="%s">개인정보 처리방침</a></p>'
+        '<p class="newsletter-status" role="status" aria-live="polite" data-newsletter-status hidden></p>'
+        '</div></section>'
+        % (
+            esc(NEWSLETTER.get("eyebrow", "이메일 소식")),
+            esc(NEWSLETTER.get("title", "")),
+            esc(NEWSLETTER.get("body", "")),
+            esc(action),
+            esc(NEWSLETTER.get("success_message", "")),
+            esc(NEWSLETTER.get("error_message", "잠시 후 다시 시도해 주세요.")),
+            esc(NEWSLETTER.get("rate_limit_message", "1분 뒤에 다시 시도해 주세요.")),
+            esc(NEWSLETTER.get("submitting_label", "신청 중…")),
+            esc(NEWSLETTER.get("input_label", "이메일 주소")),
+            esc(NEWSLETTER.get("placeholder", "이메일 주소")),
+            esc(NEWSLETTER.get("source", "sleepspacelab.kr-blog")),
+            esc(NEWSLETTER.get("user_group", "블로그 이메일 소식")),
+            esc(NEWSLETTER.get("button_label", "이메일로 받아보기")),
+            esc(NEWSLETTER.get("consent", "")),
+            esc(privacy_href),
+        )
+    ) + NEWSLETTER_SCRIPT
 
 
 # ── 분석 스니펫: Microsoft Clarity + PostHog (지연 로드 · 2026-12-29) ──────────
@@ -1465,11 +1587,13 @@ def build_index(posts):
         '<div class="principle-list">%s</div>'
         '</div></section>'
         '<section class="section section--alt"><div class="container container--narrow">%s</div></section>'
+        '%s'
         % (
             featured_card_html(featured) if featured else "",
             "".join(chips), " card-grid--two" if len(rest) <= 2 else "", cards, "".join(topic_cards),
             esc(ABOUT.get("title", "")), esc(ABOUT.get("lead", "")), esc((ABOUT.get("paragraphs") or [""])[0]),
             ICON_ARROW, principles, cta_banner_html(),
+            ('<section class="section"><div class="container container--narrow">%s</div></section>' % newsletter_signup_html("")) if newsletter_signup_html("") else "",
         )
     )
 
@@ -1638,7 +1762,7 @@ def build_post(post, posts):
         '<div class="prose" data-article-body>%s</div>'
         '<div class="post-end"><div class="tag-list">%s</div>%s</div>'
         '</article>'
-        '%s%s%s%s%s%s%s%s'
+        '%s%s%s%s%s%s%s%s%s'
         '</div>'
         '<aside class="toc-aside">%s</aside>'
         '</div></div></div>'
@@ -1650,6 +1774,7 @@ def build_post(post, posts):
             lead_magnet,
             pdf_line,
             cta_banner_html(root),
+            newsletter_signup_html(root),
             ad_slot("below_post"),
             author_box,
             prev_next,
@@ -1734,11 +1859,11 @@ def build_about(posts):
         '<div class="author-box" style="margin-top:26px"><div class="author-avatar" aria-hidden="true">%s</div>'
         '<div><h3>%s</h3><p>%s</p><p>%s</p></div></div>'
         '</div></section>'
-        '<section class="section section--alt" style="padding-top:0;border-top:none"><div class="container container--narrow">%s</div></section>'
+        '<section class="section section--alt" style="padding-top:0;border-top:none"><div class="container container--narrow">%s%s</div></section>'
         % (
             esc(ABOUT.get("eyebrow", "ABOUT")), esc(ABOUT.get("title", "")), esc(ABOUT.get("lead", "")),
             paragraphs, principles, esc(AUTHOR[0]), esc(AUTHOR), esc(SITE.get("author_role", "")), esc(SITE.get("region", "")),
-            cta_banner_html(),
+            cta_banner_html(), newsletter_signup_html(""),
         )
     )
     person_ld = {
@@ -1810,16 +1935,26 @@ PRIVACY_PROSE = """
 <li><strong>선택 항목</strong>: 사용 중인 매트리스 대략 연수</li>
 <li><strong>자동 수집 항목</strong>: 응답 제출 시각, 응답 접수 번호</li>
 </ul>
-<h3>② 이메일 문의</h3>
+<h3>② 이메일 소식 구독</h3>
+<p>사이트의 이메일 소식 신청 폼에 이메일 주소를 입력해 주시면 아래 정보를 수집합니다.</p>
+<ul>
+<li><strong>필수 항목</strong>: 이메일 주소</li>
+<li><strong>자동 수집 항목</strong>: 신청 시각, 확인(수신 동의) 시각, 메일 오픈·클릭 기록</li>
+<li><strong>수집 방법</strong>: 사이트 이메일 소식 신청 폼(Loops 폼 엔드포인트)</li>
+<li><strong>이용 목적</strong>: 신청 확인 메일과 침실 환경 정보·무료 도구 안내 메일(최대 3통 시리즈 포함) 발송</li>
+<li><strong>보유 기간</strong>: 수신거부 또는 삭제 요청 시까지</li>
+</ul>
+<h3>③ 이메일 문의</h3>
 <p>문의하기 페이지의 이메일로 직접 문의하시는 경우, 이메일 주소와 문의 본문에 적어 주신 내용을 수집합니다.</p>
-<h3>③ 서비스 이용 과정에서 자동으로 수집되는 정보</h3>
+<h3>④ 서비스 이용 과정에서 자동으로 수집되는 정보</h3>
 <p>접속 IP 주소(익명 처리), 브라우저·기기 정보, 방문 페이지, 체류 시간, 유입 경로 등 이용 통계를 Google Analytics 4, Microsoft Clarity, PostHog를 통해 수집합니다. Microsoft Clarity는 쿠키를 사용하지 않으며 입력칸과 민감 영역은 가려서 기록됩니다.</p>
-<h3>④ 무료 도구의 입력값</h3>
+<h3>⑤ 무료 도구의 입력값</h3>
 <p>습도·환기 계산기, 자가진단, 교체 시기 체크, 체크리스트, 베개 높이 찾기, 결로 방지용품 재단표 계산기 등 무료 도구에 입력하는 값은 이용자의 브라우저에서만 계산·저장(브라우저 저장소)되며, 연구소의 서버로 전송되거나 저장되지 않습니다.</p>
 
 <h2 id="p3">3. 개인정보의 수집·이용 목적</h2>
 <ul>
 <li>무료 방문 점검 신청 접수, 일정 조율, 상담 회신 및 상담 기록 관리</li>
+<li>이메일 소식 신청 확인 및 침실 환경 정보·무료 도구 안내 메일 발송</li>
 <li>문의 응대 및 요청 사항 처리</li>
 <li>사이트 이용 통계 분석과 콘텐츠·무료 도구 개선</li>
 <li>광고를 게재하는 경우 광고 표시·측정 및 부정 이용 방지</li>
@@ -1830,6 +1965,7 @@ PRIVACY_PROSE = """
 <p>수집·이용 목적이 달성되면 지체 없이 파기하는 것을 원칙으로 하며, 항목별 보관 기간은 아래와 같습니다.</p>
 <ul>
 <li><strong>무료 방문 점검·상담 신청 정보</strong>: 접수일로부터 6개월 동안 보관 후 파기합니다. 상담·점검 종료 후에는 그보다 먼저 파기할 수 있으며, 정보주체가 삭제를 요청하면 지체 없이 파기합니다.</li>
+<li><strong>이메일 소식 구독 정보</strong>(이메일 주소·신청 및 확인 기록·오픈·클릭 기록): 수신거부 또는 삭제를 요청하실 때까지 보관하며, 요청 시 지체 없이 파기합니다.</li>
 <li><strong>이메일 문의</strong>: 응대 완료 후 지체 없이 파기합니다(늦어도 1년 이내).</li>
 <li><strong>이용 통계 데이터</strong>: Google Analytics 4·Microsoft Clarity·PostHog의 데이터 보존 기간 설정에 따라 보관 후 자동 삭제됩니다.</li>
 <li>관계 법령에 따라 보관이 필요한 경우에는 해당 기간 동안 보관합니다.</li>
@@ -1850,6 +1986,7 @@ PRIVACY_PROSE = """
 <li><strong>Google AdSense (Google)</strong>: 광고를 게재하는 경우 광고 표시·측정 / 이전 항목: 쿠키 기반 이용 정보 / 보유 기간: Google 정책에 따름</li>
 <li><strong>Microsoft Clarity (Microsoft Corporation)</strong>: 히트맵·세션 리플레이 기반 이용 통계 분석 / 이전 항목: 마스킹된 화면·클릭·스크롤 정보, 기기 정보 / 보유 기간: Microsoft Clarity 보존 설정에 따름</li>
 <li><strong>PostHog (PostHog, Inc., 미국 US Cloud)</strong>: 이벤트·유입 통계 분석 / 이전 항목: 익명화된 페이지뷰·도구 이용 이벤트 / 보유 기간: PostHog 보존 설정에 따름</li>
+<li><strong>Loops (Loops, Inc., 미국)</strong>: 이메일 소식 신청 확인 메일과 안내 메일 발송, 발송·오픈·클릭 통계 관리 / 국외 이전 항목: 이메일 주소, 오픈·클릭 이벤트 / 이전 국가: 미국 / 이전 시기 및 방법: 이메일 소식 신청 즉시, 정보통신망을 통한 전송 / 보유 기간: 수신거부 또는 삭제 요청 시까지 / 이전받는 자의 이용 목적: 이메일 발송 대행 / 수신거부·삭제 요청: 메일 하단 수신거부 링크 또는 sleepspacelab.kr@gmail.com</li>
 </ul>
 
 <h2 id="p8">8. 쿠키 및 유사 기술, 이용 통계·광고 고지</h2>
@@ -1869,7 +2006,7 @@ PRIVACY_PROSE = """
 <p>사이트의 일부 글에는 제휴 마케팅 링크(예: 쿠팡 파트너스)가 포함될 수 있으며, 제휴 링크를 통해 상품을 구매·이용하는 경우 연구소가 일정 수수료를 받을 수 있습니다. 이는 대가성 고지에 해당하며, 콘텐츠의 기준과 판단에는 영향을 주지 않습니다. 제휴 링크를 포함한 외부 사이트에는 해당 사업자의 개인정보처리방침이 적용되므로, 외부 사이트의 쿠키·정보 수집은 해당 사업자에게 문의해 주세요.</p>
 
 <h2 id="p10">10. 정보주체의 권리·의무 및 행사 방법</h2>
-<p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 요청할 수 있으며, 수집·이용 동의를 철회할 수 있습니다. <a href="../contact/index.html">문의하기</a> 페이지의 이메일로 요청하시면 본인 확인 후 지체 없이 처리해 드립니다. 상담 신청을 철회하거나 이메일 수신을 원하지 않는 경우에도 같은 이메일로 알려 주세요.</p>
+<p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제, 처리 정지를 요청할 수 있으며, 수집·이용 동의를 철회할 수 있습니다. <a href="../contact/index.html">문의하기</a> 페이지의 이메일로 요청하시면 본인 확인 후 지체 없이 처리해 드립니다. 상담 신청을 철회하거나 이메일 소식 수신을 원하지 않으시면 메일 하단의 수신거부 링크를 누르시거나 같은 이메일로 알려 주세요.</p>
 
 <h2 id="p11">11. 아동의 개인정보</h2>
 <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다. 아동의 개인정보가 수집된 사실을 알게 된 경우 지체 없이 파기합니다.</p>
@@ -1895,7 +2032,7 @@ PRIVACY_PROSE = """
 </ul>
 
 <h2 id="p14">14. 방침의 변경</h2>
-<p>이 방침은 내용이 바뀌거나 관계 법령·서비스가 변경되면 개정할 수 있으며, 개정 시 시행 전에 사이트에 게시하고 시행일과 최종 개정일을 표시합니다. 이 방침은 2026년 12월 27일부터 시행합니다.</p>
+<p>이 방침은 내용이 바뀌거나 관계 법령·서비스가 변경되면 개정할 수 있으며, 개정 시 시행 전에 사이트에 게시하고 시행일과 최종 개정일을 표시합니다. 이 방침은 2026년 12월 27일부터 시행하며, 2026년 12월 29일 이메일 소식 구독의 수집 항목·보유 기간과 Loops(Loops, Inc.) 국외 이전 안내를 추가했습니다.</p>
 """
 
 TERMS_PROSE = """
@@ -2067,7 +2204,7 @@ def build_privacy():
         meta_line="시행일 2026-12-27 · 최종 개정일 2026-12-29",
         description=(
             "박상면의 수면·공간환경 연구소(sleepspacelab.kr)의 개인정보처리방침입니다. 수집 항목, 이용 목적, "
-            "보관 기간과 파기 방법, Google Analytics·AdSense 광고 쿠키 고지, Microsoft Clarity·PostHog 이용 통계, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
+            "보관 기간과 파기 방법, 이메일 소식 구독(Loops 국외 이전), Google Analytics·AdSense 광고 쿠키 고지, Microsoft Clarity·PostHog 이용 통계, EEA 동의 안내, 정보주체의 권리와 문의처를 설명합니다."
         ),
         prose_html=PRIVACY_PROSE,
     )

@@ -50,6 +50,23 @@
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfa-hH-RCbqAIQyXoFjgPSL2NxhBxKIbEtho4CSJ0bPuHb5tg/viewform",
     "pending_message": "무료 수면·공간 정밀진단 신청 페이지를 준비하고 있습니다. 곧 이 버튼이 구글폼(또는 카카오 채널) 신청서로 바로 연결됩니다."
   },
+  "newsletter": {
+    "enabled": true,
+    "eyebrow": "이메일 소식 · 세 통",
+    "title": "아직 방문은 부담스러우신가요? 이메일로 세 통만 받아보세요",
+    "body": "무료 방문 점검 대신, 지금은 이메일로 침실 결로 체크표 → 매트리스 교체 시기 체크 → 현장 점검 전 볼 3가지를 세 통에 나눠 보내드려요. 언제든 수신거부 한 번이면 그만 받으실 수 있어요.",
+    "placeholder": "이메일 주소",
+    "button_label": "이메일로 받아보기",
+    "submitting_label": "신청 중…",
+    "input_label": "이메일 주소",
+    "consent": "이메일 주소는 침실 환경 정보·무료 도구 안내 메일 발송에만 사용하며, 언제든 수신거부할 수 있습니다.",
+    "success_message": "신청 완료! 받은편지함의 확인 메일에서 버튼을 누르면 첫 메일이 도착해요. 메일이 안 보이면 스팸함도 확인해 주세요.",
+    "error_message": "잠시 후 다시 시도해 주세요.",
+    "rate_limit_message": "신청이 잠시 몰렸어요. 1분 뒤에 다시 시도해 주세요.",
+    "form_action": "https://app.loops.so/api/newsletter-form/cmy7hg1z639x20kx5zpm04w8i",
+    "source": "sleepspacelab.kr-blog",
+    "user_group": "블로그 이메일 소식"
+  },
   "ads": {
     "enabled": false,
     "adsense_client_id": "",
