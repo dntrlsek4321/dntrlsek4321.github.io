@@ -86,6 +86,7 @@ CATEGORY_STYLE = {
     "침대 구조": {"slug": "frame", "a": "#1f5b4f", "b": "#10332c", "glow": "rgba(120, 200, 170, .30)", "label": "FRAME & AIR"},
     "침실 공기": {"slug": "air", "a": "#35688a", "b": "#17364d", "glow": "rgba(140, 190, 230, .28)", "label": "AIR QUALITY"},
     "전자파·배치": {"slug": "emf", "a": "#8a5a2b", "b": "#422811", "glow": "rgba(240, 190, 120, .28)", "label": "EMF & LAYOUT"},
+    "우리동네 입주 노트": {"slug": "movein", "a": "#7a5a2c", "b": "#3a2810", "glow": "rgba(235, 200, 130, .28)", "label": "MOVE-IN NOTES"},
 }
 DEFAULT_CATEGORY_STYLE = {"slug": "note", "a": "#4a5a52", "b": "#222e29", "glow": "rgba(200, 200, 180, .22)", "label": "NOTE"}
 
@@ -105,12 +106,14 @@ ICON_BRAND = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M
 ICON_TOPIC_FRAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M21 18V7M3 15h18M5 15v-3h14v3"/><circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"/><path d="M5 18v2M19 18v2M12 18v2"/></svg>'
 ICON_TOPIC_AIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5.5 6.2 5.5 10.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5C6.5 9.2 12 3 12 3z"/><path d="M9.5 13.5a2.5 2.5 0 0 0 2.5 2.5"/><path d="M4 21h16"/></svg>'
 ICON_TOPIC_EMF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>'
+ICON_TOPIC_MOVEIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>'
 
-TOPIC_ICONS = {"침대 구조": ICON_TOPIC_FRAME, "침실 공기": ICON_TOPIC_AIR, "전자파·배치": ICON_TOPIC_EMF}
+TOPIC_ICONS = {"침대 구조": ICON_TOPIC_FRAME, "침실 공기": ICON_TOPIC_AIR, "전자파·배치": ICON_TOPIC_EMF, "우리동네 입주 노트": ICON_TOPIC_MOVEIN}
 TOPIC_DESCRIPTIONS = {
     "침대 구조": "매트리스 꺼짐·소음·경도·교체 시기, 프레임 하중·수평과 통기성, 구조별 지지력과 통풍까지.",
     "침실 공기": "침실 습도 45~55%, 온도 20~22℃, TVOC·초미세먼지·집먼지진드기 관리의 숫자.",
     "전자파·배치": "전자파 인체보호기준 대비 측정값, 돌침대와 라돈, 전자기기를 베개에서 얼마나 멀리 둘까.",
+    "우리동네 입주 노트": "양주·의정부·포천·동두천·연천·철원 분양~입주 1년 아파트의 안방·침실 생활 체크 노트.",
 }
 
 
@@ -5059,6 +5062,363 @@ def build_condensation_kit(posts):
     (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# 우리동네 입주 노트 (/movein-notes/) — 카테고리 허브
+#   큐 데이터: projects/sleep-space-blog/data/movein_note_queue.json
+#   (scripts/build_movein_note_queue.py 가 단지 풀을 4단계로 분류하고 품질 게이트·60일 간격까지 기록)
+# ---------------------------------------------------------------------------
+MOVEIN_NOTES_URL = SITE_URL + "/movein-notes/"
+MOVEIN_NOTES_UPDATED = "2026-12-30"
+MOVEIN_QUEUE_PATH = ROOT / "data" / "movein_note_queue.json"
+MOVEIN_STAGE_ORDER = ("pre_0_3", "post_0_3", "presale_gt3", "post_3_12")
+MOVEIN_STAGE_LABEL = {
+    "pre_0_3": "입주 전 0~3개월",
+    "post_0_3": "입주 0~3개월",
+    "presale_gt3": "청약~입주 전 3개월",
+    "post_3_12": "입주 3~12개월",
+}
+MOVEIN_STAGE_RANK = {
+    "pre_0_3": "1순위 · 약 50%",
+    "post_0_3": "2순위 · 약 30%",
+    "presale_gt3": "3순위 · 약 20%",
+    "post_3_12": "연계 시리즈",
+}
+MOVEIN_STAGE_WINDOW = {
+    "pre_0_3": "D-90 ~ D-day",
+    "post_0_3": "D-day ~ D+90",
+    "presale_gt3": "청약 ~ D-90",
+    "post_3_12": "D+90 ~ D+365",
+}
+MOVEIN_STAGE_DESC = {
+    "pre_0_3": "안방 실측, 침대·프레임 사이즈, 배송 동선, 기존 침대 처분을 정리하는 골든타임입니다.",
+    "post_0_3": "이사 직후 습기·환기, 안방 배치, 초기 점검을 보는 시기입니다.",
+    "presale_gt3": "사전 관심층을 위한 씨앗 단계 — 평형과 입지, 앞으로 볼 항목을 미리 정리합니다.",
+    "post_3_12": "첫 계절을 지나며 결로·습기, 침대 꺼짐, 마루 찍힘을 점검하는 후속 노트입니다.",
+}
+MOVEIN_STAGE_CHECKS = {
+    "pre_0_3": ("안방 벽·붙박이장 간격 실측", "침대 프레임이 지나갈 동선(현관·엘리베이터·계단)", "기존 침대·매트리스 상태 점검"),
+    "post_0_3": ("입주 초기 환기와 실내 습도 40~55%", "침대 위치와 창·벽 간격", "프레임 수평·볼트 재점검"),
+    "presale_gt3": ("전용면적·평형별 안방 크기 가늠", "창 방향·일조·환기 동선", "입주 시기별 준비 순서"),
+    "post_3_12": ("첫 겨울 창틀·벽면 결로 흔적", "매트리스 꺼짐·하부 통기", "계절별 환기·제습 루틴"),
+}
+MOVEIN_HUB_CSS = """
+/* 우리동네 입주 노트 허브 — style.css 변수만 재사용 (360px 넘침 0) */
+.page-movein-notes .mn-crumb { padding-top: 22px; }
+.page-movein-notes .mn-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.page-movein-notes .mn-facts .chip { white-space: normal; }
+.mn-stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mn-stage { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mn-stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.mn-stage-rank { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .76rem; font-weight: 800; white-space: nowrap; }
+.mn-stage-window { font-size: .79rem; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
+.mn-stage h3 { font-family: var(--font-serif); font-size: 1.32rem; margin: 0; letter-spacing: -.02em; line-height: 1.35; }
+.mn-stage p { margin: 0; color: var(--ink-2); font-size: .9rem; line-height: 1.7; }
+.mn-stage ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: .87rem; line-height: 1.75; }
+.mn-stage-count { margin-top: auto; padding-top: 8px; font-size: .82rem; color: var(--ink-3); font-weight: 700; }
+.mn-count { font-size: .84rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.mn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.mn-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 18px; text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); min-width: 0; }
+.mn-card[hidden] { display: none; }
+a.mn-card { transition: transform .2s ease, border-color .2s ease; }
+a.mn-card:hover { transform: translateY(-3px); border-color: var(--accent); color: inherit; }
+.mn-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.mn-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: .74rem; font-weight: 800; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); white-space: nowrap; }
+.mn-badge--pre_0_3 { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.mn-badge--post_0_3 { background: var(--gold-soft); color: var(--ink); border-color: transparent; }
+.mn-badge--post_3_12 { background: var(--warm-soft); color: var(--warm); border-color: transparent; }
+.mn-card-date { font-size: .78rem; font-weight: 700; color: var(--ink-3); }
+.mn-card h3 { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.42; margin: 0; letter-spacing: -.015em; overflow-wrap: anywhere; word-break: keep-all; }
+.mn-card-meta { margin: 0; font-size: .82rem; color: var(--ink-3); line-height: 1.6; overflow-wrap: anywhere; }
+.mn-card-focus { margin: 0; font-size: .86rem; color: var(--ink-2); line-height: 1.65; word-break: keep-all; }
+.mn-card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; gap: 8px; }
+.mn-status { font-size: .8rem; font-weight: 700; color: var(--ink-3); }
+.mn-card-foot .read-more { padding-top: 0; margin-top: 0; font-size: .86rem; }
+.mn-note { margin: 14px 0 0; color: var(--ink-3); font-size: .84rem; line-height: 1.7; }
+@media (max-width: 1020px) { .mn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .mn-stage-grid { grid-template-columns: 1fr; }
+  .mn-grid { grid-template-columns: 1fr; }
+  .mn-stage { padding: 20px; }
+  .mn-card { padding: 18px; }
+}
+@media (max-width: 420px) {
+  .mn-stage h3 { font-size: 1.18rem; }
+  .mn-card h3 { font-size: 1.03rem; }
+}
+"""
+MOVEIN_HUB_JS = """
+(function () {
+  var bar = document.getElementById('mnFilter');
+  if (!bar) { return; }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#mnGrid .mn-card'));
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-mn-filter]'));
+  var countEl = document.getElementById('mnCount');
+  var noteEl = document.getElementById('mnEmpty');
+  function apply(stage) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = stage === 'all' || card.getAttribute('data-stage') === stage;
+      if (ok) { card.removeAttribute('hidden'); shown += 1; } else { card.setAttribute('hidden', ''); }
+    });
+    if (countEl) { countEl.textContent = '단지 ' + shown + '곳'; }
+    if (noteEl) { noteEl.classList.toggle('is-visible', shown === 0); }
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mn-filter') === stage ? 'true' : 'false');
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () { apply(btn.getAttribute('data-mn-filter')); });
+  });
+  apply('all');
+})();
+"""
+
+
+def _mn_short_dong(raw: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"\([^)]*\)", " ", str(raw or ""))).strip()
+
+
+def _mn_short_before_paren(raw: str) -> str:
+    return re.split(r"[(（]", str(raw or ""))[0].strip()
+
+
+def _mn_period(item: dict) -> str:
+    s = item.get("movein_start")
+    e = item.get("movein_end")
+    if not s:
+        return "입주 시기 확인 중"
+    sy, sm = int(s[:4]), int(s[5:7])
+    ey, em = (int(e[:4]), int(e[5:7])) if e else (sy, sm)
+    if (sy, sm) == (ey, em):
+        return "입주 %04d-%02d" % (sy, sm)
+    return "입주 지정 %04d-%02d ~ %04d-%02d" % (sy, sm, ey, em)
+
+
+def build_movein_notes(posts):
+    """우리동네 입주 노트 카테고리 허브 (/movein-notes/index.html).
+
+    - 큐(data/movein_note_queue.json)의 품질 게이트를 통과한 단지만 단지 카드로 노출한다.
+    - 발행된 관련 글(카테고리 `우리동네 입주 노트` 또는 단지 별칭으로 연결된 글)은 자동으로 노출한다.
+    - 시기별 필터(4단계)는 페이지 안 인라인 JS 로 동작한다.
+    """
+    queue = {}
+    if MOVEIN_QUEUE_PATH.exists():
+        try:
+            queue = json.loads(MOVEIN_QUEUE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            queue = {}
+    summary = queue.get("summary") or {}
+    by_stage = summary.get("by_stage") or {}
+    items = [x for x in (queue.get("items") or []) if x.get("hub_visible")]
+    items.sort(key=lambda x: (int(x.get("stage_priority") or 9), x.get("movein_start") or "9999-99-99", x.get("id") or ""))
+    as_of = queue.get("as_of") or MOVEIN_NOTES_UPDATED
+    pilot_ids = {x.get("id") for x in (queue.get("pilot_first4") or [])}
+    by_slug = {p["slug"]: p for p in posts}
+
+    # 발행된 관련 글 — (1) 단지 별칭으로 연결(prior_posts) (2) 카테고리/태그가 우리동네 입주 노트인 글
+    published = []
+    seen = set()
+    for it in items:
+        for pr in it.get("prior_posts") or []:
+            slug = pr.get("slug")
+            if slug in by_slug and slug not in seen:
+                seen.add(slug)
+                published.append({"post": by_slug[slug], "stage": it.get("stage") or "pre_0_3", "complex": it.get("display_name") or ""})
+    for p in posts:
+        if p["slug"] in seen:
+            continue
+        stage_meta = str(p["meta"].get("movein_stage") or "")
+        if p["category"] == "우리동네 입주 노트" or stage_meta in MOVEIN_STAGE_LABEL:
+            seen.add(p["slug"])
+            published.append({"post": p, "stage": stage_meta if stage_meta in MOVEIN_STAGE_LABEL else "pre_0_3",
+                              "complex": str(p["meta"].get("movein_complex") or "")})
+    published.sort(key=lambda x: x["post"]["date"], reverse=True)
+    published_by_stage = {}
+    for x in published:
+        published_by_stage[x["stage"]] = published_by_stage.get(x["stage"], 0) + 1
+
+    # 시기별 안내 카드 4장
+    stage_cards = []
+    for sk in MOVEIN_STAGE_ORDER:
+        b = by_stage.get(sk) or {}
+        checks = "".join("<li>%s</li>" % esc(c) for c in MOVEIN_STAGE_CHECKS[sk])
+        stage_cards.append(
+            '<article class="mn-stage" id="mn-stage-%s">'
+            '<div class="mn-stage-top"><span class="mn-stage-rank">%s</span>'
+            '<span class="mn-stage-window">%s</span></div>'
+            '<h3>%s</h3><p>%s</p><ul>%s</ul>'
+            '<p class="mn-stage-count">자료 확인 단지 %d곳 · 발행된 노트 %d편</p></article>'
+            % (esc(sk), esc(MOVEIN_STAGE_RANK[sk]), esc(MOVEIN_STAGE_WINDOW[sk]), esc(MOVEIN_STAGE_LABEL[sk]),
+               esc(MOVEIN_STAGE_DESC[sk]), checks, int(b.get("gate_passed") or 0), int(published_by_stage.get(sk, 0)))
+        )
+
+    # 단지 카드
+    card_html = []
+    for it in items:
+        stage = it.get("stage") or ""
+        meta_bits = [str(it.get("sgg") or "").strip(), _mn_short_dong(it.get("dong") or "")]
+        hh = _mn_short_before_paren(it.get("households") or "")
+        meta_line = " · ".join([x for x in meta_bits if x] + [x for x in (hh,) if x])
+        post = None
+        for pr in it.get("prior_posts") or []:
+            if pr.get("slug") in by_slug:
+                post = by_slug[pr["slug"]]
+                break
+        head = ('<div class="mn-card-head"><span class="mn-badge mn-badge--%s">%s</span>'
+                '<span class="mn-card-date">%s</span></div>'
+                % (esc(stage), esc(MOVEIN_STAGE_LABEL.get(stage, it.get("stage_label") or "")), esc(_mn_period(it))))
+        inner = (head
+                 + '<h3>%s</h3><p class="mn-card-meta">%s</p><p class="mn-card-focus">%s</p>'
+                 % (esc(it.get("display_name") or it.get("name") or ""), esc(meta_line),
+                    esc(MOVEIN_STAGE_DESC.get(stage, ""))))
+        if post:
+            card_html.append(
+                '<a class="mn-card" data-stage="%s" href="../posts/%s.html">%s'
+                '<div class="mn-card-foot"><span class="read-more">발행된 노트 보기 %s</span></div></a>'
+                % (esc(stage), esc(post["slug"]), inner, ICON_ARROW)
+            )
+        else:
+            status = "첫 발행 후보 · 노트 준비 중" if it.get("id") in pilot_ids else "노트 준비 중"
+            card_html.append(
+                '<article class="mn-card" data-stage="%s">%s'
+                '<div class="mn-card-foot"><span class="mn-status">%s</span></div></article>'
+                % (esc(stage), inner, esc(status))
+            )
+    filter_buttons = ['<button type="button" class="chip" data-mn-filter="all" aria-pressed="true">전체</button>']
+    for sk in MOVEIN_STAGE_ORDER:
+        filter_buttons.append('<button type="button" class="chip" data-mn-filter="%s" aria-pressed="false">%s</button>'
+                              % (esc(sk), esc(MOVEIN_STAGE_LABEL[sk])))
+
+    published_section = ""
+    if published:
+        pub_cards = "".join(post_card_html(x["post"], "../") for x in published)
+        published_section = (
+            '<section class="section" id="published"><div class="container">'
+            '<div class="section-head"><div><span class="eyebrow">PUBLISHED</span><h2>발행된 입주 노트</h2>'
+            '<p>단지 이름으로 연결된 입주·사전점검·안방 체크 글입니다. 새 노트가 올라오면 이 목록에 자동으로 모입니다.</p></div></div>'
+            '<div class="card-grid">%s</div></div></section>' % pub_cards
+        )
+
+    tools_section = (
+        '<section class="section section--alt" id="mn-tools"><div class="container">'
+        '<div class="section-head"><div><span class="eyebrow">FREE TOOLS</span><h2>입주 준비, 무료 도구로 바로 확인</h2>'
+        '<p>노트를 읽고 끝내지 말고, 지금 우리 집 수치로 바로 확인해 보세요. 설치·회원가입 없이 휴대폰에서 무료로 쓸 수 있습니다.</p></div></div>'
+        '<div class="tool-promo-grid">'
+        '<a class="tool-promo-card" href="../movein-bed-checklist/index.html">'
+        '<span class="tool-promo-eyebrow">CHECKLIST · 저장형</span>'
+        '<h3>이사·입주 D-day 침대 체크리스트</h3>'
+        '<p>이사 날짜를 넣으면 D-7·D-1·입주 후 2주 단계별 점검 항목 15개(프레임 볼트·수평, 갈빗대, 매트리스 습기, 벽 간격 5cm+, 환기·습도)를 보여드립니다.</p>'
+        '<span class="read-more">체크리스트 열기 %s</span></a>'
+        '<a class="tool-promo-card" href="../diagnosis/index.html">'
+        '<span class="tool-promo-eyebrow">30초 자가진단</span>'
+        '<h3>침실 결로·곰팡이 위험도 자가진단</h3>'
+        '<p>결로·겨울 습도·환기 빈도·매트리스 하단 통풍·벽면 곰팡이·침구 눅눅함 6개 문항으로 위험 등급과 맞춤 실천 팁 3가지를 알려드립니다.</p>'
+        '<span class="read-more">자가진단 시작 %s</span></a>'
+        '<a class="tool-promo-card" href="../north-gyeonggi-air/index.html">'
+        '<span class="tool-promo-eyebrow">오늘 밤 · 매일 20:00 갱신</span>'
+        '<h3>경기북부·서울북부 20개 지역 환기·결로 지수</h3>'
+        '<p>오늘 밤 최저기온·습도·이슬점·풍속으로 우리 동네 침실 결로 위험도와 추천 환기 시간대를 계산합니다.</p>'
+        '<span class="read-more">오늘 밤 지수 보기 %s</span></a>'
+        '</div></div></section>'
+        % (ICON_ARROW, ICON_ARROW, ICON_ARROW)
+    )
+
+    body = (
+        '<div class="mn-page">'
+        '<nav class="container mn-crumb" aria-label="breadcrumb">'
+        '<ol class="breadcrumb"><li><a href="../index.html">홈</a></li><li aria-current="page">우리동네 입주 노트</li></ol></nav>'
+        '<section class="page-hero mn-hero"><div class="container">'
+        '<span class="eyebrow">MOVE-IN NOTES · 경기북부 6개 시군</span>'
+        '<h1>우리동네 입주 노트</h1>'
+        '<p class="lead">양주·의정부·포천·동두천·연천·철원 <strong>분양~입주 1년 아파트</strong>를 위한 안방·침실 생활 체크 노트입니다. '
+        '입주 시기에 맞춰 무엇부터 확인하면 되는지 시기별로 정리했습니다.</p>'
+        '<div class="mn-facts">'
+        '<span class="chip">자료 확인 단지 %d곳</span><span class="chip">4단계 시기</span><span class="chip">기준일 %s</span>'
+        '<a class="chip chip--accent" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 %s</a>'
+        '</div></div></section>'
+        '<section class="section" id="mn-stages"><div class="container">'
+        '<div class="section-head"><div><span class="eyebrow">STAGE GUIDE</span><h2>시기별로 보기</h2>'
+        '<p>같은 단지라도 입주 전과 입주 후에 볼 것이 다릅니다. 지금 우리 집 시기에 맞는 노트부터 보세요.</p></div></div>'
+        '<div class="mn-stage-grid">%s</div></div></section>'
+        '<section class="section section--alt" id="mn-notes"><div class="container">'
+        '<div class="section-head"><div><span class="eyebrow">BY COMPLEX</span><h2>단지별 입주 노트</h2>'
+        '<p>자료가 확인된 단지만 싣습니다(미확인 2개 이하 · 입지 사실 확인). 시기 버튼으로 걸러 보세요.</p></div>'
+        '<span class="mn-count" id="mnCount">단지 %d곳</span></div>'
+        '<div class="filter-bar" id="mnFilter" role="group" aria-label="시기로 거르기">%s</div>'
+        '<div class="mn-grid" id="mnGrid">%s</div>'
+        '<p class="empty-note" id="mnEmpty">이 시기의 노트는 아직 없습니다. 같은 단지의 후속 노트가 60일 간격으로 이어집니다.</p>'
+        '<p class="mn-note">※ 노트는 입주 시기와 자료가 확인된 순서대로 올라갑니다. 단지 입주 시기·규모는 청약홈·부동산원 공고와 공개 자료를 기준으로 정리했으며, 실제 일정과 다를 수 있습니다.</p>'
+        '</div></section>'
+        '%s%s%s'
+        '</div>'
+        % (int(summary.get("gate_passed_total") or len(items)), esc(as_of), ICON_ARROW,
+           "".join(stage_cards), len(items), "".join(filter_buttons), "".join(card_html),
+           published_section, tools_section, cta_banner_html("../", show_precheck=False))
+    )
+
+    title = "우리동네 입주 노트 — 양주·의정부·포천·동두천·연천·철원 입주 아파트 안방·침실 체크 | " + SITE_TITLE
+    description = (
+        "양주·의정부·포천·동두천·연천·철원 6개 시군 분양~입주 1년 아파트를 입주 전 0~3개월·입주 0~3개월·"
+        "청약~입주 전 3개월·입주 3~12개월 시기로 나눠, 안방·침실의 습도·결로·환기·침대 배치를 확인하는 생활 체크 노트."
+    )
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": MOVEIN_NOTES_URL + "#page",
+                "url": MOVEIN_NOTES_URL,
+                "name": "우리동네 입주 노트 — " + SITE_TITLE,
+                "description": description,
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "about": [{"@type": "Thing", "name": "아파트 입주·사전점검·안방 침실 환경"}],
+                "hasPart": [
+                    {
+                        "@type": "BlogPosting",
+                        "@id": x["post"]["url"] + "#article",
+                        "headline": x["post"]["title"],
+                        "url": x["post"]["url"],
+                        "datePublished": x["post"]["date_iso"] + "T09:00:00+09:00",
+                    }
+                    for x in published
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": MOVEIN_NOTES_URL + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "우리동네 입주 노트", "item": MOVEIN_NOTES_URL},
+                ],
+            },
+        ],
+    }
+    html_doc = page_shell(
+        title=title,
+        description=description,
+        canonical=MOVEIN_NOTES_URL,
+        root="../",
+        active="movein-notes/index.html",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="우리동네 입주 노트">\n'
+            '<style>' + MOVEIN_HUB_CSS + '</style>\n'
+            + jsonld_script(jsonld)
+        ),
+        scripts="<script>" + MOVEIN_HUB_JS + "</script>",
+        body_class="page-movein-notes",
+    )
+    out_dir = ROOT / "movein-notes"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+    return len(items), len(published)
+
+
 def run_checks():
     """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0 · 제휴·외부 핵심 링크 302 도착지 검증."""
     check_args = sys.argv[1:]
@@ -5290,6 +5650,7 @@ def build_feeds(posts):
         "Allow: /pillow-height/",
         "Allow: /condensation-kit/",
         "Allow: /north-gyeonggi-air/",
+        "Allow: /movein-notes/",
         "Allow: /embed/",
         # 내부 빌드·운영 파일은 색인하지 않는다 (공개 HTML·도구·이미지·PDF는 그대로 허용)
         "Disallow: /scripts/",
@@ -5342,6 +5703,10 @@ def build_feeds(posts):
         "- [경기북부·서울북부 20개 지역 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 경기북부·서울북부 20개 시·군·구(양주·의정부·철원·포천·동두천·연천·남양주·구리·파주·고양·가평·김포·하남·화천·노원·도봉·강북·성북·은평·중랑) 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
+        "## 우리동네 입주 노트",
+        "",
+        "- [우리동네 입주 노트](%s/movein-notes/): 양주·의정부·포천·동두천·연천·철원 6개 시군 분양~입주 1년 아파트를 입주 전 0~3개월·입주 0~3개월·청약~입주 전 3개월·입주 3~12개월 4단계 시기로 나눠 안방·침실의 습도·결로·환기·침대 배치 체크 포인트를 정리한 카테고리 허브입니다." % SITE_URL,
+        "",
         "## 발행 글 (최신순 · 새 글은 자동으로 추가됩니다)",
         "",
     ]
@@ -5360,7 +5725,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, EMBED_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, EMBED_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED, MOVEIN_NOTES_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
@@ -5376,6 +5741,7 @@ def build_feeds(posts):
         '<url><loc>%s/condensation-kit/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>' % (SITE_URL, KIT_UPDATED),
         '<url><loc>%s/north-gyeonggi-air/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>' % (SITE_URL, AIR_UPDATED),
         '<url><loc>%s/embed/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' % (SITE_URL, EMBED_UPDATED),
+        '<url><loc>%s/movein-notes/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>' % (SITE_URL, MOVEIN_NOTES_UPDATED),
     ]
     # 경기북부·서울북부 20개 지역별 환기·결로 지수 페이지(있을 때만 안전하게 등재)
     for slug in AIR_REGION_SLUGS:
@@ -5495,12 +5861,13 @@ def main():
         build_size_calculator(posts)
         build_pillow_height(posts)
         build_condensation_kit(posts)
+        build_movein_notes(posts)
         build_404()
         build_feeds(posts)
         print("Built %d posts:" % len(posts))
         for p in posts:
             print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-        print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+        print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, movein-notes/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
         if "--check" in sys.argv[1:]:
             sys.exit(run_checks())
     finally:

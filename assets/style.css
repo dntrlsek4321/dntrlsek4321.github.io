@@ -528,14 +528,14 @@ button { font: inherit; cursor: pointer; }
   .footer-brand { grid-column: 1 / -1; }
 }
 
-/* 태블릿 폭(761~900px): 한 줄 헤더가 가로로 넘치지 않도록 간격·패딩만 줄임 */
-@media (min-width: 761px) and (max-width: 900px) {
+/* 태블릿 폭(761~1000px): 한 줄 헤더가 가로로 넘치지 않도록 간격·패딩만 줄임 (2026-12-30: '입주 노트' 7번째 메뉴 추가로 상한 900→1000) */
+@media (min-width: 761px) and (max-width: 1000px) {
   .header-inner { gap: 10px; }
   .brand { gap: 8px; }
   .brand-text strong { font-size: .95rem; }
   .brand-text small { display: none; }
   .site-nav { gap: 0; }
-  .site-nav a { padding: 8px 7px; font-size: .86rem; }
+  .site-nav a { padding: 8px 6px; font-size: .84rem; }
   .header-actions { gap: 6px; }
 }
 

@@ -1,0 +1,3513 @@
+{
+ "schema": "movein-note-queue/v1",
+ "generated_at_kst": "2026-12-30T08:15:39+09:00",
+ "as_of": "2026-12-30",
+ "site": "https://sleepspacelab.kr",
+ "category": {
+  "label": "우리동네 입주 노트",
+  "url": "https://sleepspacelab.kr/movein-notes/"
+ },
+ "source": {
+  "db": "data/north_gyeonggi_movein_db.json",
+  "candidates": "data/north_gyeonggi_movein_candidates.json",
+  "db_rows": 15,
+  "applyhome_total": 100,
+  "applyhome_matched_db": 13,
+  "applyhome_new_candidates": 87,
+  "posts_scanned": 15,
+  "posts_dir": "projects/sleep-space-blog/posts"
+ },
+ "rules": {
+  "stages": {
+   "pre_0_3": {
+    "label": "입주 전 0~3개월",
+    "priority": 1,
+    "share": "약 50%",
+    "window": "D-90 ~ D-day",
+    "desc": "안방 실측, 침대·프레임 사이즈, 배송 동선, 기존 침대 처분을 정리하는 골든타임.",
+    "checks": [
+     "안방 벽·붙박이장 간격 실측",
+     "침대 프레임이 지나갈 동선(현관·엘리베이터·계단)",
+     "기존 침대·매트리스 상태 점검"
+    ]
+   },
+   "post_0_3": {
+    "label": "입주 0~3개월",
+    "priority": 2,
+    "share": "약 30%",
+    "window": "D-day ~ D+90",
+    "desc": "이사 직후 습기·환기, 안방 배치, 초기 점검을 보는 시기.",
+    "checks": [
+     "입주 초기 환기와 실내 습도 40~55%",
+     "침대 위치와 창·벽 간격",
+     "프레임 수평·볼트 재점검"
+    ]
+   },
+   "presale_gt3": {
+    "label": "청약~입주 전 3개월",
+    "priority": 3,
+    "share": "약 20%",
+    "window": "청약 ~ D-90",
+    "desc": "사전 관심층을 위한 씨앗 단계 — 평형과 입지, 앞으로 볼 항목을 미리 정리.",
+    "checks": [
+     "전용면적·평형별 안방 크기 가늠",
+     "창 방향·일조·환기 동선",
+     "입주 시기별 준비 순서"
+    ]
+   },
+   "post_3_12": {
+    "label": "입주 3~12개월",
+    "priority": 4,
+    "share": "연계 시리즈",
+    "window": "D+90 ~ D+365",
+    "desc": "첫 계절을 지나며 결로·습기, 침대 꺼짐, 마루 찍힘을 점검하는 후속 노트.",
+    "checks": [
+     "첫 겨울 창틀·벽면 결로 흔적",
+     "매트리스 꺼짐·하부 통기",
+     "계절별 환기·제습 루틴"
+    ]
+   }
+  },
+  "pre_window_days": 90,
+  "post_window_days": 90,
+  "post_12m_days": 365,
+  "max_unknown_fields": 2,
+  "repost_interval_days": 60,
+  "gate_content_fields": [
+   "안방·침실 구조 특징",
+   "주변 환경(결로·습도·일조)",
+   "공개 커뮤니티·게시판 생생 이슈",
+   "사전점검일"
+  ]
+ },
+ "summary": {
+  "pool_total": 102,
+  "active_total": 32,
+  "archived_post_gt12": 70,
+  "gate_passed_total": 11,
+  "eligible_today_total": 10,
+  "by_stage": {
+   "pre_0_3": {
+    "label": "입주 전 0~3개월",
+    "priority": 1,
+    "share": "약 50%",
+    "window": "D-90 ~ D-day",
+    "count": 2,
+    "gate_passed": 1,
+    "eligible_today": 0
+   },
+   "post_0_3": {
+    "label": "입주 0~3개월",
+    "priority": 2,
+    "share": "약 30%",
+    "window": "D-day ~ D+90",
+    "count": 4,
+    "gate_passed": 2,
+    "eligible_today": 2
+   },
+   "presale_gt3": {
+    "label": "청약~입주 전 3개월",
+    "priority": 3,
+    "share": "약 20%",
+    "window": "청약 ~ D-90",
+    "count": 24,
+    "gate_passed": 8,
+    "eligible_today": 8
+   },
+   "post_3_12": {
+    "label": "입주 3~12개월",
+    "priority": 4,
+    "share": "연계 시리즈",
+    "window": "D+90 ~ D+365",
+    "count": 2,
+    "gate_passed": 0,
+    "eligible_today": 0
+   }
+  },
+  "by_sgg_active": {
+   "의정부시": 14,
+   "양주시": 16,
+   "철원군": 1,
+   "동두천시": 1
+  }
+ },
+ "pilot_first4": [
+  {
+   "rank": 1,
+   "id": "APT-003",
+   "name": "회천중앙역 대광로제비앙",
+   "sgg": "양주시",
+   "dong": "회정동 (양주회천지구 A12BL)",
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 후 28일 (D+28)",
+   "movein_raw": "2026-09 (입주지정 ~2026-12-02)",
+   "movein_start": "2026-09-01",
+   "movein_end": "2026-12-02",
+   "title_draft": "하천 뷰 신축 아파트의 겨울, 덕계천 조망 세대가 살펴볼 습도와 침실 배치",
+   "axis": "하천·산 조망이 열린 세대의 개방감과 함께 겨울철 하천변 습도, 남향 위주 배치에서 안방·침대 위치별 환기·결로 점검.",
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   },
+   "households": "621세대(본청약 공급 541세대, 사전공급 80세대)",
+   "area": "전용 84㎡ (84A 226·84B 249·84C 66세대, 공급 기준)",
+   "aliases": [
+    "회천중앙역 대광로제비앙",
+    "대광로제비앙"
+   ]
+  },
+  {
+   "rank": 2,
+   "id": "APT-004",
+   "name": "회천중앙역 로제비앙 그랜드센텀",
+   "sgg": "양주시",
+   "dong": "회정동 (양주회천지구 A11BL)",
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 지정기간 진행 중 (D-day ~)",
+   "movein_raw": "2026-11 (입주지정 2026-11-02~2027-01-30; 청약홈 입주예정월 2026-12)",
+   "movein_start": "2026-11-02",
+   "movein_end": "2027-01-30",
+   "title_draft": "입주 지정 기간 신축 아파트, 침대 들이기 전에 재는 안방 실측 — 하천변 세대의 환기·결로 점검",
+   "axis": "입주 지정 기간에 이사·가구 배치를 앞두고 안방 실측(침대·붙박이장 간격)과 하천변 세대 제습·환기 점검을 함께 다룸.",
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   },
+   "households": "642세대",
+   "area": "전용 84㎡ (84A 183·84B 284·84C 175세대)",
+   "aliases": [
+    "회천중앙역 로제비앙 그랜드센텀",
+    "로제비앙 그랜드센텀",
+    "그랜드센텀"
+   ]
+  },
+  {
+   "rank": 3,
+   "id": "APT-009",
+   "name": "더샵 의정부역 링크시티",
+   "sgg": "의정부시",
+   "dong": "의정부동 (캠프 라과디아 도시개발)",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 275일 (D-275)",
+   "movein_raw": "2027-10 (2026-10 말 공정률 75%)",
+   "movein_start": "2027-10-01",
+   "movein_end": "2027-10-31",
+   "title_draft": "48층 고층 단지 입주 준비, 고층 안방의 결로와 외풍 — 사전점검 전 창호·단열 점검표",
+   "axis": "36~48층 고층 세대는 외풍·기압차가 커 창호·발코니 결로와 실내 습도 변화가 크므로, 입주 전 사전점검에서 볼 창호 개폐·실리콘·단열 구간을 정리.",
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   },
+   "households": "1,401세대",
+   "area": "전용 84A~E 1,058·112 339·162 2·165 2세대 (26~50평형)",
+   "aliases": [
+    "더샵 의정부역 링크시티",
+    "의정부역 링크시티",
+    "링크시티"
+   ]
+  },
+  {
+   "rank": 4,
+   "id": "APT-010",
+   "name": "의정부 롯데캐슬 나리벡시티",
+   "sgg": "의정부시",
+   "dong": "금오동 (나리벡시티·유류저장소 도시개발)",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 306일 (D-306)",
+   "movein_raw": "2027-11 (2026-11 말 골조·마감 공사 진행)",
+   "movein_start": "2027-11-01",
+   "movein_end": "2027-11-30",
+   "title_draft": "8차선 대로·병원·소방서 사이 신축 아파트, 소음과 겨울 결로를 함께 보는 창호 점검",
+   "axis": "대로·병원·소방서가 가까운 입지에서 소음·빛·분진과 겨울 창호 결로를 함께 점검하고, 중대형 안방·거실의 침대·소파 배치를 창면 방향에 맞추는 기준.",
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   },
+   "households": "671세대",
+   "area": "전용 84A/B/C 430·102 144·115 56·148 35·155(펜트하우스) 6세대",
+   "aliases": [
+    "의정부 롯데캐슬 나리벡시티",
+    "롯데캐슬 나리벡시티",
+    "나리벡시티"
+   ]
+  }
+ ],
+ "pilot_reserve": [
+  {
+   "id": "APT-007",
+   "name": "양주 덕정역 에피트",
+   "sgg": "양주시",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "movein_start": "2027-06-01"
+  },
+  {
+   "id": "APT-008",
+   "name": "양주 백석 모아엘가 그랑데",
+   "sgg": "양주시",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "movein_start": "2027-10-01"
+  },
+  {
+   "id": "APT-011",
+   "name": "한양 아이클래스 양주",
+   "sgg": "양주시",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "movein_start": "2027-11-01"
+  },
+  {
+   "id": "APT-012",
+   "name": "덕계역 한신더휴 포레스트",
+   "sgg": "양주시",
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "movein_start": "2027-12-01"
+  }
+ ],
+ "pilot_note": "1순위(입주 전 0~3개월) 중 품질 게이트를 통과한 단지는 APT-005(힐스테이트 회룡역파크뷰) 1곳뿐이고, 2026-12-24 발행 글과 같은 단지 60일 간격(다음 가능일 2027-02-22)에 걸려 오늘 기준 파일럿 후보에서 빠졌다. APT-006(더 플래티넘 센트럴포레)은 미확인 필드 3개로 품질 게이트 대기다.",
+ "items": [
+  {
+   "id": "APT-005",
+   "source": "db",
+   "name": "힐스테이트 회룡역파크뷰 (공공지원민간임대 909세대)",
+   "display_name": "힐스테이트 회룡역파크뷰",
+   "sgg": "의정부시",
+   "dong": "호원동 (회룡역 인근)",
+   "address": "경기 의정부시 신흥로 43 (호원동)",
+   "movein_raw": "2027-01 (입주지정기간 2027년 01월 예정, 공고 기준; 이미 준공돼 계약 후 즉시 입주 가능)",
+   "movein_start": "2027-01-01",
+   "movein_end": "2027-01-31",
+   "movein_alt_months": [
+    "2027-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "pre_0_3",
+   "stage_label": "입주 전 0~3개월",
+   "stage_priority": 1,
+   "stage_detail": "D-2 (입주까지 2일)",
+   "days_ref": 2,
+   "households": "909세대(공공지원민간임대; 단지 전체 1,816세대 = 분양 674·공공지원민간임대 909·공공임대 233)",
+   "area": "전용 49·59A/B/C·84A/B㎡ (임대 공급분)",
+   "floors": "지하 3층~지상 33층, 12개동 (1,816세대 전체)",
+   "builder": "현대건설(시행: 신한자산신탁, 시행위탁 호원동임대주택조합)",
+   "presurvey": "임대분(909세대): 공고상 '입주지정기간 개시일 전 임차인 사전방문 실시 예정, 정확한 기간 별도 고지' — 확정일 미확인 / 단지 분양분(674세대) 사전점검 2026-03-14~16",
+   "recommended_timing": "2026-12 (D-60 도래·즉시)",
+   "title_draft": "신축 아파트 입주 첫 겨울, 지하주차장 결로가 알려주는 집 안 습도 관리 포인트",
+   "title_source": "db",
+   "axis": "공개 보도된 지하주차장 결로·곰팡이 사례를 특정 단지 문제로 다루지 않고, 입주 전 확인할 지하 환기·제습 설비와 세대 내 창호·발코니 결로 자가 점검 기준으로 일반화.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "힐스테이트 회룡역파크뷰",
+    "HOUSE_MANAGE_NO": "2025000255",
+    "PBLANC_NO": "2025000255",
+    "HSSPLY_ADRES": "경기도 의정부시 호원동 281-21번지",
+    "TOT_SUPLY_HSHLDCO": 674,
+    "RCRIT_PBLANC_DE": "2025-07-11",
+    "MVN_PREARNGE_YM": "202604",
+    "CNSTRCT_ENTRPS_NM": "현대건설(주)",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2025-07-21",
+    "RCEPT_ENDDE": "2025-07-23",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000255&pblancNo=2025000255"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?atchmnflSeqNo=2014164&atchmnflSn=3&houseManageNo=2026850055&pblancNo=2026850055",
+    "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026850055&houseSecd=03&pblancNo=2026850055",
+    "https://www.cfnews.kr/news/article.html?no=111088",
+    "https://hillstate1.site/images/%EC%9E%85%EC%A3%BC%EC%9E%90%EC%82%AC%EC%A0%84%EC%A0%90%EA%B2%80%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C/1.pdf",
+    "https://hogangnono.com/community/apts/apts-7806526"
+   ],
+   "aliases": [
+    "힐스테이트 회룡역파크뷰",
+    "회룡역파크뷰"
+   ],
+   "last_published_date": "2026-12-24",
+   "next_eligible_date": "2027-02-22",
+   "prior_posts": [
+    {
+     "slug": "hoeryong-parkview-january-movein-condensation-checklist",
+     "date": "2026-12-24",
+     "title": "회룡역파크뷰 1월 입주 — 기존 침대 그대로 옮기기 전에 점검할 것과 겨울 신축 결로·습기 체크리스트",
+     "url": "https://sleepspacelab.kr/posts/hoeryong-parkview-january-movein-condensation-checklist.html"
+    }
+   ],
+   "blockers": [
+    "같은 단지 60일 간격 미충족 — 최근 발행 2026-12-24, 다음 가능일 2027-02-22"
+   ],
+   "publishable": true,
+   "eligible_today": false,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-006",
+   "source": "db",
+   "name": "더 플래티넘 센트럴포레",
+   "display_name": "더 플래티넘 센트럴포레",
+   "sgg": "양주시",
+   "dong": "삼숭동",
+   "address": "경기 양주시 삼숭동 187-47번지 일원 (일부 자료 187-29)",
+   "movein_raw": "2027-03",
+   "movein_start": "2027-03-01",
+   "movein_end": "2027-03-31",
+   "movein_alt_months": [
+    "2027-03"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "pre_0_3",
+   "stage_label": "입주 전 0~3개월",
+   "stage_priority": 1,
+   "stage_detail": "D-61 (입주까지 61일)",
+   "days_ref": 61,
+   "households": "600세대(청약 공급 112세대: 일반 50·특별 62)",
+   "area": "전용 59A/B/C·74·84A/B㎡ (25~34평형)",
+   "floors": "지하 4층~지상 20층, 8개동",
+   "builder": "쌍용건설(시행: 삼숭지역주택조합)",
+   "presurvey": "미확인 (공고·안내문 별도 통보; 입주 2027-03 예정)",
+   "recommended_timing": "2027-01",
+   "title_draft": "입주 두 달 전 신축 아파트, 사전점검에서 놓치기 쉬운 안방 창호·바닥 수평 점검",
+   "title_source": "db",
+   "axis": "중소형 59~84㎡ 중심 8개동 단지, 사전점검 기간에 안방 창호 개폐·결로 흔적과 바닥 수평·타일 들뜸을 어떤 순서로 볼지 체크리스트로 정리.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "사전점검일"
+    ],
+    "unknown_count": 3,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": [
+     "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 사전점검일"
+    ]
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "더 플래티넘 센트럴포레",
+    "HOUSE_MANAGE_NO": "2026000034",
+    "PBLANC_NO": "2026000034",
+    "HSSPLY_ADRES": "경기도 양주시 삼숭동 187-47번지 일원",
+    "TOT_SUPLY_HSHLDCO": 112,
+    "RCRIT_PBLANC_DE": "2026-02-13",
+    "MVN_PREARNGE_YM": "202703",
+    "CNSTRCT_ENTRPS_NM": "쌍용건설 주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2026-02-23",
+    "RCEPT_ENDDE": "2026-02-25",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000034&pblancNo=2026000034"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000034&pblancNo=2026000034",
+    "https://apttoday.net/a/X7RV03akyk",
+    "https://www.straightnews.co.kr/news/articleView.html?idxno=295251",
+    "https://www.dt.co.kr/article/12054605"
+   ],
+   "aliases": [
+    "더 플래티넘 센트럴포레",
+    "플래티넘 센트럴포레",
+    "센트럴포레"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 사전점검일"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-003",
+   "source": "db",
+   "name": "회천중앙역 대광로제비앙",
+   "display_name": "회천중앙역 대광로제비앙",
+   "sgg": "양주시",
+   "dong": "회정동 (양주회천지구 A12BL)",
+   "address": "경기 양주시 회정동 857-0 일원(회천지구 A12블록)",
+   "movein_raw": "2026-09 (입주지정 ~2026-12-02)",
+   "movein_start": "2026-09-01",
+   "movein_end": "2026-12-02",
+   "movein_alt_months": [
+    "2026-09"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 후 28일 (D+28)",
+   "days_ref": -28,
+   "households": "621세대(본청약 공급 541세대, 사전공급 80세대)",
+   "area": "전용 84㎡ (84A 226·84B 249·84C 66세대, 공급 기준)",
+   "floors": "지하 3층~지상 15~29층, 7개동",
+   "builder": "대광건영(시행: 공공제1호양주회천피에프브이)",
+   "presurvey": "미확인 (2026-07~08 실시 예정으로 안내됐고, 2026-09 입주 시작으로 기간 경과)",
+   "recommended_timing": "2026-12 (입주 막바지·즉시)",
+   "title_draft": "하천 뷰 신축 아파트의 겨울, 덕계천 조망 세대가 살펴볼 습도와 침실 배치",
+   "title_source": "db",
+   "axis": "하천·산 조망이 열린 세대의 개방감과 함께 겨울철 하천변 습도, 남향 위주 배치에서 안방·침대 위치별 환기·결로 점검.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "사전점검일"
+    ],
+    "unknown_count": 1,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "회천중앙역 대광로제비앙(본청약)",
+    "HOUSE_MANAGE_NO": "2023000565",
+    "PBLANC_NO": "2023000565",
+    "HSSPLY_ADRES": "경기도 양주시 양주회천지구 A12BL",
+    "TOT_SUPLY_HSHLDCO": 541,
+    "RCRIT_PBLANC_DE": "2023-10-27",
+    "MVN_PREARNGE_YM": "202609",
+    "CNSTRCT_ENTRPS_NM": "주식회사 대광건영",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2023-11-06",
+    "RCEPT_ENDDE": "2023-11-08",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000565&pblancNo=2023000565"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://inspectapt.com/complexes/c2e218a23c2ba02a",
+    "https://hogangnono.com/community/apts/apts-7997552",
+    "https://hogangnono.com/community/apts/apts-8164256",
+    "https://homecheck.kr/blog/72",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000565&pblancNo=2023000565"
+   ],
+   "aliases": [
+    "회천중앙역 대광로제비앙",
+    "대광로제비앙"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-001",
+   "source": "db",
+   "name": "e편한세상 신곡 시그니처뷰 1·2단지",
+   "display_name": "e편한세상 신곡 시그니처뷰 1·2단지",
+   "sgg": "의정부시",
+   "dong": "신곡동 (장암생활권3구역)",
+   "address": "경기 의정부시 동일로522번길 49(1단지)·75(2단지), 신곡동 435-3번지 일원",
+   "movein_raw": "2026-09 (입주지정 2026-09-30~11-30)",
+   "movein_start": "2026-09-30",
+   "movein_end": "2026-11-30",
+   "movein_alt_months": [
+    "2026-09"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 후 30일 (D+30)",
+   "days_ref": -30,
+   "households": "815세대(일반분양 407세대; 1단지 641·2단지 174)",
+   "area": "전용 52·59·74·84·179㎡ (52A/B, 59A/B/C, 74, 84A/B, 179)",
+   "floors": "지하 3층~지상 35층, 6개동",
+   "builder": "DL건설(시행: 장암생활권3구역주택재개발정비사업조합)",
+   "presurvey": "2026-08-15~16 (입주민 사전방문 2일간)",
+   "recommended_timing": "2026-12 (입주 진행 중·즉시)",
+   "title_draft": "입주 석 달째 신축 아파트, 첫 겨울에 달라지는 침실 공기 — 안방 결로·환기 점검 기준",
+   "title_source": "db",
+   "axis": "신축 입주 첫 겨울에는 바람이 잘 드는 입지·조망 좋은 세대에서도 창틀·발코니 온도차로 결로 징후가 나타날 수 있어 자가 점검 체크리스트로 연결.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈"
+    ],
+    "unknown_count": 3,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": [
+     "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈"
+    ]
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "e편한세상 신곡 시그니처뷰",
+    "HOUSE_MANAGE_NO": "2023000700",
+    "PBLANC_NO": "2023000700",
+    "HSSPLY_ADRES": "경기도 의정부시 신곡동 435-3번지 일대",
+    "TOT_SUPLY_HSHLDCO": 407,
+    "RCRIT_PBLANC_DE": "2024-01-11",
+    "MVN_PREARNGE_YM": "202609",
+    "CNSTRCT_ENTRPS_NM": "디엘건설 주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2024-01-22",
+    "RCEPT_ENDDE": "2024-01-24",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000700&pblancNo=2023000700"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://apt.thehomeinsp.com/apt/e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81-%EC%8B%A0%EA%B3%A1-%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%EB%B7%B0-1-2%EB%8B%A8%EC%A7%80/",
+    "https://www.metroseoul.co.kr/article/20261029500332",
+    "https://hogangnono.com/community/apts/apts-8249819",
+    "https://m.blog.naver.com/solfighting/224352050625",
+    "https://namu.moe/w/e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%20%EC%8B%A0%EA%B3%A1%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%EB%B7%B0"
+   ],
+   "aliases": [
+    "e편한세상 신곡 시그니처뷰",
+    "신곡 시그니처뷰",
+    "시그니처뷰"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-002",
+   "source": "db",
+   "name": "의정부역 해링턴 플레이스 (구 의정부역 파밀리에 Ⅱ)",
+   "display_name": "의정부역 해링턴 플레이스",
+   "sgg": "의정부시",
+   "dong": "의정부동",
+   "address": "경기 의정부시 의정부동 100-1·100-2번지 일원",
+   "movein_raw": "2026-10 (준공 후 후분양, 계약 후 즉시 입주)",
+   "movein_start": "2026-10-01",
+   "movein_end": "2026-10-31",
+   "movein_alt_months": [
+    "2026-10"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 후 60일 (D+60)",
+   "days_ref": -60,
+   "households": "150세대",
+   "area": "전용 59·77·84A/B/C·134·136(펜트하우스)㎡, 26~59평형",
+   "floors": "지하 2층~지상 40층, 1개동 주상복합(아파트+근린생활시설)",
+   "builder": "진흥기업(효성 계열) / 시행수탁 하나자산신탁·시행위탁 인데크",
+   "presurvey": "미확인 (입주 2026-10 시작, 사전점검 기간 경과)",
+   "recommended_timing": "2026-12 (입주 진행 중·즉시)",
+   "title_draft": "역 앞 40층 주상복합 첫 겨울, 고층 안방의 온도 차이 — 유리 창면이 넓은 집의 결로·습도 점검",
+   "title_source": "db",
+   "axis": "철도·대로변 소음과 고층 외풍, 창면이 넓은 거실·안방의 단열·환기 상태를 입주 첫 겨울에 점검하는 기준.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일"
+    ]
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "의정부역 파밀리에Ⅱ",
+    "HOUSE_MANAGE_NO": "2024000301",
+    "PBLANC_NO": "2024000301",
+    "HSSPLY_ADRES": "경기도 의정부시 의정부동 100-1, 100-2번",
+    "TOT_SUPLY_HSHLDCO": 150,
+    "RCRIT_PBLANC_DE": "2024-06-28",
+    "MVN_PREARNGE_YM": "202607",
+    "CNSTRCT_ENTRPS_NM": "신동아건설 주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2024-07-08",
+    "RCEPT_ENDDE": "2024-07-10",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000301&pblancNo=2024000301"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://apt.thehomeinsp.com/apt/%EC%9D%98%EC%A0%95%EB%B6%80%EC%97%AD-%ED%8C%8C%EB%B0%80%EB%A6%AC%EC%97%90-%E2%85%B1/",
+    "https://apttoyou.kr/harringtonuijeongbu/",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000301&pblancNo=2024000301",
+    "https://apt.wiki/wiki/%EC%9D%98%EC%A0%95%EB%B6%80%EC%97%AD%EC%A7%84%ED%9D%A5%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4"
+   ],
+   "aliases": [
+    "의정부역 해링턴 플레이스",
+    "해링턴 플레이스",
+    "플레이스"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-004",
+   "source": "db",
+   "name": "회천중앙역 로제비앙 그랜드센텀",
+   "display_name": "회천중앙역 로제비앙 그랜드센텀",
+   "sgg": "양주시",
+   "dong": "회정동 (양주회천지구 A11BL)",
+   "address": "경기 양주시 회정동 819-0 일원(회천지구 A11블록)",
+   "movein_raw": "2026-11 (입주지정 2026-11-02~2027-01-30; 청약홈 입주예정월 2026-12)",
+   "movein_start": "2026-11-02",
+   "movein_end": "2027-01-30",
+   "movein_alt_months": [
+    "2026-11",
+    "2026-12"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 지정기간 진행 중 (D-day ~)",
+   "days_ref": 0,
+   "households": "642세대",
+   "area": "전용 84㎡ (84A 183·84B 284·84C 175세대)",
+   "floors": "지하 2층~지상 29층, 4개동",
+   "builder": "대광건영",
+   "presurvey": "미확인 (2026-11-02 입주 시작, 사전점검 기간 경과)",
+   "recommended_timing": "2026-12 (입주 진행 중·즉시)",
+   "title_draft": "입주 지정 기간 신축 아파트, 침대 들이기 전에 재는 안방 실측 — 하천변 세대의 환기·결로 점검",
+   "title_source": "db",
+   "axis": "입주 지정 기간에 이사·가구 배치를 앞두고 안방 실측(침대·붙박이장 간격)과 하천변 세대 제습·환기 점검을 함께 다룸.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "회천중앙역 로제비앙 그랜드센텀",
+    "HOUSE_MANAGE_NO": "2025000116",
+    "PBLANC_NO": "2025000116",
+    "HSSPLY_ADRES": "경기도 양주시 회정동 양주신도시 회천지구 A11블록",
+    "TOT_SUPLY_HSHLDCO": 642,
+    "RCRIT_PBLANC_DE": "2025-04-11",
+    "MVN_PREARNGE_YM": "202612",
+    "CNSTRCT_ENTRPS_NM": "(주)대광건영",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2025-04-21",
+    "RCEPT_ENDDE": "2025-04-23",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000116&pblancNo=2025000116"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://clickdk.com/bbs/board.php?bo_table=work&page=1&wr_id=45",
+    "https://hogangnono.com/community/apts/apts-8136501",
+    "https://hogangnono.com/community/apts/apts-8217786",
+    "https://magamseon.kr/apartment/yangju-hoecheon-rojebian-grand-centum/",
+    "https://apt.thehomeinsp.com/apt/%ED%9A%8C%EC%B2%9C%EC%A4%91%EC%95%99%EC%97%AD-%EB%A1%9C%EC%A0%9C%EB%B9%84%EC%95%99-%EA%B7%B8%EB%9E%9C%EB%93%9C%EC%84%BC%ED%85%80/"
+   ],
+   "aliases": [
+    "회천중앙역 로제비앙 그랜드센텀",
+    "로제비앙 그랜드센텀",
+    "그랜드센텀"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-007",
+   "source": "db",
+   "name": "양주 덕정역 에피트",
+   "display_name": "양주 덕정역 에피트",
+   "sgg": "양주시",
+   "dong": "회정동 (덕정역·회천신도시 인접)",
+   "address": "경기 양주시 회정동 194-1번지 일원",
+   "movein_raw": "2027-06",
+   "movein_start": "2027-06-01",
+   "movein_end": "2027-06-30",
+   "movein_alt_months": [
+    "2027-06"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 153일 (D-153)",
+   "days_ref": 153,
+   "households": "427세대",
+   "area": "전용 78A 114·78B 65·84A 184·84B 64세대 (32~35평형)",
+   "floors": "지하 3층~지상 33~39층, 4개동 (주차 529대, 세대당 1.23대)",
+   "builder": "HL디앤아이한라(시행: 우먼개발)",
+   "presurvey": "미확인 (공고·안내문 별도 통보; 입주 2027-06 예정)",
+   "recommended_timing": "2027-04",
+   "title_draft": "대로변·군부대 앞 신축 아파트, 저층 세대 소음과 겨울 환기 — 창호·실내 공기 점검 기준",
+   "title_source": "db",
+   "axis": "상권·대로·시설 인접 입지에서 저층 세대가 겪기 쉬운 소음·분진과 겨울철 환기 부족, 창호 기밀·필터·환기 상태를 점검하는 기준.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "양주 덕정역 한라비발디 퍼스티어",
+    "HOUSE_MANAGE_NO": "2022000715",
+    "PBLANC_NO": "2022000715",
+    "HSSPLY_ADRES": "경기도 양주시 회정동 194-1번지 일원",
+    "TOT_SUPLY_HSHLDCO": 427,
+    "RCRIT_PBLANC_DE": "2022-11-10",
+    "MVN_PREARNGE_YM": "202512",
+    "CNSTRCT_ENTRPS_NM": "에이치엘디앤아이한라 주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2022-11-21",
+    "RCEPT_ENDDE": "2022-11-23",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2022000715&pblancNo=2022000715"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2025940010&pblancNo=2025940010",
+    "https://webzine.hldni.com/?p=22129",
+    "https://apt.wiki/wiki/%EC%96%91%EC%A3%BC%EB%8D%95%EC%A0%95%EC%97%AD%EC%97%90%ED%94%BC%ED%8A%B8",
+    "https://inspectapt.com/complexes/df51af01934fb917"
+   ],
+   "aliases": [
+    "양주 덕정역 에피트",
+    "덕정역 에피트",
+    "에피트"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-008",
+   "source": "db",
+   "name": "양주 백석 모아엘가 그랑데",
+   "display_name": "양주 백석 모아엘가 그랑데",
+   "sgg": "양주시",
+   "dong": "백석읍 복지리",
+   "address": "경기 양주시 백석읍 복지리 279-1번지 일원",
+   "movein_raw": "2027-10",
+   "movein_start": "2027-10-01",
+   "movein_end": "2027-10-31",
+   "movein_alt_months": [
+    "2027-10"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 275일 (D-275)",
+   "days_ref": 275,
+   "households": "929세대",
+   "area": "전용 84㎡ 단일 면적 (84A 563·84B 132·84C 234세대)",
+   "floors": "지하 2층~지상 28층, 9개동 (주차 1,388대, 세대당 1.49대)",
+   "builder": "혜림건설·모아건설산업(시행: 한아건설)",
+   "presurvey": "미확인 (공고: 입주지정 시작 45일 전까지 2일 이상 사전방문 실시, 일자 별도 통보)",
+   "recommended_timing": "2027-08",
+   "title_draft": "9개동 대단지 입주 전, 동 간 거리와 일조가 다른 세대별 침실 배치 기준",
+   "title_source": "db",
+   "axis": "같은 84㎡라도 동 위치·층에 따라 일조·풍향·개방감이 달라지는 9개동 대단지에서, 안방·침실 가구 배치와 환기 동선을 세대별로 점검하는 기준.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "양주 백석 모아엘가 그랑데",
+    "HOUSE_MANAGE_NO": "2024000537",
+    "PBLANC_NO": "2024000537",
+    "HSSPLY_ADRES": "경기도 양주시 백석읍 복지리 279-1일원",
+    "TOT_SUPLY_HSHLDCO": 929,
+    "RCRIT_PBLANC_DE": "2024-09-13",
+    "MVN_PREARNGE_YM": "202710",
+    "CNSTRCT_ENTRPS_NM": "혜림건설주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2024-09-19",
+    "RCEPT_ENDDE": "2024-09-23",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000537&pblancNo=2024000537"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000537&pblancNo=2024000537",
+    "https://www.bloter.net/news/articleView.html?idxno=674950",
+    "https://www.kyeonggi.com/article/20250624580262",
+    "https://realty.chosun.com/site/data/html_dir/2024/09/19/2024091900878.html"
+   ],
+   "aliases": [
+    "양주 백석 모아엘가 그랑데",
+    "모아엘가 그랑데",
+    "그랑데"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-009",
+   "source": "db",
+   "name": "더샵 의정부역 링크시티",
+   "display_name": "더샵 의정부역 링크시티",
+   "sgg": "의정부시",
+   "dong": "의정부동 (캠프 라과디아 도시개발)",
+   "address": "경기 의정부시 의정부동 248-3번지 일원 (신흥로 293)",
+   "movein_raw": "2027-10 (2026-10 말 공정률 75%)",
+   "movein_start": "2027-10-01",
+   "movein_end": "2027-10-31",
+   "movein_alt_months": [
+    "2027-10"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 275일 (D-275)",
+   "days_ref": 275,
+   "households": "1,401세대",
+   "area": "전용 84A~E 1,058·112 339·162 2·165 2세대 (26~50평형)",
+   "floors": "지하 3층~지상 36~48층, 6개동 (주차 1,928대, 세대당 1.4대)",
+   "builder": "포스코이앤씨(시행: 링크시티피에프브이)",
+   "presurvey": "미확인 (2027-07~09 무렵 추정; 시공사 안내문 확인 필요)",
+   "recommended_timing": "2027-08",
+   "title_draft": "48층 고층 단지 입주 준비, 고층 안방의 결로와 외풍 — 사전점검 전 창호·단열 점검표",
+   "title_source": "db",
+   "axis": "36~48층 고층 세대는 외풍·기압차가 커 창호·발코니 결로와 실내 습도 변화가 크므로, 입주 전 사전점검에서 볼 창호 개폐·실리콘·단열 구간을 정리.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "더샵 의정부역 링크시티",
+    "HOUSE_MANAGE_NO": "2023000478",
+    "PBLANC_NO": "2023000478",
+    "HSSPLY_ADRES": "경기도 의정부시 의정부동 248-3번지 일원",
+    "TOT_SUPLY_HSHLDCO": 1401,
+    "RCRIT_PBLANC_DE": "2023-10-27",
+    "MVN_PREARNGE_YM": "202710",
+    "CNSTRCT_ENTRPS_NM": "(주)포스코이앤씨",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2023-11-06",
+    "RCEPT_ENDDE": "2023-11-08",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000478&pblancNo=2023000478"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000478&pblancNo=2023000478",
+    "https://apt.wiki/wiki/%EB%8D%94%EC%83%B5%EC%9D%98%EC%A0%95%EB%B6%80%EC%97%AD%EB%A7%81%ED%81%AC%EC%8B%9C%ED%8B%B0",
+    "https://hogangnono.com/community/apts/apts-8336890",
+    "https://m.richgo.ai/realty/community/%EC%9D%98%EC%A0%95%EB%B6%80-4614b08e16cb/%EB%8D%94%EC%83%B5%EC%9D%98%EC%A0%95%EB%B6%80%EC%97%AD%EB%A7%81%ED%81%AC%EC%8B%9C%ED%8B%B0-%EC%82%AC%EC%A0%84%EC%A0%90%EA%B2%80-%EC%A0%84-%EA%BC%AD-%EC%A7%9A%EC%96%B4%EC%95%BC-%ED%95%A0-%EB%A6%AC%EC%8A%A4%ED%81%AC-57600"
+   ],
+   "aliases": [
+    "더샵 의정부역 링크시티",
+    "의정부역 링크시티",
+    "링크시티"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-015",
+   "source": "db",
+   "name": "철원갈말2 행복주택",
+   "display_name": "철원갈말2 행복주택",
+   "sgg": "철원군",
+   "dong": "갈말읍 신철원리",
+   "address": "강원특별자치도 철원군 갈말읍 신철원리 641-6 (삼부연로28번길 27)",
+   "movein_raw": "2027-10 (LH 공급계획) / 2028-02 (청약홈 입주예정물량·모집공고) — 기관별 상이",
+   "movein_start": "2027-10-01",
+   "movein_end": "2027-10-31",
+   "movein_alt_months": [
+    "2027-10",
+    "2028-02"
+   ],
+   "movein_conflict_months": [
+    "2028-02"
+   ],
+   "movein_conflict": true,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 275일 (D-275)",
+   "days_ref": 275,
+   "households": "96세대",
+   "area": "전용 26.88~44.83㎡ (26A·26AS·36A·44A·44T)",
+   "floors": "미확인 (LH 행복주택)",
+   "builder": "LH(한국토지주택공사, 공공임대·분양전환 없음)",
+   "presurvey": "미확인 (LH 모집공고문 확인 필요)",
+   "recommended_timing": "2027-08",
+   "title_draft": "소형 평형 행복주택 입주 준비, 26~44㎡ 원룸형 침실·환기 배치 기준",
+   "title_source": "db",
+   "axis": "26~44㎡ 소형 평형에서 겨울철 내외 온도차로 생기기 쉬운 창가 결로와 침대·수납 배치 간격, 환기 루틴을 정리.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 3,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": [
+     "미확인 필드 3개(>2): 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일"
+    ]
+   },
+   "applyhome_ref": null,
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://apply.lh.or.kr/lhapply/apply/noti/sp/list.do?PREVIEW=&mi=1042&sAisTpCd=10&sUppAisTpCd=06",
+    "https://gonggongapart.com/notice/rental/20746",
+    "https://inspectapt.com/complexes/40222b35c10441b0",
+    "https://foxgori.com/954"
+   ],
+   "aliases": [
+    "철원갈말2 행복주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 3개(>2): 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/cheorwon/"
+   }
+  },
+  {
+   "id": "APT-010",
+   "source": "db",
+   "name": "의정부 롯데캐슬 나리벡시티",
+   "display_name": "의정부 롯데캐슬 나리벡시티",
+   "sgg": "의정부시",
+   "dong": "금오동 (나리벡시티·유류저장소 도시개발)",
+   "address": "경기 의정부시 금오동 산 26-19번지 일원",
+   "movein_raw": "2027-11 (2026-11 말 골조·마감 공사 진행)",
+   "movein_start": "2027-11-01",
+   "movein_end": "2027-11-30",
+   "movein_alt_months": [
+    "2027-11"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 306일 (D-306)",
+   "days_ref": 306,
+   "households": "671세대",
+   "area": "전용 84A/B/C 430·102 144·115 56·148 35·155(펜트하우스) 6세대",
+   "floors": "지하 4층~지상 39층, 4개동",
+   "builder": "롯데건설(시행: 나리벡씨티개발, 시행수탁 신한자산신탁)",
+   "presurvey": "미확인 (2027-08~10 무렵 추정; 시공사 안내문 확인 필요)",
+   "recommended_timing": "2027-09",
+   "title_draft": "8차선 대로·병원·소방서 사이 신축 아파트, 소음과 겨울 결로를 함께 보는 창호 점검",
+   "title_source": "db",
+   "axis": "대로·병원·소방서가 가까운 입지에서 소음·빛·분진과 겨울 창호 결로를 함께 점검하고, 중대형 안방·거실의 침대·소파 배치를 창면 방향에 맞추는 기준.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "사전점검일"
+    ],
+    "unknown_count": 1,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "의정부 롯데캐슬 나리벡시티",
+    "HOUSE_MANAGE_NO": "2024000307",
+    "PBLANC_NO": "2024000307",
+    "HSSPLY_ADRES": "경기도 의정부시 금오동 산 26-19번지 일원",
+    "TOT_SUPLY_HSHLDCO": 671,
+    "RCRIT_PBLANC_DE": "2024-09-20",
+    "MVN_PREARNGE_YM": "202711",
+    "CNSTRCT_ENTRPS_NM": "롯데건설(주)",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2024-09-30",
+    "RCEPT_ENDDE": "2024-10-04",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000307&pblancNo=2024000307"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.lottecastle.co.kr/APT/AT00416/15212/summary/view.do",
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000307&pblancNo=2024000307",
+    "https://apt.wiki/wiki/%EC%9D%98%EC%A0%95%EB%B6%80%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC%EB%82%98%EB%A6%AC%EB%B2%A1%EC%8B%9C%ED%8B%B0",
+    "https://www.bloter.net/news/articleView.html?idxno=662222",
+    "https://www.lottecastle.co.kr/APT/AT00416/15780/constrt/view.do"
+   ],
+   "aliases": [
+    "의정부 롯데캐슬 나리벡시티",
+    "롯데캐슬 나리벡시티",
+    "나리벡시티"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-011",
+   "source": "db",
+   "name": "한양 아이클래스 양주 (구 양주 용암 영무 예다음 더퍼스트)",
+   "display_name": "한양 아이클래스 양주",
+   "sgg": "양주시",
+   "dong": "은현면 용암3지구 (용암리)",
+   "address": "경기 양주시 은현면 용암리 784-8번지 일원 (용암택지개발지구 용암3지구)",
+   "movein_raw": "2027-11 (청약홈·부동산원·분양 홈페이지) / 2028-10 준공 예정 보도(한국경제 2026-09) — 기관별 상충",
+   "movein_start": "2027-11-01",
+   "movein_end": "2027-11-30",
+   "movein_alt_months": [
+    "2027-11",
+    "2028-10"
+   ],
+   "movein_conflict_months": [
+    "2028-10"
+   ],
+   "movein_conflict": true,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 306일 (D-306)",
+   "days_ref": 306,
+   "households": "644세대(초기 청약 공급 285세대, 잔여 선착순; 총 644세대 중 2026-06 기준 410여 세대 계약)",
+   "area": "전용 59A 367·59B 52·75A 130·84A 70·84B 25세대 (전 세대 85㎡ 이하)",
+   "floors": "지하 2층~지상 27층, 7개동(101~107동), 전 동 필로티 (주차 823대)",
+   "builder": "HYD한양(한양산업개발, 2026-03 수주) — 이전 시공사 ㈜영무토건(시행: 양주용암3지구지역주택조합)",
+   "presurvey": "미확인 (공사 기간 26개월, 공고·안내문 별도 통보)",
+   "recommended_timing": "2027-09",
+   "title_draft": "중소형 59㎡ 중심 단지, 좁은 안방에 침대·수납을 넣는 실측 기준과 환기 동선",
+   "title_source": "db",
+   "axis": "59㎡ 419세대 중심·최상층 다락·필로티 구조 단지에서 안방 실측(침대·붙박이장 간격)과 겨울철 맞통풍·환기 동선을 정리.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "양주 용암 영무 예다음 더퍼스트",
+    "HOUSE_MANAGE_NO": "2025000004",
+    "PBLANC_NO": "2025000004",
+    "HSSPLY_ADRES": "경기도 양주시 은현면 용암리 784-8번지 일원",
+    "TOT_SUPLY_HSHLDCO": 285,
+    "RCRIT_PBLANC_DE": "2025-01-17",
+    "MVN_PREARNGE_YM": "202711",
+    "CNSTRCT_ENTRPS_NM": "(주)영무토건",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2025-01-31",
+    "RCEPT_ENDDE": "2025-02-04",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000004&pblancNo=2025000004"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000004&pblancNo=2025000004",
+    "http://hydpt.co.kr/kr/promote/news.php?bgu=view&idx=49",
+    "https://www.ziproad.co.kr/listing/yangju-hanyang-iclass",
+    "https://www.kyeonggi.com/article/20260609580414",
+    "https://www.hankyung.com/article/2026092200231"
+   ],
+   "aliases": [
+    "한양 아이클래스 양주",
+    "아이클래스 양주"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-012",
+   "source": "db",
+   "name": "덕계역 한신더휴 포레스트",
+   "display_name": "덕계역 한신더휴 포레스트",
+   "sgg": "양주시",
+   "dong": "덕계동 (회천신도시 생활권)",
+   "address": "경기 양주시 덕계동 707-1번지 일원",
+   "movein_raw": "2027-12",
+   "movein_start": "2027-12-01",
+   "movein_end": "2027-12-31",
+   "movein_alt_months": [
+    "2027-12"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 336일 (D-336)",
+   "days_ref": 336,
+   "households": "724세대",
+   "area": "전용 75 68·84A 462·84B 194세대 (30~33평형)",
+   "floors": "지하 4층~지상 29층, 7개동 (주차 1,060대, 세대당 1.46대)",
+   "builder": "한신공영",
+   "presurvey": "미확인 (2027-10 무렵 추정; 시공사 안내문 확인 필요)",
+   "recommended_timing": "2027-10",
+   "title_draft": "숲세권 신축 아파트 첫 겨울, 산자락 저층 세대의 습기·환기와 침실 배치",
+   "title_source": "db",
+   "axis": "산을 등진 단지의 저층·측면 세대에서 겨울철 낮은 일조·높은 습도가 침구·벽면에 미치는 영향을 점검하고, 안방 드레스룸·파우더룸 동선과 환기·제습 기준을 정리.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "사전점검일"
+    ],
+    "unknown_count": 1,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "덕계역 한신더휴 포레스트",
+    "HOUSE_MANAGE_NO": "2024000621",
+    "PBLANC_NO": "2024000621",
+    "HSSPLY_ADRES": "경기도 양주시 덕계동 707-1번지 일원",
+    "TOT_SUPLY_HSHLDCO": 724,
+    "RCRIT_PBLANC_DE": "2024-10-25",
+    "MVN_PREARNGE_YM": "202712",
+    "CNSTRCT_ENTRPS_NM": "한신공영 주식회사",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2024-11-04",
+    "RCEPT_ENDDE": "2024-11-06",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000621&pblancNo=2024000621"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000621&pblancNo=2024000621",
+    "https://apt.wiki/wiki/%EB%8D%95%EA%B3%84%EC%97%AD%ED%95%9C%EC%8B%A0%EB%8D%94%ED%9C%B4%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8",
+    "https://www.news2day.co.kr/article/20241102500010",
+    "https://buildup237-2.tistory.com/6316"
+   ],
+   "aliases": [
+    "덕계역 한신더휴 포레스트",
+    "한신더휴 포레스트",
+    "포레스트"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "APT-013",
+   "source": "db",
+   "name": "의정부 푸르지오 클라시엘",
+   "display_name": "의정부 푸르지오 클라시엘",
+   "sgg": "의정부시",
+   "dong": "금오동 (동오역 초역세권)",
+   "address": "경기 의정부시 금오동 369-1번지 일원 (부동산원 주소 360-4)",
+   "movein_raw": "2027-12 (공고·부동산원) / 일부 자료 2027-10, 아파트위키 2027-12 말~2028-02",
+   "movein_start": "2027-12-01",
+   "movein_end": "2027-12-31",
+   "movein_alt_months": [
+    "2027-12",
+    "2027-10",
+    "2028-02"
+   ],
+   "movein_conflict_months": [
+    "2027-10",
+    "2028-02"
+   ],
+   "movein_conflict": true,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 336일 (D-336)",
+   "days_ref": 336,
+   "households": "656세대 (주차 952대, 세대당 1.45대)",
+   "area": "전용 84A 246·84B 41·84C 123·84D 82·108A 82·110A 82세대 (34~45평형)",
+   "floors": "지하 5층~지상 42층, 4개동",
+   "builder": "대우건설(시행: 우리자산신탁)",
+   "presurvey": "미확인 (2027-10 무렵 추정; 시공사 안내문 확인 필요)",
+   "recommended_timing": "2027-10",
+   "title_draft": "하천 옆 42층 신축, 저층 안방의 습도와 고층의 외풍 — 층별 결로 점검 포인트",
+   "title_source": "db",
+   "axis": "하천을 낀 저층은 지표 습기·환기, 고층은 외풍·창호 결로가 관건이므로 층별로 다른 안방·침실 결로 점검과 침대 위치 기준을 정리.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "사전점검일"
+    ],
+    "unknown_count": 1,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "의정부 푸르지오 클라시엘",
+    "HOUSE_MANAGE_NO": "2023000528",
+    "PBLANC_NO": "2023000528",
+    "HSSPLY_ADRES": "경기도 의정부시 금오동 369-1일원",
+    "TOT_SUPLY_HSHLDCO": 656,
+    "RCRIT_PBLANC_DE": "2023-10-27",
+    "MVN_PREARNGE_YM": "202712",
+    "CNSTRCT_ENTRPS_NM": "주식회사 대우건설",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2023-11-06",
+    "RCEPT_ENDDE": "2023-11-08",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000528&pblancNo=2023000528"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000528&pblancNo=2023000528",
+    "https://apt.wiki/wiki/%EC%9D%98%EC%A0%95%EB%B6%80%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%ED%81%B4%EB%9D%BC%EC%8B%9C%EC%97%98",
+    "https://hogangnono.com/community/apts/apts-7700887",
+    "https://realty.chosun.com/site/data/html_dir/2023/11/03/2023110302188.html"
+   ],
+   "aliases": [
+    "의정부 푸르지오 클라시엘",
+    "푸르지오 클라시엘",
+    "클라시엘"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "APT-014",
+   "source": "db",
+   "name": "동두천중앙역 대라수 어썸브릿지",
+   "display_name": "동두천중앙역 대라수 어썸브릿지",
+   "sgg": "동두천시",
+   "dong": "생연동 (동두천중앙역)",
+   "address": "경기 동두천시 생연동 370-1번지 일원 (모집공고 주소 외 8필지)",
+   "movein_raw": "2027-12 (부동산원·준공) / 2028-02 (사업자 안내·호갱노노) — 준공 2027-12",
+   "movein_start": "2027-12-01",
+   "movein_end": "2027-12-31",
+   "movein_alt_months": [
+    "2027-12",
+    "2028-02"
+   ],
+   "movein_conflict_months": [
+    "2028-02"
+   ],
+   "movein_conflict": true,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 336일 (D-336)",
+   "days_ref": 336,
+   "households": "236세대(부동산원·청약홈) / 195세대(민간임대 모집공고)",
+   "area": "전용 84㎡ (84A~D, 34~35평형) 단일 면적",
+   "floors": "지하 2층~지상 24층, 2개동 (주차 309대)",
+   "builder": "대라수건설(10년 장기 민간임대, HUG 100% 보증)",
+   "presurvey": "미확인 (사업주체 안내문 확인 필요)",
+   "recommended_timing": "2027-10",
+   "title_draft": "역세권 24층 신축 민간임대 입주 전, 84㎡ 안방 실측과 겨울 환기 점검",
+   "title_source": "db",
+   "axis": "단일 84㎡ 2개동 24층, 세대당 창고 1개·스카이브릿지 구조를 바탕으로 안방 실측과 겨울철 환기·제습·침구 관리 기준을 정리.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": null,
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://inspectapt.com/complexes/fea53d8bf2f04af8",
+    "https://allinfo.today/move-in/6a7716f3e74fcb3df6cf500100790243e52dc58d78081d580990bd4e736699ee",
+    "https://hogangnono.com/community/apts/apts-8408365",
+    "https://hogangnono.com/community/apts/apts-8367370",
+    "https://www.wikitree.co.kr/articles/1004865"
+   ],
+   "aliases": [
+    "동두천중앙역 대라수 어썸브릿지",
+    "대라수 어썸브릿지",
+    "어썸브릿지"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [],
+   "publishable": true,
+   "eligible_today": true,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/dongducheon/"
+   }
+  },
+  {
+   "id": "AH-2024000593",
+   "source": "applyhome_new",
+   "name": "양주역 푸르지오 센터파크",
+   "display_name": "양주역 푸르지오 센터파크",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 남방동 600번지 (양주역세권 도시개발사업 지구단위계획 내 공동5(a1) 블록)",
+   "movein_raw": "2028-02",
+   "movein_start": "2028-02-01",
+   "movein_end": "2028-02-29",
+   "movein_alt_months": [
+    "2028-02"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 398일 (D-398)",
+   "days_ref": 398,
+   "households": "1172세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "(주)대우건설",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "양주역 푸르지오 센터파크 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2024-10-18",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000593&pblancNo=2024000593",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2024000593&pblancNo=2024000593"
+   ],
+   "aliases": [
+    "양주역 푸르지오 센터파크",
+    "푸르지오 센터파크",
+    "센터파크"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2025000449",
+   "source": "applyhome_new",
+   "name": "회천중앙역 파라곤",
+   "display_name": "회천중앙역 파라곤",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 회천지구 A10-1BL",
+   "movein_raw": "2028-02",
+   "movein_start": "2028-02-01",
+   "movein_end": "2028-02-29",
+   "movein_alt_months": [
+    "2028-02"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 398일 (D-398)",
+   "days_ref": 398,
+   "households": "845세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "주식회사 라인산업",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "회천중앙역 파라곤 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2025-10-10",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000449&pblancNo=2025000449",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000449&pblancNo=2025000449"
+   ],
+   "aliases": [
+    "회천중앙역 파라곤",
+    "파라곤"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2025000408",
+   "source": "applyhome_new",
+   "name": "의정부우정 A1블록 공공분양주택(본청약)",
+   "display_name": "의정부우정 A1블록 공공분양주택",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 녹양동 일원 의정부우정 공공주택지구 내 A-1블록",
+   "movein_raw": "2028-06",
+   "movein_start": "2028-06-01",
+   "movein_end": "2028-06-30",
+   "movein_alt_months": [
+    "2028-06"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 519일 (D-519)",
+   "days_ref": 519,
+   "households": "538세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "(주)BS한양",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부우정 A1블록 공공분양주택 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2025-08-28",
+   "house_type": "국민 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000408&pblancNo=2025000408",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000408&pblancNo=2025000408"
+   ],
+   "aliases": [
+    "의정부우정 A1블록 공공분양주택",
+    "A1블록 공공분양주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2025000081",
+   "source": "applyhome_new",
+   "name": "양주역 제일풍경채 위너스카이",
+   "display_name": "양주역 제일풍경채 위너스카이",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 남방동 592번지 (양주역세권 도시개발사업 지구단위계획 내 M블록)",
+   "movein_raw": "2029-01",
+   "movein_start": "2029-01-01",
+   "movein_end": "2029-01-31",
+   "movein_alt_months": [
+    "2029-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 733일 (D-733)",
+   "days_ref": 733,
+   "households": "702세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "제일건설 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "양주역 제일풍경채 위너스카이 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2025-04-04",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000081&pblancNo=2025000081",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000081&pblancNo=2025000081"
+   ],
+   "aliases": [
+    "양주역 제일풍경채 위너스카이",
+    "제일풍경채 위너스카이",
+    "위너스카이"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2025000357",
+   "source": "applyhome_new",
+   "name": "탑석 푸르지오 파크7",
+   "display_name": "탑석 푸르지오 파크7",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 용현동 267-8번지 일원",
+   "movein_raw": "2029-03",
+   "movein_start": "2029-03-01",
+   "movein_end": "2029-03-31",
+   "movein_alt_months": [
+    "2029-03"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 792일 (D-792)",
+   "days_ref": 792,
+   "households": "935세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "(주)대우건설",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "탑석 푸르지오 파크7 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2025-08-25",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000357&pblancNo=2025000357",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000357&pblancNo=2025000357"
+   ],
+   "aliases": [
+    "탑석 푸르지오 파크7",
+    "푸르지오 파크7",
+    "파크7"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2025000370",
+   "source": "applyhome_new",
+   "name": "지웰 엘리움 양주 덕계역",
+   "display_name": "지웰 엘리움 양주 덕계역",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지 2BL)",
+   "movein_raw": "2029-04",
+   "movein_start": "2029-04-01",
+   "movein_end": "2029-04-30",
+   "movein_alt_months": [
+    "2029-04"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 823일 (D-823)",
+   "days_ref": 823,
+   "households": "1355세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "대방산업개발 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "지웰 엘리움 양주 덕계역 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2025-08-22",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000370&pblancNo=2025000370",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000370&pblancNo=2025000370"
+   ],
+   "aliases": [
+    "지웰 엘리움 양주 덕계역",
+    "양주 덕계역",
+    "덕계역"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2026000642",
+   "source": "applyhome_new",
+   "name": "지웰 엘리움 양주 덕계역(2회차)",
+   "display_name": "지웰 엘리움 양주 덕계역",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 덕계동 152번지 일원(양주 덕계공업지구 특별계획구역 복합용지2BL)",
+   "movein_raw": "2029-04",
+   "movein_start": "2029-04-01",
+   "movein_end": "2029-04-30",
+   "movein_alt_months": [
+    "2029-04"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 823일 (D-823)",
+   "days_ref": 823,
+   "households": "240세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "대방산업개발 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "지웰 엘리움 양주 덕계역 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-12-18",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642"
+   ],
+   "aliases": [
+    "지웰 엘리움 양주 덕계역",
+    "양주 덕계역",
+    "덕계역"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2026000409",
+   "source": "applyhome_new",
+   "name": "의정부우정 A2블록 공공분양주택(본청약)",
+   "display_name": "의정부우정 A2블록 공공분양주택",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 녹양동 일원 의정부우정 공공주택지구 내 A-2블록",
+   "movein_raw": "2029-05",
+   "movein_start": "2029-05-01",
+   "movein_end": "2029-05-31",
+   "movein_alt_months": [
+    "2029-05"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 853일 (D-853)",
+   "days_ref": 853,
+   "households": "463세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "남광토건 주식회사, 금광기업(주), 경안종합건설 주식회사, 중앙건설 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부우정 A2블록 공공분양주택 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-08-26",
+   "house_type": "국민 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000409&pblancNo=2026000409",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000409&pblancNo=2026000409"
+   ],
+   "aliases": [
+    "의정부우정 A2블록 공공분양주택",
+    "A2블록 공공분양주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2026000278",
+   "source": "applyhome_new",
+   "name": "양주 회천지구 A-8BL 로제비앙 엘가",
+   "display_name": "양주 회천지구 A-8BL 로제비앙 엘가",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 회정동 양주신도시 회천지구 A8블록",
+   "movein_raw": "2029-06",
+   "movein_start": "2029-06-01",
+   "movein_end": "2029-06-30",
+   "movein_alt_months": [
+    "2029-06"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 884일 (D-884)",
+   "days_ref": 884,
+   "households": "361세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "로제비앙건설(주), 모아건설산업(주)",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "양주 회천지구 A-8BL 로제비앙 엘가 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-06-22",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000278&pblancNo=2026000278",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000278&pblancNo=2026000278"
+   ],
+   "aliases": [
+    "양주 회천지구 A-8BL 로제비앙 엘가",
+    "로제비앙 엘가"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2026000416",
+   "source": "applyhome_new",
+   "name": "양주회천지구 A-26블록 공공분양주택",
+   "display_name": "양주회천지구 A-26블록 공공분양주택",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 덕정동 일원 양주신도시 택지개발지구 내 A-26블록",
+   "movein_raw": "2029-10",
+   "movein_start": "2029-10-01",
+   "movein_end": "2029-10-31",
+   "movein_alt_months": [
+    "2029-10"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1006일 (D-1006)",
+   "days_ref": 1006,
+   "households": "792세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "양우종합건설 주식회사, (주)우호건설, 주식회사 대명건설",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "양주회천지구 A-26블록 공공분양주택 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-08-27",
+   "house_type": "국민 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000416&pblancNo=2026000416",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000416&pblancNo=2026000416"
+   ],
+   "aliases": [
+    "양주회천지구 A-26블록 공공분양주택",
+    "A-26블록 공공분양주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2026000055",
+   "source": "applyhome_new",
+   "name": "의정부역 센트럴 아이파크",
+   "display_name": "의정부역 센트럴 아이파크",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 의정부동 253-19번지 일원",
+   "movein_raw": "2029-12",
+   "movein_start": "2029-12-01",
+   "movein_end": "2029-12-31",
+   "movein_alt_months": [
+    "2029-12"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1067일 (D-1067)",
+   "days_ref": 1067,
+   "households": "400세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "에이치디씨현대산업개발(주)",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부역 센트럴 아이파크 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-03-26",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000055&pblancNo=2026000055",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000055&pblancNo=2026000055"
+   ],
+   "aliases": [
+    "의정부역 센트럴 아이파크",
+    "센트럴 아이파크",
+    "아이파크"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2026000617",
+   "source": "applyhome_new",
+   "name": "의정부법조타운지구 S3블록 공공분양주택",
+   "display_name": "의정부법조타운지구 S3블록 공공분양주택",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 고산동 536번지 일원 의정부법조타운 공공주택지구 내 S3블록",
+   "movein_raw": "2030-01",
+   "movein_start": "2030-01-01",
+   "movein_end": "2030-01-31",
+   "movein_alt_months": [
+    "2030-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1098일 (D-1098)",
+   "days_ref": 1098,
+   "households": "544세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "디엘건설 주식회사, (주) 대림",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부법조타운지구 S3블록 공공분양주택 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-12-04",
+   "house_type": "국민 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000617&pblancNo=2026000617"
+   ],
+   "aliases": [
+    "의정부법조타운지구 S3블록 공공분양주택",
+    "S3블록 공공분양주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2026000049",
+   "source": "applyhome_new",
+   "name": "옥정중앙역 대방 디에트르(중상1, 복합1BL)",
+   "display_name": "옥정중앙역 대방 디에트르",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 옥정동 962-9, 962-8번지(옥정지구 중상1, 복합1블럭)",
+   "movein_raw": "2030-06",
+   "movein_start": "2030-06-01",
+   "movein_end": "2030-06-30",
+   "movein_alt_months": [
+    "2030-06"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1249일 (D-1249)",
+   "days_ref": 1249,
+   "households": "2807세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "대방건설 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "옥정중앙역 대방 디에트르 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-04-09",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000049&pblancNo=2026000049",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000049&pblancNo=2026000049"
+   ],
+   "aliases": [
+    "옥정중앙역 대방 디에트르",
+    "대방 디에트르",
+    "디에트르"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  },
+  {
+   "id": "AH-2026000621",
+   "source": "applyhome_new",
+   "name": "의정부법조타운지구 S1블록 공공분양주택",
+   "display_name": "의정부법조타운지구 S1블록 공공분양주택",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 고산동 698번지 일원 의정부법조타운 공공주택지구 내 S1블록",
+   "movein_raw": "2030-08",
+   "movein_start": "2030-08-01",
+   "movein_end": "2030-08-31",
+   "movein_alt_months": [
+    "2030-08"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1310일 (D-1310)",
+   "days_ref": 1310,
+   "households": "354세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "남광토건(주), 경안종합건설(주), (주)창조종합건설",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부법조타운지구 S1블록 공공분양주택 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-12-04",
+   "house_type": "국민 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000621&pblancNo=2026000621"
+   ],
+   "aliases": [
+    "의정부법조타운지구 S1블록 공공분양주택",
+    "S1블록 공공분양주택"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2026000553",
+   "source": "applyhome_new",
+   "name": "의정부역 펠리스타워 양우내안애",
+   "display_name": "의정부역 펠리스타워 양우내안애",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 의정부동 424번지 일원 ",
+   "movein_raw": "2031-01",
+   "movein_start": "2031-01-01",
+   "movein_end": "2031-01-31",
+   "movein_alt_months": [
+    "2031-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "presale_gt3",
+   "stage_label": "청약~입주 전 3개월",
+   "stage_priority": 3,
+   "stage_detail": "입주까지 1463일 (D-1463)",
+   "days_ref": 1463,
+   "households": "414세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "양우건설(주)",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "의정부역 펠리스타워 양우내안애 청약~입주 전 3개월 — 평형별 안방·창 방향·입주 준비 체크 노트",
+   "title_source": "template",
+   "axis": "청약·분양 단계에서 평형별 안방 크기, 창 방향·일조·환기 동선, 입주 준비 순서를 미리 정리하는 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2026-11-06",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000553&pblancNo=2026000553"
+   ],
+   "aliases": [
+    "의정부역 펠리스타워 양우내안애",
+    "펠리스타워 양우내안애",
+    "양우내안애"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2023000593",
+   "source": "applyhome_new",
+   "name": "힐스테이트 금오 더퍼스트",
+   "display_name": "힐스테이트 금오 더퍼스트",
+   "sgg": "의정부시",
+   "dong": "",
+   "address": "경기도 의정부시 금오동 65-3번지 일원 (금오생활권1구역 주택재개발정비사업)",
+   "movein_raw": "2025-12",
+   "movein_start": "2025-12-01",
+   "movein_end": "2025-12-31",
+   "movein_alt_months": [
+    "2025-12"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_3_12",
+   "stage_label": "입주 3~12개월",
+   "stage_priority": 4,
+   "stage_detail": "입주 후 364일 (D+364)",
+   "days_ref": -364,
+   "households": "408세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "현대건설 주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "힐스테이트 금오 더퍼스트 입주 3~12개월 — 첫 계절 결로·꺼짐·마루 체크 노트",
+   "title_source": "template",
+   "axis": "첫 계절을 지나며 창틀 결로, 매트리스 꺼짐, 마루 찍힘을 점검하는 후속 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2023-10-31",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000593&pblancNo=2023000593",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000593&pblancNo=2023000593"
+   ],
+   "aliases": [
+    "힐스테이트 금오 더퍼스트",
+    "금오 더퍼스트",
+    "더퍼스트"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
+   "id": "AH-2022520009",
+   "source": "applyhome_new",
+   "name": "양주 회천지구 A-12BL 라온프라이빗(사전청약)",
+   "display_name": "양주 회천지구 A-12BL 라온프라이빗",
+   "sgg": "양주시",
+   "dong": "",
+   "address": "경기도 양주시 양주회천지구 A12BL",
+   "movein_raw": "2026-01",
+   "movein_start": "2026-01-01",
+   "movein_end": "2026-01-31",
+   "movein_alt_months": [
+    "2026-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_3_12",
+   "stage_label": "입주 3~12개월",
+   "stage_priority": 4,
+   "stage_detail": "입주 후 333일 (D+333)",
+   "days_ref": -333,
+   "households": "568세대(공급)",
+   "area": "",
+   "floors": "",
+   "builder": "라온건설주식회사",
+   "presurvey": "미확인",
+   "recommended_timing": "",
+   "title_draft": "양주 회천지구 A-12BL 라온프라이빗 입주 3~12개월 — 첫 계절 결로·꺼짐·마루 체크 노트",
+   "title_source": "template",
+   "axis": "첫 계절을 지나며 창틀 결로, 매트리스 꺼짐, 마루 찍힘을 점검하는 후속 노트.",
+   "gate": {
+    "passed": false,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "주변 환경(결로·습도·일조)",
+     "공개 커뮤니티·게시판 생생 이슈",
+     "사전점검일"
+    ],
+    "unknown_count": 4,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": false,
+    "blockers": [
+     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+    ]
+   },
+   "announcement_date": "2022-03-29",
+   "house_type": "민영 분양주택",
+   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2022520009&pblancNo=2022520009",
+   "collected_at": "",
+   "sources": [
+    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2022520009&pblancNo=2022520009"
+   ],
+   "aliases": [
+    "양주 회천지구 A-12BL 라온프라이빗",
+    "A-12BL 라온프라이빗",
+    "라온프라이빗"
+   ],
+   "last_published_date": null,
+   "next_eligible_date": null,
+   "prior_posts": [],
+   "blockers": [
+    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
+    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
+   ],
+   "publishable": false,
+   "eligible_today": false,
+   "hub_visible": false,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/yangju/"
+   }
+  }
+ ],
+ "archive": [
+  {
+   "id": "AH-2020000010",
+   "name": "양주옥정유림노르웨이숲",
+   "sgg": "양주시",
+   "movein_raw": "2023-01",
+   "movein_end": "2023-01-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000190",
+   "name": "의정부고산S2-1BL 추가",
+   "sgg": "의정부시",
+   "movein_raw": "2020-06",
+   "movein_end": "2020-06-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000243",
+   "name": "양주고읍A13BBL 행복주택",
+   "sgg": "양주시",
+   "movein_raw": "2020-06",
+   "movein_end": "2020-06-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000245",
+   "name": "양주옥정 A-20 , A-20 10년공공임대주택리츠 잔여세대 입주자 및 예비입주자 모집공고",
+   "sgg": "양주시",
+   "movein_raw": "2020-05",
+   "movein_end": "2020-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000260",
+   "name": "송추 북한산 경남아너스빌",
+   "sgg": "양주시",
+   "movein_raw": "2022-10",
+   "movein_end": "2022-10-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000282",
+   "name": "양주덕정2 5블록 행복주택 추가",
+   "sgg": "양주시",
+   "movein_raw": "2020-09",
+   "movein_end": "2020-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000323",
+   "name": "의정부고산 S2-2BL 국민임대 추가모집",
+   "sgg": "의정부시",
+   "movein_raw": "2020-07",
+   "movein_end": "2020-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000332",
+   "name": "양주회천신도시 노블랜드 A16블록 센트럴 시티",
+   "sgg": "양주시",
+   "movein_raw": "2022-12",
+   "movein_end": "2022-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000435",
+   "name": "양주옥정 A-21 BL, A-21 BL 10년 공공임대주택리츠",
+   "sgg": "양주시",
+   "movein_raw": "2020-08",
+   "movein_end": "2020-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000446",
+   "name": "의정부역 진산엔월드메르디앙",
+   "sgg": "의정부시",
+   "movein_raw": "2020-12",
+   "movein_end": "2020-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000457",
+   "name": "철원동송 국민임대주택 예비입주자 모집",
+   "sgg": "철원군",
+   "movein_raw": "2020-09",
+   "movein_end": "2020-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000484",
+   "name": "의정부 롯데캐슬 골드포레",
+   "sgg": "의정부시",
+   "movein_raw": "2023-01",
+   "movein_end": "2023-01-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000554",
+   "name": "양주 옥정신도시 제일풍경채 Lake City",
+   "sgg": "양주시",
+   "movein_raw": "2023-04",
+   "movein_end": "2023-04-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000555",
+   "name": "양주 옥정신도시 A-17 블록 대성베르힐",
+   "sgg": "양주시",
+   "movein_raw": "2022-11",
+   "movein_end": "2022-11-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000592",
+   "name": "포천 모아엘가 리더스파크",
+   "sgg": "포천시",
+   "movein_raw": "2022-09",
+   "movein_end": "2022-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000658",
+   "name": "힐스테이트 의정부역",
+   "sgg": "의정부시",
+   "movein_raw": "2024-02",
+   "movein_end": "2024-02-29",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000667",
+   "name": "양주 옥정신도시 A-17 한신더휴",
+   "sgg": "양주시",
+   "movein_raw": "2023-04",
+   "movein_end": "2023-04-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000673",
+   "name": "동두천송내 S1블록 공공분양주택",
+   "sgg": "동두천시",
+   "movein_raw": "2021-08",
+   "movein_end": "2021-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000744",
+   "name": "양주 옥정신도시 제일풍경채 Lake City",
+   "sgg": "양주시",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000800",
+   "name": "동두천송내 S1BL 행복주택",
+   "sgg": "동두천시",
+   "movein_raw": "2021-07",
+   "movein_end": "2021-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000967",
+   "name": "양주회천 덕계역 대광로제비앙",
+   "sgg": "양주시",
+   "movein_raw": "2023-04",
+   "movein_end": "2023-04-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020000982",
+   "name": "양주옥정신도시 3차 노블랜드 에듀포레",
+   "sgg": "양주시",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001029",
+   "name": "의정부역 스카이자이",
+   "sgg": "의정부시",
+   "movein_raw": "2024-08",
+   "movein_end": "2024-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001109",
+   "name": "대가트라움",
+   "sgg": "의정부시",
+   "movein_raw": "2020-11",
+   "movein_end": "2020-11-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001169",
+   "name": "의정부역 푸르지오 더 센트럴",
+   "sgg": "의정부시",
+   "movein_raw": "2023-08",
+   "movein_end": "2023-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001398",
+   "name": "양주회천 A17블록 신혼희망타운",
+   "sgg": "양주시",
+   "movein_raw": "2022-12",
+   "movein_end": "2022-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001419",
+   "name": "포천 송우 1 서희스타힐스",
+   "sgg": "포천시",
+   "movein_raw": "2021-05",
+   "movein_end": "2021-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001442",
+   "name": "의정부고산 S3BL 공공분양주택",
+   "sgg": "의정부시",
+   "movein_raw": "2021-05",
+   "movein_end": "2021-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001449",
+   "name": "의정부 고산 수자인 디에스티지 C1BL",
+   "sgg": "의정부시",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001450",
+   "name": "의정부 고산 수자인 디에스티지 C3BL",
+   "sgg": "의정부시",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2020001451",
+   "name": "의정부 고산 수자인 디에스티지 C4BL",
+   "sgg": "의정부시",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000032",
+   "name": "양주 옥정 the1 파크빌리지",
+   "sgg": "양주시",
+   "movein_raw": "2022-12",
+   "movein_end": "2022-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000169",
+   "name": "리치먼드 힐 철원",
+   "sgg": "철원군",
+   "movein_raw": "2022-07",
+   "movein_end": "2022-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000257",
+   "name": "포천 금호어울림 센트럴",
+   "sgg": "포천시",
+   "movein_raw": "2023-12",
+   "movein_end": "2023-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000278",
+   "name": "양주 옥정 린 파밀리에",
+   "sgg": "양주시",
+   "movein_raw": "2024-02",
+   "movein_end": "2024-02-29",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000316",
+   "name": "의정부역 월드메르디앙 웰라시티",
+   "sgg": "의정부시",
+   "movein_raw": "2023-07",
+   "movein_end": "2023-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000391",
+   "name": "e편한세상 연천 웰스하임",
+   "sgg": "연천군",
+   "movein_raw": "2023-05",
+   "movein_end": "2023-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000398",
+   "name": "양주회천지구 A18블록 공공분양주택 입주자모집",
+   "sgg": "양주시",
+   "movein_raw": "2024-01",
+   "movein_end": "2024-01-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000399",
+   "name": "양주회천지구 A21블록 공공분양주택 입주자모집",
+   "sgg": "양주시",
+   "movein_raw": "2023-11",
+   "movein_end": "2023-11-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000433",
+   "name": "양주 회천신도시 센트럴 아리스타",
+   "sgg": "양주시",
+   "movein_raw": "2024-02",
+   "movein_end": "2024-02-29",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000468",
+   "name": "지행역 센트레빌 파크뷰",
+   "sgg": "동두천시",
+   "movein_raw": "2023-10",
+   "movein_end": "2023-10-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000520",
+   "name": "이안 더 메트로",
+   "sgg": "의정부시",
+   "movein_raw": "2021-12",
+   "movein_end": "2021-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000566",
+   "name": "포천 리버포레 세영리첼",
+   "sgg": "포천시",
+   "movein_raw": "2024-02",
+   "movein_end": "2024-02-29",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000591",
+   "name": "의정부역 리버카운티아파트",
+   "sgg": "의정부시",
+   "movein_raw": "2021-09",
+   "movein_end": "2021-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000625",
+   "name": "태봉공원 푸르지오 파크몬트",
+   "sgg": "포천시",
+   "movein_raw": "2024-12",
+   "movein_end": "2024-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000677",
+   "name": "동두천중앙역 엘크루 더퍼스트",
+   "sgg": "동두천시",
+   "movein_raw": "2023-11",
+   "movein_end": "2023-11-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000839",
+   "name": "이안 더 센트로 의정부",
+   "sgg": "의정부시",
+   "movein_raw": "2023-12",
+   "movein_end": "2023-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000845",
+   "name": "철원 아데나 퍼스티어",
+   "sgg": "철원군",
+   "movein_raw": "2024-02",
+   "movein_end": "2024-02-29",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2021000874",
+   "name": "e편한세상 신곡 파크프라임",
+   "sgg": "의정부시",
+   "movein_raw": "2024-08",
+   "movein_end": "2024-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000016",
+   "name": "의정부역 월드메르디앙 스마트시티",
+   "sgg": "의정부시",
+   "movein_raw": "2023-08",
+   "movein_end": "2023-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000070",
+   "name": "신양주 모아엘가 니케",
+   "sgg": "양주시",
+   "movein_raw": "2024-09",
+   "movein_end": "2024-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000200",
+   "name": "더샵 리듬시티",
+   "sgg": "의정부시",
+   "movein_raw": "2024-09",
+   "movein_end": "2024-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000212",
+   "name": "브라운스톤 인터포레",
+   "sgg": "동두천시",
+   "movein_raw": "2024-12",
+   "movein_end": "2024-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000246",
+   "name": "1호선 전곡역 제일풍경채 리버파크",
+   "sgg": "연천군",
+   "movein_raw": "2024-12",
+   "movein_end": "2024-12-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000251",
+   "name": "e편한세상 옥정 리더스가든",
+   "sgg": "양주시",
+   "movein_raw": "2024-05",
+   "movein_end": "2024-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000321",
+   "name": "장흥역 경남아너스빌 북한산뷰 B-1 블럭",
+   "sgg": "양주시",
+   "movein_raw": "2025-03",
+   "movein_end": "2025-03-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000325",
+   "name": "의정부역 파밀리에Ⅰ",
+   "sgg": "의정부시",
+   "movein_raw": "2025-03",
+   "movein_end": "2025-03-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000362",
+   "name": "힐스테이트 탑석",
+   "sgg": "의정부시",
+   "movein_raw": "2025-08",
+   "movein_end": "2025-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000382",
+   "name": "장흥역 경남아너스빌 북한산뷰 B-1 블럭",
+   "sgg": "양주시",
+   "movein_raw": "2025-03",
+   "movein_end": "2025-03-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000399",
+   "name": "양주회천지구 A24블록 공공분양주택",
+   "sgg": "양주시",
+   "movein_raw": "2024-06",
+   "movein_end": "2024-06-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000463",
+   "name": "가능역 하우스토리 리버블리스",
+   "sgg": "의정부시",
+   "movein_raw": "2024-09",
+   "movein_end": "2024-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000521",
+   "name": "양주옥정 A-4 블록 공공분양주택",
+   "sgg": "양주시",
+   "movein_raw": "2023-07",
+   "movein_end": "2023-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000532",
+   "name": "의정부역 브라운스톤 리버뷰",
+   "sgg": "의정부시",
+   "movein_raw": "2024-10",
+   "movein_end": "2024-10-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022000931",
+   "name": "양주 회천지구 A-20BL 대광로제비앙 센트럴",
+   "sgg": "양주시",
+   "movein_raw": "2023-09",
+   "movein_end": "2023-09-30",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2022520002",
+   "name": "양주 회천지구 A-20BL 대광로제비앙 2차",
+   "sgg": "양주시",
+   "movein_raw": "2023-07",
+   "movein_end": "2023-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2023000413",
+   "name": "포천 대광로제비앙",
+   "sgg": "포천시",
+   "movein_raw": "2023-10",
+   "movein_end": "2023-10-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2023000634",
+   "name": "덕계역 진산 블루시엘",
+   "sgg": "양주시",
+   "movein_raw": "2024-05",
+   "movein_end": "2024-05-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2024000293",
+   "name": "철원석미모닝파크",
+   "sgg": "철원군",
+   "movein_raw": "2024-07",
+   "movein_end": "2024-07-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2024000349",
+   "name": "명남더블레스",
+   "sgg": "의정부시",
+   "movein_raw": "2024-08",
+   "movein_end": "2024-08-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2024000712",
+   "name": "의정부역 다채로움",
+   "sgg": "의정부시",
+   "movein_raw": "2025-03",
+   "movein_end": "2025-03-31",
+   "source": "applyhome_new"
+  }
+ ]
+}
