@@ -138,6 +138,14 @@ CARDS = {
         "subtitle": "창틀·벽지·베개 뒤 습도 지도",
         "metrics": [("80~85%", "벽지 표면 곰팡이 임계 습도"), ("53.8%", "양주·의정부 권장 상한"), ("40~50%", "겨울 침실 목표 습도")],
     },
+    "bed-frame-load-limit-queen-king-center-support": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 15 · 침대 구조",
+        "category": "침대 구조",
+        "title": "침대 프레임\n하중 한계",
+        "subtitle": "2인 체중·퀸·킹 지지 하중과 중앙 지지대 기준",
+        "metrics": [("1,400 N", "EN 1725 수평면 정하중"), ("약 163kg", "2인 평균 + 퀸 매트리스"), ("1~3개", "퀸·킹 중앙 지지 다리")],
+    },
 }
 
 
