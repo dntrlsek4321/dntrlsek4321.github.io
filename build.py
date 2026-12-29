@@ -1668,6 +1668,60 @@ def build_index(posts):
     return featured, rest
 
 
+# ---------------------------------------------------------------------------
+# 1.2 전환율 — '2줄 핵심 답'(.quick-answer) 바로 아래 무료 도구 1클릭 pill
+#   주제별 자동 매칭(입주·이사 → 침대 구조·매트리스·프레임 → 결로·습도·곰팡이·공기)
+#   정적 HTML(CLS 0 · 인라인 JS 없음) — 본문·quick-answer·대가성 문구 순서는 그대로.
+# ---------------------------------------------------------------------------
+QUICK_TOOL_CTAS = {
+    "replace": {"href": "replace-check/index.html", "label": "1분 교체 시기 체크"},
+    "movein": {"href": "movein-bed-checklist/index.html", "label": "입주 D-day 침대 체크리스트"},
+    "diagnosis": {"href": "diagnosis/index.html", "label": "30초 결로·곰팡이 자가진단"},
+}
+
+
+def quick_tool_cta_key(post):
+    """글 주제 → 무료 도구 키. 우선순위: 입주·이사 → 침대 구조·매트리스·프레임 → 결로·습도·곰팡이·공기."""
+    meta = post.get("meta") or {}
+    category = post.get("category") or ""
+    text = " ".join([post.get("title") or "", " ".join(post.get("tags") or []), post.get("slug") or ""])
+    if (category == "우리동네 입주 노트" or meta.get("movein_stage") or meta.get("movein_complex")
+            or "입주" in text or "이사" in text or "movein" in text.lower()):
+        return "movein"
+    if category == "침대 구조" or any(k in text for k in ("매트리스", "프레임", "갈빗대", "지지대", "침대 구조")):
+        return "replace"
+    if category == "침실 공기" or any(k in text for k in ("결로", "습도", "곰팡이", "공기", "환기", "가습", "제습", "이슬점")):
+        return "diagnosis"
+    return None
+
+
+def quick_tool_cta_html(post, root="../"):
+    key = quick_tool_cta_key(post)
+    if not key:
+        return ""
+    cta = QUICK_TOOL_CTAS[key]
+    href = "%s%s?src=%s-qa" % (root, cta["href"], esc(post["slug"]))
+    return (
+        '<div class="qa-tool-cta">'
+        '<a class="qa-tool-pill" href="%s" data-tool-cta="%s">'
+        '<span class="qa-tool-kicker">무료 도구</span>'
+        '<span class="qa-tool-label">%s <span class="qa-tool-arrow" aria-hidden="true">→</span></span>'
+        '</a></div>'
+        % (href, esc(key), esc(cta["label"]))
+    )
+
+
+def insert_quick_tool_cta(content, post, root="../"):
+    """첫 .quick-answer 박스 닫힘 태그 바로 뒤에 주제별 무료 도구 pill을 넣는다(매칭 없으면 원문 그대로)."""
+    cta = quick_tool_cta_html(post, root)
+    if not cta:
+        return content
+    m = re.search(r'<div class="quick-answer"[^>]*>.*?</div>', content, flags=re.S)
+    if not m:
+        return content
+    return content[:m.end()] + "\n" + cta + content[m.end():]
+
+
 def build_post(post, posts):
     root = "../"
     prev_post = None
@@ -1682,6 +1736,7 @@ def build_post(post, posts):
         next_post = posts[idx + 1]  # older
 
     content = enhance_infographics(post["html"])
+    content = insert_quick_tool_cta(content, post, root)
     content = content.replace("<!--AD_SLOT:in_article-->", ad_slot("in_article")).replace("<!--AD_SLOT:below_post-->", "")
     content = content.replace("<!--AD_SLOT:below_post-->", "")
     faqs = extract_faqs(post["html"])

@@ -367,6 +367,23 @@ button { font: inherit; cursor: pointer; }
   .quick-answer-line { font-size: 1.02rem; line-height: 1.58; }
 }
 
+/* 1.2 전환율 — '2줄 핵심 답' 바로 아래 무료 도구 1클릭 pill (정적 HTML · CLS 0 · 다크모드 변수 재사용) */
+.qa-tool-cta { margin: -0.95em 0 1.9em; }
+.prose .qa-tool-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; max-width: 100%; padding: 8px 15px 8px 9px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); font-size: .9rem; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; text-decoration: none; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.prose .qa-tool-pill:hover, .prose .qa-tool-pill:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.qa-tool-kicker { flex: none; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .68rem; font-weight: 800; letter-spacing: .04em; line-height: 1.55; }
+.prose .qa-tool-pill:hover .qa-tool-kicker, .prose .qa-tool-pill:focus-visible .qa-tool-kicker { background: var(--accent-ink); color: var(--accent); }
+.qa-tool-label { min-width: 0; white-space: nowrap; }
+.qa-tool-arrow { font-weight: 800; }
+@media (max-width: 760px) {
+  .qa-tool-cta { margin: -0.9em 0 1.6em; }
+  .prose .qa-tool-pill { font-size: .86rem; padding: 7px 13px 7px 8px; gap: 4px 7px; }
+}
+@media (max-width: 360px) {
+  .prose .qa-tool-pill { font-size: .8rem; }
+  .qa-tool-kicker { font-size: .64rem; padding: 2px 7px; }
+}
+
 /* Checklist lists inside prose */
 .checklist { list-style: none; padding-left: 0 !important; display: grid; gap: 8px; }
 .checklist li { position: relative; padding: 11px 14px 11px 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 !important; font-size: .94rem; line-height: 1.65; }
