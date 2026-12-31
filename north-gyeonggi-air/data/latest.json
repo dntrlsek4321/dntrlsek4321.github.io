@@ -1,8 +1,8 @@
 {
   "schema": "north-gyeonggi-air/v1",
-  "generated_at": "2026-12-31T17:17:09+09:00",
-  "generated_at_kst": "2026-12-31 17:17 KST",
-  "updated_label": "12월 31일(목) 17:17 KST",
+  "generated_at": "2026-12-31T20:01:49+09:00",
+  "generated_at_kst": "2026-12-31 20:01 KST",
+  "updated_label": "12월 31일(목) 20:01 KST",
   "date_label": "12월 31일(목) 밤",
   "night_window": {
     "start": "2026-12-31T20:00+09:00",
@@ -103,8 +103,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -13.1,
         "low_hour": "05시",
@@ -277,14 +277,14 @@
         "station": "고읍",
         "station_address": "경기 양주시 고읍남로 205 청소년문화의 집",
         "station_distance_km": 3.52,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 59.0,
+          "value": 53.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 52.0,
+          "value": 40.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -295,11 +295,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:13",
-        "temp_c": 1,
-        "humidity_pct": 80,
-        "wind_kmh": 12,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:00",
+        "temp_c": -4,
+        "humidity_pct": 58,
+        "wind_kmh": 18,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -319,8 +319,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.8,
         "low_hour": "05시",
@@ -493,14 +493,14 @@
         "station": "의정부동",
         "station_address": "경기 의정부시 범골로 138 경기도도로사업소",
         "station_distance_km": 0.65,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 49.0,
+          "value": 48.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
+          "value": 36.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -511,11 +511,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 82,
-        "wind_kmh": 13,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 58,
+        "wind_kmh": 18,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -535,8 +535,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -17.5,
         "low_hour": "05시",
@@ -709,17 +709,17 @@
         "station": "갈말읍",
         "station_address": "강원특별자치도 철원군 갈말읍 삼부연로 51 철원군청",
         "station_distance_km": 0.1,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 48.0,
+          "value": 38.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
-          "grade": "나쁨"
+          "value": 32.0,
+          "grade": "보통"
         },
-        "overall_grade": "나쁨",
+        "overall_grade": "보통",
         "missing": [],
         "note": null,
         "stale": false,
@@ -727,11 +727,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 0,
-        "humidity_pct": 79,
-        "wind_kmh": 11,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -5,
+        "humidity_pct": 60,
+        "wind_kmh": 15,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 43% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -751,8 +751,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -13.4,
         "low_hour": "05시",
@@ -925,10 +925,10 @@
         "station": "선단동",
         "station_address": "경기 포천시 삼육사로 2186번길 11-15 선단보건지소",
         "station_distance_km": 5.85,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 75.0,
+          "value": 40.0,
           "grade": "보통"
         },
         "pm25": {
@@ -945,11 +945,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:13",
-        "temp_c": 1,
-        "humidity_pct": 81,
-        "wind_kmh": 11,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 60,
+        "wind_kmh": 17,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -969,8 +969,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -13.1,
         "low_hour": "05시",
@@ -1143,17 +1143,17 @@
         "station": "보산동",
         "station_address": "경기 동두천시 싸리말로 28 보산동행정복지센터",
         "station_distance_km": 1.56,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 70.0,
+          "value": 53.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 48.0,
-          "grade": "나쁨"
+          "value": 35.0,
+          "grade": "보통"
         },
-        "overall_grade": "나쁨",
+        "overall_grade": "보통",
         "missing": [],
         "note": null,
         "stale": false,
@@ -1161,11 +1161,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:16",
-        "temp_c": 1,
-        "humidity_pct": 76,
-        "wind_kmh": 12,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 56,
+        "wind_kmh": 18,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -1185,8 +1185,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -13.1,
         "low_hour": "05시",
@@ -1359,14 +1359,14 @@
         "station": "연천",
         "station_address": "경기 연천군 연천읍 차현로 58 연천군청 지역경제과",
         "station_distance_km": 0.16,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 41.0,
+          "value": 50.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 30.0,
+          "value": 33.0,
           "grade": "보통"
         },
         "overall_grade": "보통",
@@ -1377,11 +1377,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 61,
-        "wind_kmh": 15,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -5,
+        "humidity_pct": 50,
+        "wind_kmh": 20,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -1401,8 +1401,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.7,
         "low_hour": "05시",
@@ -1575,14 +1575,14 @@
         "station": "금곡동",
         "station_address": "경기 남양주시 경춘로 1037 남양주시청 신관",
         "station_distance_km": 0.05,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 47.0,
+          "value": 39.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
+          "value": 43.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -1593,11 +1593,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:13",
-        "temp_c": 1,
-        "humidity_pct": 86,
-        "wind_kmh": 10,
-        "condition": "Flurries",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 61,
+        "wind_kmh": 17,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -1617,8 +1617,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.1,
         "low_hour": "05시",
@@ -1791,14 +1791,14 @@
         "station": "교문동",
         "station_address": "경기 구리시 아차산로 439 구리시청 구리시의회",
         "station_distance_km": 0.07,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 53.0,
+          "value": 45.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
+          "value": 43.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -1809,11 +1809,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 83,
-        "wind_kmh": 10,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 58,
+        "wind_kmh": 16,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 33% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -1833,8 +1833,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.3,
         "low_hour": "05시",
@@ -2007,14 +2007,14 @@
         "station": "금촌동",
         "station_address": "경기 파주시 후곡로 13 교육문화회관 별관",
         "station_distance_km": 0.68,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 48.0,
+          "value": 72.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 42.0,
+          "value": 45.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -2025,11 +2025,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 67,
-        "wind_kmh": 16,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 56,
+        "wind_kmh": 21,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 32% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -2049,8 +2049,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.1,
         "low_hour": "05시",
@@ -2223,17 +2223,17 @@
         "station": "식사동",
         "station_address": "경기 고양시 일산동구 위시티로 151 양일초등학교",
         "station_distance_km": 3.43,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 52.0,
+          "value": 45.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 42.0,
-          "grade": "나쁨"
+          "value": 25.0,
+          "grade": "보통"
         },
-        "overall_grade": "나쁨",
+        "overall_grade": "보통",
         "missing": [],
         "note": null,
         "stale": false,
@@ -2241,11 +2241,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 71,
-        "wind_kmh": 15,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 58,
+        "wind_kmh": 21,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 33% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -2265,8 +2265,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -13.1,
         "low_hour": "05시",
@@ -2439,10 +2439,10 @@
         "station": "가평",
         "station_address": "경기도 가평군 가평읍 석봉로 181 가평군청 의회동",
         "station_distance_km": 0.07,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 32.0,
+          "value": 43.0,
           "grade": "보통"
         },
         "pm25": {
@@ -2457,11 +2457,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:12",
-        "temp_c": 1,
-        "humidity_pct": 81,
-        "wind_kmh": 8,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 67,
+        "wind_kmh": 12,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -2481,8 +2481,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -11.5,
         "low_hour": "05시",
@@ -2655,14 +2655,14 @@
         "station": "사우동",
         "station_address": "경기 김포시 돌문로 51 사우동행정복지센터",
         "station_distance_km": 0.46,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 52.0,
+          "value": 42.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 37.0,
+          "value": 43.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -2673,11 +2673,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 65,
-        "wind_kmh": 20,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 60,
+        "wind_kmh": 23,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 33% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -2697,8 +2697,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.0,
         "low_hour": "05시",
@@ -2871,14 +2871,14 @@
         "station": "신장동",
         "station_address": "경기 하남시 대청로 10 하남시청 종합민원실",
         "station_distance_km": 0.03,
-        "observed_at": "2026-12-31T16:00:00+09:00",
-        "observed_hour": "16:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 44.0,
+          "value": 46.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 29.0,
+          "value": 33.0,
           "grade": "보통"
         },
         "overall_grade": "보통",
@@ -2889,11 +2889,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:12",
-        "temp_c": 1,
-        "humidity_pct": 87,
-        "wind_kmh": 10,
-        "condition": "Snow",
+        "time": "2026-12-31T20:01",
+        "temp_c": -2,
+        "humidity_pct": 62,
+        "wind_kmh": 18,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 33% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -2913,8 +2913,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -16.2,
         "low_hour": "05시",
@@ -3087,15 +3087,15 @@
         "station": "화천읍",
         "station_address": "강원특별자치도 화천군 화천읍 화천새싹길 45 건설방재과 옥상",
         "station_distance_km": 0.03,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 40.0,
+          "value": 34.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 19.0,
-          "grade": "보통"
+          "value": 11.0,
+          "grade": "좋음"
         },
         "overall_grade": "보통",
         "missing": [],
@@ -3105,11 +3105,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 0,
-        "humidity_pct": 81,
-        "wind_kmh": 8,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -4,
+        "humidity_pct": 68,
+        "wind_kmh": 13,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 44% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -3129,8 +3129,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.3,
         "low_hour": "05시",
@@ -3303,14 +3303,14 @@
         "station": "노원구",
         "station_address": "서울 노원구 상계로 118 상계2동 주민센터 (23길 17 노원구 원터행복발전소)",
         "station_distance_km": 1.04,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 44.0,
+          "value": 52.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
+          "value": 39.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -3321,11 +3321,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 81,
-        "wind_kmh": 11,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 57,
+        "wind_kmh": 17,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 32% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -3345,8 +3345,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.3,
         "low_hour": "05시",
@@ -3519,14 +3519,14 @@
         "station": "노원구",
         "station_address": "서울 노원구 상계로 118 상계2동 주민센터 (23길 17 노원구 원터행복발전소)",
         "station_distance_km": 2.22,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 44.0,
+          "value": 52.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 40.0,
+          "value": 39.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -3537,11 +3537,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 82,
-        "wind_kmh": 12,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 58,
+        "wind_kmh": 18,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 32% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -3561,8 +3561,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.7,
         "low_hour": "05시",
@@ -3735,14 +3735,14 @@
         "station": "강북구",
         "station_address": "서울 강북구 삼양로 139길 49 우이동 주민센터",
         "station_distance_km": 1.52,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 54.0,
+          "value": 46.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 49.0,
+          "value": 37.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -3753,11 +3753,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:15",
-        "temp_c": 1,
-        "humidity_pct": 82,
-        "wind_kmh": 11,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 57,
+        "wind_kmh": 17,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "표준 창호도 위험 — 실내 습도 47% 아래 유지, 잠들기 전 21:00~21:10 10분 환기, 아침에 창틀 물기 닦기",
@@ -3777,8 +3777,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.2,
         "low_hour": "05시",
@@ -3951,17 +3951,17 @@
         "station": "동대문구",
         "station_address": "서울 동대문구 천호대로13길 43 용두초등학교",
         "station_distance_km": 1.88,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 36.0,
+          "value": 45.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 35.0,
-          "grade": "보통"
+          "value": 40.0,
+          "grade": "나쁨"
         },
-        "overall_grade": "보통",
+        "overall_grade": "나쁨",
         "missing": [],
         "note": null,
         "stale": false,
@@ -3969,11 +3969,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 81,
-        "wind_kmh": 11,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 57,
+        "wind_kmh": 17,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 32% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -3993,8 +3993,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.2,
         "low_hour": "05시",
@@ -4167,14 +4167,14 @@
         "station": "은평구",
         "station_address": "서울 은평구 진흥로 215 (한국환경산업기술원 온실동2층 )",
         "station_distance_km": 0.95,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
-          "value": 56.0,
+          "value": 55.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 46.0,
+          "value": 43.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -4185,11 +4185,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 75,
-        "wind_kmh": 13,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 59,
+        "wind_kmh": 18,
+        "condition": "Mostly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 32% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
@@ -4209,8 +4209,8 @@
       "stale_reason": null,
       "stale_since": null,
       "partial_stale": [],
-      "updated_at": "2026-12-31T17:17:09+09:00",
-      "updated_at_kst": "12-31 17:17",
+      "updated_at": "2026-12-31T20:01:49+09:00",
+      "updated_at_kst": "12-31 20:01",
       "tonight": {
         "low_c": -12.1,
         "low_hour": "05시",
@@ -4383,14 +4383,14 @@
         "station": "중랑구",
         "station_address": "서울 중랑구 용마산로 369 건강가정지원센터",
         "station_distance_km": 2.41,
-        "observed_at": "2026-12-31T17:00:00+09:00",
-        "observed_hour": "17:00",
+        "observed_at": "2026-12-31T19:00:00+09:00",
+        "observed_hour": "19:00",
         "pm10": {
           "value": 50.0,
           "grade": "보통"
         },
         "pm25": {
-          "value": 38.0,
+          "value": 40.0,
           "grade": "나쁨"
         },
         "overall_grade": "나쁨",
@@ -4401,11 +4401,11 @@
       },
       "apple_now_crosscheck": {
         "source": "Apple Weather (weather CLI)",
-        "time": "2026-12-31T17:17",
-        "temp_c": 1,
-        "humidity_pct": 83,
-        "wind_kmh": 10,
-        "condition": "Cloudy",
+        "time": "2026-12-31T20:01",
+        "temp_c": -3,
+        "humidity_pct": 58,
+        "wind_kmh": 16,
+        "condition": "Partly Cloudy",
         "attribution": "[&#xF8FF; Weather](https://developer.apple.com/weatherkit/data-source-attribution/)"
       },
       "bedroom_check": "노후 창호는 실내 습도 33% 아래로 — 21:00~21:10 10분 환기 후 아침에 창틀·커튼 뒤 물기 닦기",
