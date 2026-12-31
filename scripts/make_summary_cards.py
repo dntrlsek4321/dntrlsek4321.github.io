@@ -154,6 +154,14 @@ CARDS = {
         "subtitle": "습도 60% 이하·55℃ 세탁·자외선 소독의 한계",
         "metrics": [("55℃ 이상", "침구 세탁 온도"), ("70~80%", "번식 최적 상대습도"), ("20.9%", "성인 알레르기비염")],
     },
+    "mattress-topper-vs-replace-sag-resilience": {
+        "accent": "#1f5b4f", "accent2": "#2e7d6b", "soft": "#d5e8e1",
+        "kicker": "INSIGHT 17 · 침대 구조",
+        "category": "침대 구조",
+        "title": "매트리스 토퍼 vs\n본체 교체 판단 기준",
+        "subtitle": "허리 배김·탄성 저하 구분법과 3.8cm 기준",
+        "metrics": [("3.8cm", "보증 꺼짐 기준(퀼팅)"), ("40mm", "국내 내구성 시험 기준"), ("30mm", "가장 좋은 토퍼 두께")],
+    },
 }
 
 
