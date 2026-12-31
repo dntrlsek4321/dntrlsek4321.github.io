@@ -741,6 +741,33 @@ def cta_banner_html(root: str = "", show_precheck: bool = True) -> str:
     )
 
 
+# ── 도구 결과 → /contact/ 원탭 브리지 카드 (2027-01-01 · 1.2 전환율) ─────────────
+# 상위 조회 도구 3종(입주 체크리스트 · 30초 자가진단 · 가습기·제습기 용량 계산기)의
+# 결과 영역 끝에서 상담·환경 점검 문의(/contact/)로 잇는 1버튼 카드.
+# UTM: utm_source=tool · utm_medium=bridge · utm_campaign=<도구 슬러그> (GA4에서 도구별 유입 분리)
+# 레드라인(2-4): 금액·조건·혜택·개인정보·브랜드 명칭 0% (문구는 사이트 기존 톤만 사용).
+CONTACT_BRIDGE_CAMPAIGNS = ("movein_checklist", "diagnosis", "humidity_size")
+
+
+def contact_bridge_html(campaign: str, root: str = "../", inset: bool = False) -> str:
+    """도구 결과 아래 /contact/ 원탭 브리지 카드. campaign: movein_checklist | diagnosis | humidity_size
+    inset=True 는 결과 카드(--surface) 안에 들어갈 때 — 한 톤 어두운 --surface-2로 구분한다."""
+    if campaign not in CONTACT_BRIDGE_CAMPAIGNS:
+        raise ValueError("unknown contact bridge campaign: %s" % campaign)
+    href = "%scontact/?utm_source=tool&amp;utm_medium=bridge&amp;utm_campaign=%s" % (root, esc(campaign))
+    return (
+        '<aside class="contact-bridge%s" aria-label="방문 환경 점검 문의">'
+        '<div class="contact-bridge-copy">'
+        '<span class="contact-bridge-eyebrow">상담 · 환경 점검 문의</span>'
+        '<p class="contact-bridge-title">우리 집 환경에 맞는 배치·관리 방향이 궁금하신가요?</p>'
+        '<p class="contact-bridge-desc">경기 북부(양주·의정부·포천·동두천) 방문 환경 점검 및 공간 진단 문의 — 부담 없이 현황만 남겨 주세요.</p>'
+        '</div>'
+        '<a class="contact-bridge-btn" href="%s">방문 환경 점검 문의하기 %s</a>'
+        '</aside>'
+        % (" contact-bridge--inset" if inset else "", href, ICON_ARROW)
+    )
+
+
 # ── 이메일 소식 가입 폼 (10.2 · Loops 3통 시퀀스 · 2026-12-29) ──────────────────
 # 구글폼(무료 방문 점검 신청)과 별개로, "아직 방문은 부담스러운 독자"용 이메일 주소만 받는 가벼운 폼.
 # Loops Simple form endpoint(cmy7hg1z639x20kx5zpm04w8i)로 POST → Double opt-in 확인 메일 → 3통 시퀀스.
@@ -2367,6 +2394,7 @@ def build_diagnosis(posts):
         .replace("{{CTA_BANNER}}", cta_banner_html("../"))
         .replace("{{CTA_PDF_BUTTON}}", cta_pdf_button_html("../"))
         .replace("{{CTA_VISIT_NOTE}}", visit_note_html())
+        .replace("{{CONTACT_BRIDGE}}", contact_bridge_html("diagnosis", "../", inset=True))
     )
     description = (
         "30초면 끝나는 침실 결로·곰팡이 위험도 자가진단. 결로·겨울 습도·환기 빈도·매트리스 하단 통풍·"
@@ -3457,6 +3485,8 @@ def build_movein_checklist(posts):
 
 {{PDF_LINE}}
 
+{{CONTACT_BRIDGE}}
+
 <div class="tool-result tool-result--cta" aria-label="무료 침대·침실 방문 점검 안내">
 <div>
 <span class="cta-eyebrow">무료 침대·침실 방문 점검</span>
@@ -3643,6 +3673,7 @@ def build_movein_checklist(posts):
             .replace("{{TOTAL}}", str(total_items))
             .replace("{{PHASES}}", phases)
             .replace("{{PDF_LINE}}", pdf_download_line_html("../", "이사·입주 때 함께 보는 겨울철 침실 셀프 체크리스트 PDF"))
+            .replace("{{CONTACT_BRIDGE}}", contact_bridge_html("movein_checklist", "../"))
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))
@@ -3831,6 +3862,7 @@ def build_size_calculator(posts):
 <a class="btn btn-ghost btn-sm" href="../humidity-calc/index.html">겨울 침실 습도·환기 계산기 →</a>
 <a class="btn btn-ghost btn-sm" href="../movein-bed-checklist/index.html">이사·입주 침대 체크리스트 →</a>
 </div>
+{{CONTACT_BRIDGE}}
 </div>
 
 <p class="tool-checkline">우리 집 습도·결로를 직접 측정·점검받고 싶다면 → <a href="{{CTA_URL}}" target="_blank" rel="noopener">무료 방문 점검 신청</a></p>
@@ -4086,6 +4118,7 @@ def build_size_calculator(posts):
             .replace("{{HUMID_LINK}}", esc(humid_link))
             .replace("{{DEHUMID_LINK}}", esc(dehumid_link))
             .replace("{{PDF_LINE}}", pdf_download_line_html("../", "함께 받아 두면 좋은 겨울철 침실 셀프 체크리스트 PDF"))
+            .replace("{{CONTACT_BRIDGE}}", contact_bridge_html("humidity_size", "../", inset=True))
             .replace("{{FAQ_HTML}}", tool_faq_html(faqs))
             .replace("{{RELATED_POSTS}}", related)
             .replace("{{CTA_BANNER}}", cta_banner_html("../", show_precheck=False))

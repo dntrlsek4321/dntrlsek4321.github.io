@@ -803,3 +803,30 @@ button { font: inherit; cursor: pointer; }
   .newsletter-input { flex: 0 0 auto; width: 100%; }
   .newsletter-submit { width: 100%; }
 }
+
+/* ==========================================================================
+   2027-01-01 — 도구 결과 → /contact/ 원탭 브리지 카드 (.contact-bridge)
+   입주 체크리스트 · 30초 자가진단 · 가습기·제습기 용량 계산기 결과 끝에 붙는 1버튼 카드
+   UTM: utm_source=tool · utm_medium=bridge · utm_campaign=<도구 슬러그>
+   ========================================================================== */
+.contact-bridge { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 22px; margin: 22px 0 0; padding: 20px 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); box-shadow: var(--shadow-sm); }
+.contact-bridge--inset { background: var(--surface-2); box-shadow: none; }
+.contact-bridge-copy { flex: 1 1 280px; min-width: 0; }
+.contact-bridge-eyebrow { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.contact-bridge-title { margin: 5px 0 4px; font-family: var(--font-serif); font-weight: 800; font-size: 1.06rem; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
+.contact-bridge-desc { margin: 0; font-size: .84rem; line-height: 1.68; color: var(--ink-2); }
+.contact-bridge-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 13px 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: .92rem; line-height: 1.3; text-decoration: none; box-shadow: 0 8px 22px rgba(31, 91, 79, .22); transition: transform .15s ease, background-color .15s ease; }
+.contact-bridge-btn:hover { background: var(--accent-2); color: var(--accent-ink); transform: translateY(-2px); }
+.contact-bridge-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+[data-theme="dark"] .contact-bridge-btn { color: #0d1a17; box-shadow: none; }
+@media (max-width: 760px) {
+  .contact-bridge { padding: 18px 16px; border-radius: 18px; }
+  .contact-bridge-copy { flex: 1 1 100%; }
+  .contact-bridge-btn { width: 100%; white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-bridge-btn, .contact-bridge-btn:hover { transition: none; transform: none; }
+}
+@media print {
+  .contact-bridge { display: none !important; }
+}
