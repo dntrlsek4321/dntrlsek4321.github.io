@@ -18,6 +18,7 @@
       { "label": "홈", "href": "index.html" },
       { "label": "인사이트", "href": "index.html#posts" },
       { "label": "주제", "href": "index.html#topics" },
+      { "label": "길잡이", "href": "guide/index.html" },
       { "label": "입주 노트", "href": "movein-notes/index.html" },
       { "label": "도구", "href": "index.html#tools" },
       { "label": "자가진단", "href": "diagnosis/index.html" },

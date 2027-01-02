@@ -5507,6 +5507,218 @@ def build_movein_notes(posts):
     return len(items), len(published)
 
 
+# ---------------------------------------------------------------------------
+# 수면 고민별 길잡이 허브 (/guide/) — 기존 글 전체를 고민별 4갈래로 묶는 정적 허브
+#   새 원고 없이 load_posts() 결과만으로 카드 목록을 만든다(새 글 자동 반영).
+# ---------------------------------------------------------------------------
+GUIDE_URL = SITE_URL + "/guide/"
+GUIDE_UPDATED = "2027-01-02"
+GUIDE_GROUPS = (
+    {
+        "key": "bed", "no": "01", "label": "침대·매트리스", "icon": ICON_TOPIC_FRAME,
+        "question": "아침마다 허리·어깨가 뻐근하거나, 침대가 가운데에서 꺼지고 삐걱거린다면",
+        "desc": "프레임 수평과 통기성, 중앙 지지대와 하중 한계, 매트리스 경도와 토퍼·교체 시기까지 — 아침 통증과 침대 꺼짐을 침대 아래 구조부터 차례로 점검하는 글입니다.",
+        "categories": ("침대 구조",),
+    },
+    {
+        "key": "air", "no": "02", "label": "습도·결로·환기", "icon": ICON_TOPIC_AIR,
+        "question": "창문에 물방울이 맺히거나, 침실 곰팡이·진드기·겨울 건조가 신경 쓰인다면",
+        "desc": "침실 습도 45~55% 기준, 결로와 곰팡이 원인 차단, 집먼지진드기 번식 조건, 겨울 난방 건조 대응, 경기 북부 6개 시군 월간 결로·습도 지수까지.",
+        "categories": ("침실 공기",),
+    },
+    {
+        "key": "emf", "no": "03", "label": "전자파·침실 배치", "icon": ICON_TOPIC_EMF,
+        "question": "돌침대·전기장판·Wi-Fi, 침대에서 얼마나 떼야 할지 궁금하다면",
+        "desc": "스마트폰·Wi-Fi 공유기는 침대에서 1m, 충전기·전기장판 조절기는 30cm만 떼는 거리 기준과 돌침대·라돈 이야기를 정리했습니다.",
+        "categories": ("전자파·배치",),
+    },
+    {
+        "key": "movein", "no": "04", "label": "신규입주 체크리스트", "icon": ICON_TOPIC_MOVEIN,
+        "question": "새 아파트 입주·이사를 앞두고 무엇부터 확인할지 막막하다면",
+        "desc": "입주를 앞둔 단지의 기존 침대 옮기기 전 점검, 안방 실측·침대 반입 동선, 겨울 신축 결로·습기 관리 체크리스트.",
+        "categories": ("우리동네 입주 노트",),
+    },
+)
+# 카테고리와 별개로 '신규입주 체크리스트' 고민에 묶을 글(제목·내용이 입주 점검인 글)
+GUIDE_SLUG_GROUP = {
+    "hoeryong-parkview-january-movein-condensation-checklist": "movein",
+}
+GUIDE_HUB_CSS = """
+/* 수면 고민별 길잡이 허브 — style.css 변수만 재사용 (375px 넘침 0) */
+.page-guide .gd-crumb { padding-top: 22px; }
+.page-guide .gd-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.page-guide .gd-facts .chip { white-space: normal; }
+.gd-jump-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.gd-jump-card { min-width: 0; }
+.gd-jump-card .gd-jump-q { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.65; word-break: keep-all; }
+.gd-count { font-size: .84rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.gd-group .section-head h2 { overflow-wrap: anywhere; }
+.gd-question { margin: 0; color: var(--ink-3); font-size: .95rem; max-width: 44rem; line-height: 1.7; word-break: keep-all; }
+.gd-question strong { display: block; color: var(--ink); font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+.gd-note { margin: 14px 0 0; color: var(--ink-3); font-size: .84rem; line-height: 1.7; }
+.gd-cta-wrap { padding: 0 0 26px; }
+@media (max-width: 1020px) { .gd-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .gd-jump-grid { grid-template-columns: 1fr; } }
+"""
+
+
+def guide_groups_for(posts):
+    """모든 글을 고민 그룹에 정확히 한 번씩 배정한다(분류 없는 새 카테고리 글은 'etc'로)."""
+    buckets = {g["key"]: [] for g in GUIDE_GROUPS}
+    etc = []
+    for p in posts:
+        key = GUIDE_SLUG_GROUP.get(p["slug"])
+        if not key:
+            key = next((g["key"] for g in GUIDE_GROUPS if p["category"] in g["categories"]), None)
+        (buckets[key] if key in buckets else etc).append(p)
+
+    def order_key(p):
+        try:
+            return (int(p["meta"].get("order", 999)), p["date"])
+        except Exception:
+            return (999, p["date"])
+
+    groups = []
+    for g in GUIDE_GROUPS:
+        items = sorted(buckets[g["key"]], key=order_key)
+        if items:
+            groups.append(dict(g, posts=items))
+    if etc:
+        groups.append({
+            "key": "etc", "no": "%02d" % (len(groups) + 1), "label": "그 밖의 침실 인사이트",
+            "icon": ICON_TOPIC_FRAME,
+            "question": "그 밖에 침실 환경과 수면에 관한 글",
+            "desc": "새 주제로 추가된 글은 이곳에 자동으로 모입니다.",
+            "posts": sorted(etc, key=order_key),
+        })
+    return groups
+
+
+def build_guide(posts):
+    """수면 고민별 길잡이 허브 (/guide/index.html) — 기존 글 전체를 고민별 4갈래로 연결."""
+    groups = guide_groups_for(posts)
+    total = sum(len(g["posts"]) for g in groups)
+
+    crumb = (
+        '<div class="container gd-crumb"><nav aria-label="breadcrumb"><ol class="breadcrumb">'
+        '<li><a href="../index.html">홈</a></li><li aria-current="page">수면 고민별 길잡이</li>'
+        '</ol></nav></div>'
+    )
+    hero = (
+        '<section class="page-hero"><div class="container">'
+        '<span class="eyebrow">SLEEP GUIDE · 수면 고민별 길잡이</span>'
+        '<h1>수면 고민별 길잡이</h1>'
+        '<p class="lead">침실 고민은 사람마다 다릅니다. 아래 %d가지 고민 중 지금 가장 가까운 갈래를 고르면, '
+        '그 주제의 글 %d편을 차례대로 모아 두었습니다. 새 글이 올라오면 이 길잡이에도 자동으로 더해집니다.</p>'
+        '<div class="gd-facts"><span class="chip chip--accent">글 %d편</span><span class="chip">%d가지 고민</span>'
+        '<a class="chip chip--gold" href="../diagnosis/index.html">30초 결로·곰팡이 자가진단</a>'
+        '<a class="chip chip--gold" href="../replace-check/index.html">매트리스·프레임 교체 시기 1분 체크</a></div>'
+        '</div></section>'
+        % (len(groups), total, total, len(groups))
+    )
+
+    jump_cards = []
+    for g in groups:
+        jump_cards.append(
+            '<a class="topic-card gd-jump-card" href="#guide-%s">'
+            '<span class="topic-icon">%s</span>'
+            '<h3>%s. %s</h3>'
+            '<p class="gd-jump-q">%s</p>'
+            '<span class="topic-more">글 %d편 보기 %s</span></a>'
+            % (esc(g["key"]), g["icon"], esc(g["no"]), esc(g["label"]), esc(g["question"]), len(g["posts"]), ICON_ARROW)
+        )
+    jump = (
+        '<section class="section" id="guide-groups"><div class="container">'
+        '<div class="section-head"><div><span class="eyebrow">FIND BY CONCERN</span><h2>고민으로 바로 찾기</h2>'
+        '<p>지금 가장 가까운 고민 하나를 고르세요. 각 갈래의 글은 처음 볼 글부터 차례대로 놓았습니다.</p></div></div>'
+        '<div class="gd-jump-grid">%s</div></div></section>' % "".join(jump_cards)
+    )
+
+    group_sections = []
+    for i, g in enumerate(groups):
+        cards = "".join(post_card_html(p, "../") for p in g["posts"])
+        alt = " section--alt" if i % 2 == 1 else ""
+        group_sections.append(
+            '<section class="section gd-group%s" id="guide-%s"><div class="container">'
+            '<div class="section-head"><div><span class="eyebrow">GUIDE %s · %s</span><h2>%s</h2>'
+            '<p class="gd-question"><strong>%s</strong>%s</p></div>'
+            '<span class="gd-count">글 %d편</span></div>'
+            '<div class="card-grid">%s</div></div></section>'
+            % (alt, esc(g["key"]), esc(g["no"]), esc(g["label"]), esc(g["label"]),
+               esc(g["question"]), esc(g["desc"]), len(g["posts"]), cards)
+        )
+    note = (
+        '<p class="gd-note container">※ 이 길잡이는 연구소에 발행된 글 전체를 고민별로 묶어 보여주는 목차입니다. '
+        '각 글의 결론과 수치는 글 안에서 확인할 수 있습니다.</p>'
+    )
+    cta = '<div class="container gd-cta-wrap">%s</div>' % cta_banner_html("../", show_precheck=False)
+
+    body = '<div class="gd-page">%s%s%s%s%s%s</div>' % (crumb, hero, jump, "".join(group_sections), note, cta)
+
+    title = "수면 고민별 길잡이 — 침대·매트리스·결로·습도·전자파·입주 체크 | " + SITE_TITLE
+    description = (
+        "침대·매트리스, 습도·결로·환기, 전자파·침실 배치, 신규입주 체크리스트 — 수면 고민별로 기존 글 %d편을 "
+        "4갈래로 묶은 길잡이입니다. 지금 가장 가까운 고민부터 차례로 읽어보세요." % total
+    )
+    all_posts = [p for g in groups for p in g["posts"]]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": GUIDE_URL + "#page",
+                "url": GUIDE_URL,
+                "name": "수면 고민별 길잡이 — " + SITE_TITLE,
+                "description": description,
+                "inLanguage": "ko",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "author": {"@type": "Person", "@id": SITE_URL + "/#person", "name": AUTHOR, "url": SITE_URL + "/about.html"},
+                "about": [{"@type": "Thing", "name": g["label"]} for g in groups],
+                "numberOfItems": total,
+                "hasPart": [
+                    {
+                        "@type": "BlogPosting",
+                        "@id": p["url"] + "#article",
+                        "headline": p["title"],
+                        "url": p["url"],
+                        "datePublished": p["date_iso"] + "T09:00:00+09:00",
+                    }
+                    for p in all_posts
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": GUIDE_URL + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "수면 고민별 길잡이", "item": GUIDE_URL},
+                ],
+            },
+        ],
+    }
+    html_doc = page_shell(
+        title=title,
+        description=description,
+        canonical=GUIDE_URL,
+        root="../",
+        active="guide/index.html",
+        body=body,
+        og_type="website",
+        head_extra=(
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta property="og:image:alt" content="수면 고민별 길잡이">\n'
+            '<style>' + GUIDE_HUB_CSS + '</style>\n'
+            + jsonld_script(jsonld)
+        ),
+        body_class="page-guide",
+    )
+    out_dir = ROOT / "guide"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(html_doc, encoding="utf-8")
+    return total
+
+
 def run_checks():
     """빌드 결과 검사: 깨진 내부 링크 0 · 금지어 0 · 인라인 JS 문법 오류 0 · 제휴·외부 핵심 링크 302 도착지 검증."""
     check_args = sys.argv[1:]
@@ -5739,6 +5951,7 @@ def build_feeds(posts):
         "Allow: /condensation-kit/",
         "Allow: /north-gyeonggi-air/",
         "Allow: /movein-notes/",
+        "Allow: /guide/",
         "Allow: /embed/",
         # 내부 빌드·운영 파일은 색인하지 않는다 (공개 HTML·도구·이미지·PDF는 그대로 허용)
         "Disallow: /scripts/",
@@ -5791,6 +6004,10 @@ def build_feeds(posts):
         "- [경기북부·서울북부 20개 지역 오늘 밤 침실 환기·결로 지수](%s/north-gyeonggi-air/): 경기북부·서울북부 20개 시·군·구(양주·의정부·철원·포천·동두천·연천·남양주·구리·파주·고양·가평·김포·하남·화천·노원·도봉·강북·성북·은평·중랑) 오늘 밤(20시~06시) 최저기온·습도·이슬점·풍속과 미세먼지로 침실 결로 위험도와 추천 환기 시간대를 계산해 매일 20시에 갱신합니다." % SITE_URL,
         "- [주간 침실 환경 14체크 · 3분 점검표 PDF](%s/%s): 온도·습도·빛·소음·매트리스 위생·수명 14체크와 습도·환기·수면 리듬 3분 점검표, 주간 기록표를 담은 A4 2쪽 인쇄용 무료 PDF입니다." % (SITE_URL, CHECKLIST_KR_REL),
         "",
+        "## 수면 고민별 길잡이",
+        "",
+        "- [수면 고민별 길잡이](%s/guide/): 침대·매트리스, 습도·결로·환기, 전자파·침실 배치, 신규입주 체크리스트 4가지 고민으로 전체 글을 묶어 차례대로 안내하는 허브입니다." % SITE_URL,
+        "",
         "## 우리동네 입주 노트",
         "",
         "- [우리동네 입주 노트](%s/movein-notes/): 양주·의정부·포천·동두천·연천·철원 6개 시군 분양~입주 1년 아파트를 입주 전 0~3개월·입주 0~3개월·청약~입주 전 3개월·입주 3~12개월 4단계 시기로 나눠 안방·침실의 습도·결로·환기·침대 배치 체크 포인트를 정리한 카테고리 허브입니다." % SITE_URL,
@@ -5813,7 +6030,7 @@ def build_feeds(posts):
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     # sitemap.xml
     latest_post = max(p["date_iso"] for p in posts) if posts else "2026-12-18"
-    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, EMBED_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED, MOVEIN_NOTES_UPDATED)
+    site_lastmod = max(latest_post, DIAGNOSIS_UPDATED, TOOLS_UPDATED, MOVEIN_UPDATED, SIZE_UPDATED, PILLOW_UPDATED, KIT_UPDATED, AIR_UPDATED, EMBED_UPDATED, CHECKLIST_KR_UPDATED, POLICY_UPDATED, MOVEIN_NOTES_UPDATED, GUIDE_UPDATED)
     urls = [
         '<url><loc>%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (SITE_URL, site_lastmod),
         '<url><loc>%s/about.html</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>' % (SITE_URL, site_lastmod),
@@ -5830,6 +6047,7 @@ def build_feeds(posts):
         '<url><loc>%s/north-gyeonggi-air/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>' % (SITE_URL, AIR_UPDATED),
         '<url><loc>%s/embed/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' % (SITE_URL, EMBED_UPDATED),
         '<url><loc>%s/movein-notes/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>' % (SITE_URL, MOVEIN_NOTES_UPDATED),
+        '<url><loc>%s/guide/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>' % (SITE_URL, GUIDE_UPDATED),
     ]
     # 경기북부·서울북부 20개 지역별 환기·결로 지수 페이지(있을 때만 안전하게 등재)
     for slug in AIR_REGION_SLUGS:
@@ -5950,12 +6168,13 @@ def main():
         build_pillow_height(posts)
         build_condensation_kit(posts)
         build_movein_notes(posts)
+        build_guide(posts)
         build_404()
         build_feeds(posts)
         print("Built %d posts:" % len(posts))
         for p in posts:
             print("  - %s  (%s, %d분, %d자)" % (p["file"], p["date_iso"], p["reading_time"], p["chars"]))
-        print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, movein-notes/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
+        print("Generated: index.html, about.html, privacy/index.html, terms/index.html, contact/index.html, diagnosis/index.html, humidity-calc/index.html, replace-check/index.html, movein-bed-checklist/index.html, humidifier-dehumidifier-size/index.html, pillow-height/index.html, condensation-kit/index.html, movein-notes/index.html, guide/index.html, 404.html, sitemap.xml, robots.txt, llms.txt, rss.xml, feed.json")
         if "--check" in sys.argv[1:]:
             sys.exit(run_checks())
     finally:
