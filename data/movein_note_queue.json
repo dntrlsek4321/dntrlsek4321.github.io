@@ -1,7 +1,7 @@
 {
  "schema": "movein-note-queue/v1",
- "generated_at_kst": "2026-12-30T08:15:39+09:00",
- "as_of": "2026-12-30",
+ "generated_at_kst": "2027-01-02T19:39:55+09:00",
+ "as_of": "2027-01-02",
  "site": "https://sleepspacelab.kr",
  "category": {
   "label": "우리동네 입주 노트",
@@ -14,7 +14,7 @@
   "applyhome_total": 100,
   "applyhome_matched_db": 13,
   "applyhome_new_candidates": 87,
-  "posts_scanned": 15,
+  "posts_scanned": 19,
   "posts_dir": "projects/sleep-space-blog/posts"
  },
  "rules": {
@@ -82,9 +82,9 @@
  },
  "summary": {
   "pool_total": 102,
-  "active_total": 32,
-  "archived_post_gt12": 70,
-  "gate_passed_total": 11,
+  "active_total": 31,
+  "archived_post_gt12": 71,
+  "gate_passed_total": 12,
   "eligible_today_total": 10,
   "by_stage": {
    "pre_0_3": {
@@ -92,7 +92,7 @@
     "priority": 1,
     "share": "약 50%",
     "window": "D-90 ~ D-day",
-    "count": 2,
+    "count": 1,
     "gate_passed": 1,
     "eligible_today": 0
    },
@@ -101,8 +101,8 @@
     "priority": 2,
     "share": "약 30%",
     "window": "D-day ~ D+90",
-    "count": 4,
-    "gate_passed": 2,
+    "count": 5,
+    "gate_passed": 3,
     "eligible_today": 2
    },
    "presale_gt3": {
@@ -119,14 +119,14 @@
     "priority": 4,
     "share": "연계 시리즈",
     "window": "D+90 ~ D+365",
-    "count": 2,
+    "count": 1,
     "gate_passed": 0,
     "eligible_today": 0
    }
   },
   "by_sgg_active": {
-   "의정부시": 14,
    "양주시": 16,
+   "의정부시": 13,
    "철원군": 1,
    "동두천시": 1
   }
@@ -141,7 +141,7 @@
    "stage": "post_0_3",
    "stage_label": "입주 0~3개월",
    "stage_priority": 2,
-   "stage_detail": "입주 후 28일 (D+28)",
+   "stage_detail": "입주 후 31일 (D+31)",
    "movein_raw": "2026-09 (입주지정 ~2026-12-02)",
    "movein_start": "2026-09-01",
    "movein_end": "2026-12-02",
@@ -196,7 +196,7 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 275일 (D-275)",
+   "stage_detail": "입주까지 272일 (D-272)",
    "movein_raw": "2027-10 (2026-10 말 공정률 75%)",
    "movein_start": "2027-10-01",
    "movein_end": "2027-10-31",
@@ -224,7 +224,7 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 306일 (D-306)",
+   "stage_detail": "입주까지 303일 (D-303)",
    "movein_raw": "2027-11 (2026-11 말 골조·마감 공사 진행)",
    "movein_start": "2027-11-01",
    "movein_end": "2027-11-30",
@@ -278,105 +278,8 @@
    "movein_start": "2027-12-01"
   }
  ],
- "pilot_note": "1순위(입주 전 0~3개월) 중 품질 게이트를 통과한 단지는 APT-005(힐스테이트 회룡역파크뷰) 1곳뿐이고, 2026-12-24 발행 글과 같은 단지 60일 간격(다음 가능일 2027-02-22)에 걸려 오늘 기준 파일럿 후보에서 빠졌다. APT-006(더 플래티넘 센트럴포레)은 미확인 필드 3개로 품질 게이트 대기다.",
+ "pilot_note": "게이트 통과·60일 간격 대기: 더 플래티넘 센트럴포레(2027-03-03). 기준일 2027-01-02 · 발행 가능 10곳.",
  "items": [
-  {
-   "id": "APT-005",
-   "source": "db",
-   "name": "힐스테이트 회룡역파크뷰 (공공지원민간임대 909세대)",
-   "display_name": "힐스테이트 회룡역파크뷰",
-   "sgg": "의정부시",
-   "dong": "호원동 (회룡역 인근)",
-   "address": "경기 의정부시 신흥로 43 (호원동)",
-   "movein_raw": "2027-01 (입주지정기간 2027년 01월 예정, 공고 기준; 이미 준공돼 계약 후 즉시 입주 가능)",
-   "movein_start": "2027-01-01",
-   "movein_end": "2027-01-31",
-   "movein_alt_months": [
-    "2027-01"
-   ],
-   "movein_conflict_months": [],
-   "movein_conflict": false,
-   "stage": "pre_0_3",
-   "stage_label": "입주 전 0~3개월",
-   "stage_priority": 1,
-   "stage_detail": "D-2 (입주까지 2일)",
-   "days_ref": 2,
-   "households": "909세대(공공지원민간임대; 단지 전체 1,816세대 = 분양 674·공공지원민간임대 909·공공임대 233)",
-   "area": "전용 49·59A/B/C·84A/B㎡ (임대 공급분)",
-   "floors": "지하 3층~지상 33층, 12개동 (1,816세대 전체)",
-   "builder": "현대건설(시행: 신한자산신탁, 시행위탁 호원동임대주택조합)",
-   "presurvey": "임대분(909세대): 공고상 '입주지정기간 개시일 전 임차인 사전방문 실시 예정, 정확한 기간 별도 고지' — 확정일 미확인 / 단지 분양분(674세대) 사전점검 2026-03-14~16",
-   "recommended_timing": "2026-12 (D-60 도래·즉시)",
-   "title_draft": "신축 아파트 입주 첫 겨울, 지하주차장 결로가 알려주는 집 안 습도 관리 포인트",
-   "title_source": "db",
-   "axis": "공개 보도된 지하주차장 결로·곰팡이 사례를 특정 단지 문제로 다루지 않고, 입주 전 확인할 지하 환기·제습 설비와 세대 내 창호·발코니 결로 자가 점검 기준으로 일반화.",
-   "gate": {
-    "passed": true,
-    "unknown_fields": [
-     "안방·침실 구조 특징",
-     "사전점검일"
-    ],
-    "unknown_count": 2,
-    "core_fields_ok": true,
-    "missing_core_fields": [],
-    "env_fact_ok": true,
-    "blockers": []
-   },
-   "applyhome_ref": {
-    "HOUSE_NM": "힐스테이트 회룡역파크뷰",
-    "HOUSE_MANAGE_NO": "2025000255",
-    "PBLANC_NO": "2025000255",
-    "HSSPLY_ADRES": "경기도 의정부시 호원동 281-21번지",
-    "TOT_SUPLY_HSHLDCO": 674,
-    "RCRIT_PBLANC_DE": "2025-07-11",
-    "MVN_PREARNGE_YM": "202604",
-    "CNSTRCT_ENTRPS_NM": "현대건설(주)",
-    "PRZWNER_PRESNATN": null,
-    "RCEPT_BGNDE": "2025-07-21",
-    "RCEPT_ENDDE": "2025-07-23",
-    "HOUSE_DTL_SECD_NM": "민영",
-    "RENT_SECD_NM": "분양주택",
-    "SUBSCRPT_AREA_CODE_NM": "경기",
-    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000255&pblancNo=2025000255"
-   },
-   "collected_at": "2026-12-21",
-   "sources": [
-    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?atchmnflSeqNo=2014164&atchmnflSn=3&houseManageNo=2026850055&pblancNo=2026850055",
-    "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026850055&houseSecd=03&pblancNo=2026850055",
-    "https://www.cfnews.kr/news/article.html?no=111088",
-    "https://hillstate1.site/images/%EC%9E%85%EC%A3%BC%EC%9E%90%EC%82%AC%EC%A0%84%EC%A0%90%EA%B2%80%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C/1.pdf",
-    "https://hogangnono.com/community/apts/apts-7806526"
-   ],
-   "aliases": [
-    "힐스테이트 회룡역파크뷰",
-    "회룡역파크뷰"
-   ],
-   "last_published_date": "2026-12-24",
-   "next_eligible_date": "2027-02-22",
-   "prior_posts": [
-    {
-     "slug": "hoeryong-parkview-january-movein-condensation-checklist",
-     "date": "2026-12-24",
-     "title": "회룡역파크뷰 1월 입주 — 기존 침대 그대로 옮기기 전에 점검할 것과 겨울 신축 결로·습기 체크리스트",
-     "url": "https://sleepspacelab.kr/posts/hoeryong-parkview-january-movein-condensation-checklist.html"
-    }
-   ],
-   "blockers": [
-    "같은 단지 60일 간격 미충족 — 최근 발행 2026-12-24, 다음 가능일 2027-02-22"
-   ],
-   "publishable": true,
-   "eligible_today": false,
-   "hub_visible": true,
-   "text_flags": {
-    "forbidden": [],
-    "assertive": []
-   },
-   "links": {
-    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
-    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
-    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
-   }
-  },
   {
    "id": "APT-006",
    "source": "db",
@@ -385,42 +288,40 @@
    "sgg": "양주시",
    "dong": "삼숭동",
    "address": "경기 양주시 삼숭동 187-47번지 일원 (일부 자료 187-29)",
-   "movein_raw": "2027-03",
+   "movein_raw": "2027-03 (청약홈 공고 기준; 시공사 공사단지 안내·민간 게시물은 2027-02 예정, 기관별 상이 — 확정은 입주 안내문)",
    "movein_start": "2027-03-01",
    "movein_end": "2027-03-31",
    "movein_alt_months": [
-    "2027-03"
+    "2027-03",
+    "2027-02"
    ],
    "movein_conflict_months": [],
-   "movein_conflict": false,
+   "movein_conflict": true,
    "stage": "pre_0_3",
    "stage_label": "입주 전 0~3개월",
    "stage_priority": 1,
-   "stage_detail": "D-61 (입주까지 61일)",
-   "days_ref": 61,
+   "stage_detail": "D-58 (입주까지 58일)",
+   "days_ref": 58,
    "households": "600세대(청약 공급 112세대: 일반 50·특별 62)",
    "area": "전용 59A/B/C·74·84A/B㎡ (25~34평형)",
    "floors": "지하 4층~지상 20층, 8개동",
    "builder": "쌍용건설(시행: 삼숭지역주택조합)",
-   "presurvey": "미확인 (공고·안내문 별도 통보; 입주 2027-03 예정)",
+   "presurvey": "2026-12-18~2026-12-20 실시 완료(확인) — 공개 게시물 3건(카톡 채널·유튜브·인스타) 교차 확인, 확정 일정은 입주 안내문 확인 필요",
    "recommended_timing": "2027-01",
-   "title_draft": "입주 두 달 전 신축 아파트, 사전점검에서 놓치기 쉬운 안방 창호·바닥 수평 점검",
+   "title_draft": "더 플래티넘 센트럴포레 2월 입주 D-30 — 사전점검 다녀온 집, 이사 전에 확인할 안방 실측·침대 반입 동선·결로 기준",
    "title_source": "db",
-   "axis": "중소형 59~84㎡ 중심 8개동 단지, 사전점검 기간에 안방 창호 개폐·결로 흔적과 바닥 수평·타일 들뜸을 어떤 순서로 볼지 체크리스트로 정리.",
+   "axis": "600세대 8개동 단지, 사전점검(2026-12-18~20) 이후 보수 재확인·안방 실측·침대 반입 동선·겨울 끝 입주 결로 기준을 D-30 체크리스트로 정리.",
    "gate": {
-    "passed": false,
+    "passed": true,
     "unknown_fields": [
      "안방·침실 구조 특징",
-     "주변 환경(결로·습도·일조)",
-     "사전점검일"
+     "주변 환경(결로·습도·일조)"
     ],
-    "unknown_count": 3,
+    "unknown_count": 2,
     "core_fields_ok": true,
     "missing_core_fields": [],
     "env_fact_ok": true,
-    "blockers": [
-     "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 사전점검일"
-    ]
+    "blockers": []
    },
    "applyhome_ref": {
     "HOUSE_NM": "더 플래티넘 센트럴포레",
@@ -439,27 +340,41 @@
     "SUBSCRPT_AREA_CODE_NM": "경기",
     "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000034&pblancNo=2026000034"
    },
-   "collected_at": "2026-12-21",
+   "collected_at": "2027-01-02",
    "sources": [
     "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000034&pblancNo=2026000034",
     "https://apttoday.net/a/X7RV03akyk",
     "https://www.straightnews.co.kr/news/articleView.html?idxno=295251",
-    "https://www.dt.co.kr/article/12054605"
+    "https://www.dt.co.kr/article/12054605",
+    "https://www.ssyapt.com/complex/construction/view/1470",
+    "https://hogangnono.com/apt/gKKa3",
+    "https://www.youtube.com/shorts/Pchb9Xx_X24",
+    "https://www.instagram.com/reel/DhA6YvAsaGi/",
+    "https://pf.kakao.com/_ETxjxfG/contents/posts/115642814",
+    "https://kfire.kr/article/%EC%82%AC%EC%A0%84%EC%A0%90%EA%B2%80%EC%9D%BC%EC%A0%95/1002/743/",
+    "https://m.blog.naver.com/zpzp386/224260420353"
    ],
    "aliases": [
     "더 플래티넘 센트럴포레",
     "플래티넘 센트럴포레",
     "센트럴포레"
    ],
-   "last_published_date": null,
-   "next_eligible_date": null,
-   "prior_posts": [],
-   "blockers": [
-    "미확인 필드 3개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 사전점검일"
+   "last_published_date": "2027-01-02",
+   "next_eligible_date": "2027-03-03",
+   "prior_posts": [
+    {
+     "slug": "the-platinum-central-foret-d30-movein-bedroom-checklist",
+     "date": "2027-01-02",
+     "title": "더 플래티넘 센트럴포레 2월 입주 D-30 — 사전점검 다녀온 집, 이사 전에 확인할 안방 실측·침대 반입 동선·결로 기준",
+     "url": "https://sleepspacelab.kr/posts/the-platinum-central-foret-d30-movein-bedroom-checklist.html"
+    }
    ],
-   "publishable": false,
+   "blockers": [
+    "같은 단지 60일 간격 미충족 — 최근 발행 2027-01-02, 다음 가능일 2027-03-03"
+   ],
+   "publishable": true,
    "eligible_today": false,
-   "hub_visible": false,
+   "hub_visible": true,
    "text_flags": {
     "forbidden": [],
     "assertive": []
@@ -489,8 +404,8 @@
    "stage": "post_0_3",
    "stage_label": "입주 0~3개월",
    "stage_priority": 2,
-   "stage_detail": "입주 후 28일 (D+28)",
-   "days_ref": -28,
+   "stage_detail": "입주 후 31일 (D+31)",
+   "days_ref": -31,
    "households": "621세대(본청약 공급 541세대, 사전공급 80세대)",
    "area": "전용 84㎡ (84A 226·84B 249·84C 66세대, 공급 기준)",
    "floors": "지하 3층~지상 15~29층, 7개동",
@@ -576,8 +491,8 @@
    "stage": "post_0_3",
    "stage_label": "입주 0~3개월",
    "stage_priority": 2,
-   "stage_detail": "입주 후 30일 (D+30)",
-   "days_ref": -30,
+   "stage_detail": "입주 후 33일 (D+33)",
+   "days_ref": -33,
    "households": "815세대(일반분양 407세대; 1단지 641·2단지 174)",
    "area": "전용 52·59·74·84·179㎡ (52A/B, 59A/B/C, 74, 84A/B, 179)",
    "floors": "지하 3층~지상 35층, 6개동",
@@ -670,8 +585,8 @@
    "stage": "post_0_3",
    "stage_label": "입주 0~3개월",
    "stage_priority": 2,
-   "stage_detail": "입주 후 60일 (D+60)",
-   "days_ref": -60,
+   "stage_detail": "입주 후 63일 (D+63)",
+   "days_ref": -63,
    "households": "150세대",
    "area": "전용 59·77·84A/B/C·134·136(펜트하우스)㎡, 26~59평형",
    "floors": "지하 2층~지상 40층, 1개동 주상복합(아파트+근린생활시설)",
@@ -836,6 +751,103 @@
    }
   },
   {
+   "id": "APT-005",
+   "source": "db",
+   "name": "힐스테이트 회룡역파크뷰 (공공지원민간임대 909세대)",
+   "display_name": "힐스테이트 회룡역파크뷰",
+   "sgg": "의정부시",
+   "dong": "호원동 (회룡역 인근)",
+   "address": "경기 의정부시 신흥로 43 (호원동)",
+   "movein_raw": "2027-01 (입주지정기간 2027년 01월 예정, 공고 기준; 이미 준공돼 계약 후 즉시 입주 가능)",
+   "movein_start": "2027-01-01",
+   "movein_end": "2027-01-31",
+   "movein_alt_months": [
+    "2027-01"
+   ],
+   "movein_conflict_months": [],
+   "movein_conflict": false,
+   "stage": "post_0_3",
+   "stage_label": "입주 0~3개월",
+   "stage_priority": 2,
+   "stage_detail": "입주 지정기간 진행 중 (D-day ~)",
+   "days_ref": 0,
+   "households": "909세대(공공지원민간임대; 단지 전체 1,816세대 = 분양 674·공공지원민간임대 909·공공임대 233)",
+   "area": "전용 49·59A/B/C·84A/B㎡ (임대 공급분)",
+   "floors": "지하 3층~지상 33층, 12개동 (1,816세대 전체)",
+   "builder": "현대건설(시행: 신한자산신탁, 시행위탁 호원동임대주택조합)",
+   "presurvey": "임대분(909세대): 공고상 '입주지정기간 개시일 전 임차인 사전방문 실시 예정, 정확한 기간 별도 고지' — 확정일 미확인 / 단지 분양분(674세대) 사전점검 2026-03-14~16",
+   "recommended_timing": "2026-12 (D-60 도래·즉시)",
+   "title_draft": "신축 아파트 입주 첫 겨울, 지하주차장 결로가 알려주는 집 안 습도 관리 포인트",
+   "title_source": "db",
+   "axis": "공개 보도된 지하주차장 결로·곰팡이 사례를 특정 단지 문제로 다루지 않고, 입주 전 확인할 지하 환기·제습 설비와 세대 내 창호·발코니 결로 자가 점검 기준으로 일반화.",
+   "gate": {
+    "passed": true,
+    "unknown_fields": [
+     "안방·침실 구조 특징",
+     "사전점검일"
+    ],
+    "unknown_count": 2,
+    "core_fields_ok": true,
+    "missing_core_fields": [],
+    "env_fact_ok": true,
+    "blockers": []
+   },
+   "applyhome_ref": {
+    "HOUSE_NM": "힐스테이트 회룡역파크뷰",
+    "HOUSE_MANAGE_NO": "2025000255",
+    "PBLANC_NO": "2025000255",
+    "HSSPLY_ADRES": "경기도 의정부시 호원동 281-21번지",
+    "TOT_SUPLY_HSHLDCO": 674,
+    "RCRIT_PBLANC_DE": "2025-07-11",
+    "MVN_PREARNGE_YM": "202604",
+    "CNSTRCT_ENTRPS_NM": "현대건설(주)",
+    "PRZWNER_PRESNATN": null,
+    "RCEPT_BGNDE": "2025-07-21",
+    "RCEPT_ENDDE": "2025-07-23",
+    "HOUSE_DTL_SECD_NM": "민영",
+    "RENT_SECD_NM": "분양주택",
+    "SUBSCRPT_AREA_CODE_NM": "경기",
+    "PBLANC_URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2025000255&pblancNo=2025000255"
+   },
+   "collected_at": "2026-12-21",
+   "sources": [
+    "https://static.applyhome.co.kr/ai/aia/getAtchmnfl.do?atchmnflSeqNo=2014164&atchmnflSn=3&houseManageNo=2026850055&pblancNo=2026850055",
+    "https://www.applyhome.co.kr/ai/aia/selectPRMOLttotPblancDetailView.do?houseManageNo=2026850055&houseSecd=03&pblancNo=2026850055",
+    "https://www.cfnews.kr/news/article.html?no=111088",
+    "https://hillstate1.site/images/%EC%9E%85%EC%A3%BC%EC%9E%90%EC%82%AC%EC%A0%84%EC%A0%90%EA%B2%80%EA%B2%B0%EA%B3%BC%EB%B3%B4%EA%B3%A0%EC%84%9C/1.pdf",
+    "https://hogangnono.com/community/apts/apts-7806526"
+   ],
+   "aliases": [
+    "힐스테이트 회룡역파크뷰",
+    "회룡역파크뷰"
+   ],
+   "last_published_date": "2026-12-24",
+   "next_eligible_date": "2027-02-22",
+   "prior_posts": [
+    {
+     "slug": "hoeryong-parkview-january-movein-condensation-checklist",
+     "date": "2026-12-24",
+     "title": "회룡역파크뷰 1월 입주 — 기존 침대 그대로 옮기기 전에 점검할 것과 겨울 신축 결로·습기 체크리스트",
+     "url": "https://sleepspacelab.kr/posts/hoeryong-parkview-january-movein-condensation-checklist.html"
+    }
+   ],
+   "blockers": [
+    "같은 단지 60일 간격 미충족 — 최근 발행 2026-12-24, 다음 가능일 2027-02-22"
+   ],
+   "publishable": true,
+   "eligible_today": false,
+   "hub_visible": true,
+   "text_flags": {
+    "forbidden": [],
+    "assertive": []
+   },
+   "links": {
+    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
+    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
+    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
+   }
+  },
+  {
    "id": "APT-007",
    "source": "db",
    "name": "양주 덕정역 에피트",
@@ -854,8 +866,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 153일 (D-153)",
-   "days_ref": 153,
+   "stage_detail": "입주까지 150일 (D-150)",
+   "days_ref": 150,
    "households": "427세대",
    "area": "전용 78A 114·78B 65·84A 184·84B 64세대 (32~35평형)",
    "floors": "지하 3층~지상 33~39층, 4개동 (주차 529대, 세대당 1.23대)",
@@ -942,8 +954,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 275일 (D-275)",
-   "days_ref": 275,
+   "stage_detail": "입주까지 272일 (D-272)",
+   "days_ref": 272,
    "households": "929세대",
    "area": "전용 84㎡ 단일 면적 (84A 563·84B 132·84C 234세대)",
    "floors": "지하 2층~지상 28층, 9개동 (주차 1,388대, 세대당 1.49대)",
@@ -1030,8 +1042,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 275일 (D-275)",
-   "days_ref": 275,
+   "stage_detail": "입주까지 272일 (D-272)",
+   "days_ref": 272,
    "households": "1,401세대",
    "area": "전용 84A~E 1,058·112 339·162 2·165 2세대 (26~50평형)",
    "floors": "지하 3층~지상 36~48층, 6개동 (주차 1,928대, 세대당 1.4대)",
@@ -1121,8 +1133,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 275일 (D-275)",
-   "days_ref": 275,
+   "stage_detail": "입주까지 272일 (D-272)",
+   "days_ref": 272,
    "households": "96세대",
    "area": "전용 26.88~44.83㎡ (26A·26AS·36A·44A·44T)",
    "floors": "미확인 (LH 행복주택)",
@@ -1196,8 +1208,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 306일 (D-306)",
-   "days_ref": 306,
+   "stage_detail": "입주까지 303일 (D-303)",
+   "days_ref": 303,
    "households": "671세대",
    "area": "전용 84A/B/C 430·102 144·115 56·148 35·155(펜트하우스) 6세대",
    "floors": "지하 4층~지상 39층, 4개동",
@@ -1287,8 +1299,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 306일 (D-306)",
-   "days_ref": 306,
+   "stage_detail": "입주까지 303일 (D-303)",
+   "days_ref": 303,
    "households": "644세대(초기 청약 공급 285세대, 잔여 선착순; 총 644세대 중 2026-06 기준 410여 세대 계약)",
    "area": "전용 59A 367·59B 52·75A 130·84A 70·84B 25세대 (전 세대 85㎡ 이하)",
    "floors": "지하 2층~지상 27층, 7개동(101~107동), 전 동 필로티 (주차 823대)",
@@ -1375,8 +1387,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 336일 (D-336)",
-   "days_ref": 336,
+   "stage_detail": "입주까지 333일 (D-333)",
+   "days_ref": 333,
    "households": "724세대",
    "area": "전용 75 68·84A 462·84B 194세대 (30~33평형)",
    "floors": "지하 4층~지상 29층, 7개동 (주차 1,060대, 세대당 1.46대)",
@@ -1467,8 +1479,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 336일 (D-336)",
-   "days_ref": 336,
+   "stage_detail": "입주까지 333일 (D-333)",
+   "days_ref": 333,
    "households": "656세대 (주차 952대, 세대당 1.45대)",
    "area": "전용 84A 246·84B 41·84C 123·84D 82·108A 82·110A 82세대 (34~45평형)",
    "floors": "지하 5층~지상 42층, 4개동",
@@ -1557,8 +1569,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 336일 (D-336)",
-   "days_ref": 336,
+   "stage_detail": "입주까지 333일 (D-333)",
+   "days_ref": 333,
    "households": "236세대(부동산원·청약홈) / 195세대(민간임대 모집공고)",
    "area": "전용 84㎡ (84A~D, 34~35평형) 단일 면적",
    "floors": "지하 2층~지상 24층, 2개동 (주차 309대)",
@@ -1630,8 +1642,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 398일 (D-398)",
-   "days_ref": 398,
+   "stage_detail": "입주까지 395일 (D-395)",
+   "days_ref": 395,
    "households": "1172세대(공급)",
    "area": "",
    "floors": "",
@@ -1709,8 +1721,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 398일 (D-398)",
-   "days_ref": 398,
+   "stage_detail": "입주까지 395일 (D-395)",
+   "days_ref": 395,
    "households": "845세대(공급)",
    "area": "",
    "floors": "",
@@ -1787,8 +1799,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 519일 (D-519)",
-   "days_ref": 519,
+   "stage_detail": "입주까지 516일 (D-516)",
+   "days_ref": 516,
    "households": "538세대(공급)",
    "area": "",
    "floors": "",
@@ -1865,8 +1877,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 733일 (D-733)",
-   "days_ref": 733,
+   "stage_detail": "입주까지 730일 (D-730)",
+   "days_ref": 730,
    "households": "702세대(공급)",
    "area": "",
    "floors": "",
@@ -1944,8 +1956,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 792일 (D-792)",
-   "days_ref": 792,
+   "stage_detail": "입주까지 789일 (D-789)",
+   "days_ref": 789,
    "households": "935세대(공급)",
    "area": "",
    "floors": "",
@@ -2023,8 +2035,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 823일 (D-823)",
-   "days_ref": 823,
+   "stage_detail": "입주까지 820일 (D-820)",
+   "days_ref": 820,
    "households": "1355세대(공급)",
    "area": "",
    "floors": "",
@@ -2102,8 +2114,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 823일 (D-823)",
-   "days_ref": 823,
+   "stage_detail": "입주까지 820일 (D-820)",
+   "days_ref": 820,
    "households": "240세대(공급)",
    "area": "",
    "floors": "",
@@ -2181,8 +2193,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 853일 (D-853)",
-   "days_ref": 853,
+   "stage_detail": "입주까지 850일 (D-850)",
+   "days_ref": 850,
    "households": "463세대(공급)",
    "area": "",
    "floors": "",
@@ -2259,8 +2271,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 884일 (D-884)",
-   "days_ref": 884,
+   "stage_detail": "입주까지 881일 (D-881)",
+   "days_ref": 881,
    "households": "361세대(공급)",
    "area": "",
    "floors": "",
@@ -2337,8 +2349,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1006일 (D-1006)",
-   "days_ref": 1006,
+   "stage_detail": "입주까지 1003일 (D-1003)",
+   "days_ref": 1003,
    "households": "792세대(공급)",
    "area": "",
    "floors": "",
@@ -2415,8 +2427,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1067일 (D-1067)",
-   "days_ref": 1067,
+   "stage_detail": "입주까지 1064일 (D-1064)",
+   "days_ref": 1064,
    "households": "400세대(공급)",
    "area": "",
    "floors": "",
@@ -2494,8 +2506,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1098일 (D-1098)",
-   "days_ref": 1098,
+   "stage_detail": "입주까지 1095일 (D-1095)",
+   "days_ref": 1095,
    "households": "544세대(공급)",
    "area": "",
    "floors": "",
@@ -2572,8 +2584,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1249일 (D-1249)",
-   "days_ref": 1249,
+   "stage_detail": "입주까지 1246일 (D-1246)",
+   "days_ref": 1246,
    "households": "2807세대(공급)",
    "area": "",
    "floors": "",
@@ -2651,8 +2663,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1310일 (D-1310)",
-   "days_ref": 1310,
+   "stage_detail": "입주까지 1307일 (D-1307)",
+   "days_ref": 1307,
    "households": "354세대(공급)",
    "area": "",
    "floors": "",
@@ -2729,8 +2741,8 @@
    "stage": "presale_gt3",
    "stage_label": "청약~입주 전 3개월",
    "stage_priority": 3,
-   "stage_detail": "입주까지 1463일 (D-1463)",
-   "days_ref": 1463,
+   "stage_detail": "입주까지 1460일 (D-1460)",
+   "days_ref": 1460,
    "households": "414세대(공급)",
    "area": "",
    "floors": "",
@@ -2790,85 +2802,6 @@
    }
   },
   {
-   "id": "AH-2023000593",
-   "source": "applyhome_new",
-   "name": "힐스테이트 금오 더퍼스트",
-   "display_name": "힐스테이트 금오 더퍼스트",
-   "sgg": "의정부시",
-   "dong": "",
-   "address": "경기도 의정부시 금오동 65-3번지 일원 (금오생활권1구역 주택재개발정비사업)",
-   "movein_raw": "2025-12",
-   "movein_start": "2025-12-01",
-   "movein_end": "2025-12-31",
-   "movein_alt_months": [
-    "2025-12"
-   ],
-   "movein_conflict_months": [],
-   "movein_conflict": false,
-   "stage": "post_3_12",
-   "stage_label": "입주 3~12개월",
-   "stage_priority": 4,
-   "stage_detail": "입주 후 364일 (D+364)",
-   "days_ref": -364,
-   "households": "408세대(공급)",
-   "area": "",
-   "floors": "",
-   "builder": "현대건설 주식회사",
-   "presurvey": "미확인",
-   "recommended_timing": "",
-   "title_draft": "힐스테이트 금오 더퍼스트 입주 3~12개월 — 첫 계절 결로·꺼짐·마루 체크 노트",
-   "title_source": "template",
-   "axis": "첫 계절을 지나며 창틀 결로, 매트리스 꺼짐, 마루 찍힘을 점검하는 후속 노트.",
-   "gate": {
-    "passed": false,
-    "unknown_fields": [
-     "안방·침실 구조 특징",
-     "주변 환경(결로·습도·일조)",
-     "공개 커뮤니티·게시판 생생 이슈",
-     "사전점검일"
-    ],
-    "unknown_count": 4,
-    "core_fields_ok": true,
-    "missing_core_fields": [],
-    "env_fact_ok": false,
-    "blockers": [
-     "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
-     "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
-    ]
-   },
-   "announcement_date": "2023-10-31",
-   "house_type": "민영 분양주택",
-   "applyhome_url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000593&pblancNo=2023000593",
-   "collected_at": "",
-   "sources": [
-    "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2023000593&pblancNo=2023000593"
-   ],
-   "aliases": [
-    "힐스테이트 금오 더퍼스트",
-    "금오 더퍼스트",
-    "더퍼스트"
-   ],
-   "last_published_date": null,
-   "next_eligible_date": null,
-   "prior_posts": [],
-   "blockers": [
-    "미확인 필드 4개(>2): 안방·침실 구조 특징, 주변 환경(결로·습도·일조), 공개 커뮤니티·게시판 생생 이슈, 사전점검일",
-    "청약홈 공고 정보만 있어 노트용 입지·침실 자료 보충 필요"
-   ],
-   "publishable": false,
-   "eligible_today": false,
-   "hub_visible": false,
-   "text_flags": {
-    "forbidden": [],
-    "assertive": []
-   },
-   "links": {
-    "checklist": "https://sleepspacelab.kr/movein-bed-checklist/",
-    "diagnosis": "https://sleepspacelab.kr/diagnosis/",
-    "air": "https://sleepspacelab.kr/north-gyeonggi-air/uijeongbu/"
-   }
-  },
-  {
    "id": "AH-2022520009",
    "source": "applyhome_new",
    "name": "양주 회천지구 A-12BL 라온프라이빗(사전청약)",
@@ -2887,8 +2820,8 @@
    "stage": "post_3_12",
    "stage_label": "입주 3~12개월",
    "stage_priority": 4,
-   "stage_detail": "입주 후 333일 (D+333)",
-   "days_ref": -333,
+   "stage_detail": "입주 후 336일 (D+336)",
+   "days_ref": -336,
    "households": "568세대(공급)",
    "area": "",
    "floors": "",
@@ -3475,6 +3408,14 @@
    "sgg": "포천시",
    "movein_raw": "2023-10",
    "movein_end": "2023-10-31",
+   "source": "applyhome_new"
+  },
+  {
+   "id": "AH-2023000593",
+   "name": "힐스테이트 금오 더퍼스트",
+   "sgg": "의정부시",
+   "movein_raw": "2025-12",
+   "movein_end": "2025-12-31",
    "source": "applyhome_new"
   },
   {
